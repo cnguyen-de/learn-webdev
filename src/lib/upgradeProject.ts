@@ -23,12 +23,13 @@ export function upgradeProject(saved: Code, starter: Code, finished: Code): Code
   const js = UNTOUCHED.reduce((text, part) => text.replace(part, ''), saved.js).replace(/function \((event)?\) \{/g, (_, arg = '') => `(${arg}) => {`)
   const commands = js.includes('setSpeed(150)') ? '' : `${starter.js.split('\n\n')[0]}\n\n`
   let full = commands + add('js', js)
-  for (const [name, button] of [['dropTheBeat', 'dropButton'], ['cheer', 'crowd']] as const) {
-    const listener = `${button}.addEventListener(`
+  for (const [name, button, needs] of [['dropTheBeat', 'dropButton', 'stage'], ['cheer', 'crowd', 'crowd']] as const) {
     const source = finished.js.match(new RegExp(`function ${name}\\(\\) \\{[^]*?\\n\\}\\n`))?.[0]
-    if (!source || full.includes(`function ${name}`) || !full.includes(listener)) continue
-    const stage = name === 'dropTheBeat' && !/(const|let) stage\b/.test(full) ? "const stage = document.querySelector('.stage')\n\n" : ''
-    full = full.replace(listener, () => `${stage}${source}\n${listener}`)
+    if (!source || full.includes(`function ${name}`)) continue
+    const known = new RegExp(`(const|let|var) ${needs}\\b`).test(full)
+    const part = `${known ? '' : `const ${needs} = document.querySelector('.${needs}')\n\n`}${source}`
+    const listener = `${button}.addEventListener(`
+    full = full.includes(listener) ? full.replace(listener, () => `${part}\n${listener}`) : `${full}\n${part}`
   }
   return { html: saved.html, css: add('css', saved.css), js: full }
 }

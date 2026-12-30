@@ -6,6 +6,7 @@ import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 import RichText from '~/components/ui/RichText.vue'
 import CodeEditor from './CodeEditor.vue'
 import PreviewFrame from './PreviewFrame.vue'
+import { allFiles, engineOf, splitPage } from '~/lib/fullProject'
 import { buildStandalone, friendlyError, type Code, type FileKey } from '~/lib/runner'
 import type { Project } from '~/lib/projects'
 import { markMission, progress } from '~/lib/progress'
@@ -17,11 +18,11 @@ const { lang } = props.project
 const t = {
   de: {
     missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Lies die Schritte noch mal durch oder lass dir einen Tipp anzeigen.', yes: 'Mission geschafft!', next: 'Nächste Mission', bonus: 'Bonus', toBonus: 'Zur Bonusmission', finished: 'Dein Projekt ist fertig. Öffne den ganzen Code und bau weiter, zum Beispiel mit diesen Ideen.', building: 'Dein Projekt ist fertig. Mit diesen Ideen kannst du weiterbauen.', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
-    page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Von vorn anfangen', ideas: 'Ideen für deine Version', yours: 'deine Version', where: 'Hier arbeitest du:', full: 'Ganzen Code öffnen', back: 'Zurück zu den Missionen', copyFile: 'Kopieren', copiedFile: 'Kopiert',
+    page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Von vorn anfangen', ideas: 'Ideen für deine Version', yours: 'deine Version', where: 'Hier arbeitest du:', full: 'Ganzen Code öffnen', back: 'Zurück zu den Missionen', copyFile: 'Kopieren', copiedFile: 'Kopiert', lines: 'Zeilen', in: 'in',
   },
   en: {
     missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Check the steps again or try a hint.', yes: 'Mission complete!', next: 'Next mission', bonus: 'Bonus', toBonus: 'Go to the bonus mission', finished: 'Your project is finished. Open the full code and keep building, for example with these ideas.', building: 'Your project is finished. Here are some ideas to keep building.', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
-    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Start over', ideas: 'Ideas to try next', yours: 'your version', where: 'Edit', full: 'Open the full code', back: 'Back to the missions', copyFile: 'Copy', copiedFile: 'Copied',
+    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Start over', ideas: 'Ideas to try next', yours: 'your version', where: 'Edit', full: 'Open the full code', back: 'Back to the missions', copyFile: 'Copy', copiedFile: 'Copied', lines: 'lines', in: 'in',
   },
 }[lang]
 // German and English starters differ in their texts, so each keeps its own code.
@@ -42,7 +43,7 @@ const fileName = computed(() => FILES.find((f) => f.key === mission.value.file)?
 const allDone = computed(() => props.project.missions.every((m) => m.bonus || done.value.includes(m.id)))
 
 const tab = ref<FileKey>(mission.value.file)
-const problem = ref<{ text: string; line: number | null } | null>(null)
+const problem = ref<{ text: string; line: number | null; file: string } | null>(null)
 const logs = ref<string[]>([])
 const stale = ref(false)
 const showHint = ref(false)
@@ -52,21 +53,52 @@ const confirmReset = ref(false)
 
 const preview = useTemplateRef('preview')
 const root = useTemplateRef('root')
-const editors: Partial<Record<FileKey, InstanceType<typeof CodeEditor> | null>> = {}
+type Editor = InstanceType<typeof CodeEditor> | null
+const editors: Partial<Record<FileKey, Editor>> = {}
 const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 2500 })
 const file = useClipboard({ legacy: true, copiedDuring: 2500 })
-const copiedKey = ref<FileKey>()
-/** After the last required mission: the page on top and all three files below it. */
+const copiedName = ref('')
+
+/** After the last required mission: the page on top and every file of the project below it. */
 const full = ref(false)
+const open = reactive<Record<FileKey, string>>({ html: 'index.html', css: 'style.css', js: 'script.js' })
+// Changes to the prepared files are saved one by one, and only if there are any.
+const extraKey = (name: string) => `${storeKey}/${name}`
+const page = ref(progress.value.code[extraKey('index.html')]?.html || props.project.page)
+const extras = ref(props.project.extras.map((f) => ({ ...f, text: progress.value.code[extraKey(f.name)]?.[f.type] || f.text })))
+const files = computed(() => allFiles(page.value, code, extras.value))
+const engine = computed(() => engineOf(extras.value))
+const textOf = (name: string) => files.value.find((f) => f.name === name)?.text ?? ''
 
-const save = useDebounceFn(() => (progress.value.code[storeKey] = { ...code }), 400)
+function edit(name: string, text: string) {
+  if (text === textOf(name)) return
+  if (name === 'index.html') {
+    const next = splitPage(page.value, code.html, text)
+    page.value = next.page
+    code.html = next.own
+  } else if (name === 'style.css') code.css = text
+  else if (name === 'script.js') code.js = text
+  else extras.value = extras.value.map((f) => (f.name === name ? { ...f, text } : f))
+}
 
-watch(code, () => {
+const save = useDebounceFn(() => {
+  const all = progress.value.code
+  all[storeKey] = { ...code }
+  const keep = (name: string, type: FileKey, text: string, original: string) => {
+    if (text === original) delete all[extraKey(name)]
+    else all[extraKey(name)] = { html: '', css: '', js: '', [type]: text }
+  }
+  keep('index.html', 'html', page.value, props.project.page)
+  extras.value.forEach((f, i) => keep(f.name, f.type, f.text, props.project.extras[i]!.text))
+}, 400)
+
+// After rendering, so that the preview already has the new code.
+watch([code, page, extras], () => {
   void save()
   verdict.value = 'idle'
   stale.value = preview.value?.isStale() ?? false
-})
-watch(() => code.css, () => preview.value?.updateCss())
+}, { flush: 'post' })
+watch(() => [code.css, engine.value.css], () => preview.value?.updateCss(), { flush: 'post' })
 
 function goTo(i: number) {
   current.value = i
@@ -78,11 +110,12 @@ function goTo(i: number) {
 async function showFull(on: boolean) {
   full.value = on
   await nextTick()
+  preview.value?.run()
   root.value?.scrollIntoView({ block: 'start' })
 }
-function copyFile(key: FileKey) {
-  copiedKey.value = key
-  void file.copy(code[key])
+function copyFile(name: string) {
+  copiedName.value = name
+  void file.copy(textOf(name))
 }
 
 function run() {
@@ -93,8 +126,8 @@ function onRun() {
   logs.value = []
   stale.value = false
 }
-function onProblem(text: string, line: number | null) {
-  problem.value ??= { text: friendlyError(text, lang), line }
+function onProblem(text: string, line: number | null, file = 'script.js') {
+  problem.value ??= { text: friendlyError(text, lang), line, file }
 }
 
 let onReady: (() => void) | undefined
@@ -121,25 +154,29 @@ async function check() {
   } else sound.bad()
 }
 
-function reset() {
+async function reset() {
   if (!confirmReset.value) {
     confirmReset.value = true
     setTimeout(() => (confirmReset.value = false), 3000)
     return
   }
   Object.assign(code, props.project.starter)
+  page.value = props.project.page
+  extras.value = props.project.extras
   confirmReset.value = false
+  await nextTick()
   preview.value?.run()
 }
 
 async function showLine() {
   if (!problem.value?.line) return
   tab.value = 'js'
+  open.js = problem.value.file
   await new Promise((r) => setTimeout(r, 30))
   editors.js?.goToLine(problem.value!.line!)
 }
 
-const copyGame = () => copy(buildStandalone(props.project.title, code, props.project.engine, lang))
+const copyGame = () => copy(buildStandalone(files.value))
 onMounted(() => preview.value?.run())
 </script>
 
@@ -193,18 +230,26 @@ onMounted(() => preview.value?.run())
             <button v-for="f in FILES" :key="f.key" type="button" class="min-h-11 rounded-t-xl px-3 font-mono text-[0.95rem] sm:px-4" :class="tab === f.key ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="tab === f.key" @click="tab = f.key">{{ f.name }}</button>
           </div>
           <div v-if="problem" class="flex flex-wrap items-center gap-3 bg-coral px-5 py-3 text-ink" role="alert">
-            <p class="flex-1"><strong v-if="problem.line">{{ t.line }} {{ problem.line }}: </strong>{{ problem.text }}</p>
+            <p class="flex-1"><strong v-if="problem.line">{{ t.line }} {{ problem.line }}<template v-if="full"> {{ t.in }} {{ problem.file }}</template>: </strong>{{ problem.text }}</p>
             <button v-if="problem.line" type="button" class="font-bold underline" @click="showLine">{{ t.show }}</button>
           </div>
-          <div :class="full && 'grid divide-white/15 max-lg:divide-y lg:grid-cols-3 lg:divide-x'">
-            <template v-for="f in FILES" :key="f.key">
-              <div v-if="full || tab === f.key" class="min-w-0">
-                <div v-if="full" class="flex min-h-14 items-center justify-between gap-3 pr-3 pl-5">
-                  <h2 class="font-mono text-[0.95rem] font-bold">{{ f.name }}</h2>
-                  <button type="button" class="min-h-10 rounded-lg px-3 text-sm font-semibold hover:bg-white/15" :aria-label="`${f.name}: ${t.copyFile}`" @click="copyFile(f.key)">{{ file.copied.value && copiedKey === f.key ? t.copiedFile : t.copyFile }}</button>
-                </div>
-                <div :class="full ? 'h-[32rem]' : 'h-[28rem]'"><CodeEditor :ref="(el) => (editors[f.key] = el as InstanceType<typeof CodeEditor> | null)" v-model="code[f.key]" :lang="f.key" :label="f.name" @run="run" /></div>
+          <div v-if="full" class="grid divide-white/15 max-lg:divide-y lg:grid-cols-3 lg:divide-x">
+            <div v-for="f in FILES" :key="f.key" class="flex min-w-0 flex-col">
+              <div class="flex flex-wrap gap-1 px-3 pt-3">
+                <button v-for="{ name } in files.filter((file) => file.type === f.key)" :key="name" type="button" class="min-h-10 rounded-lg px-2.5 font-mono text-[0.9rem]" :class="open[f.key] === name ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="open[f.key] === name" @click="open[f.key] = name">{{ name }}</button>
               </div>
+              <div class="mt-auto flex items-center justify-between gap-3 py-1 pr-3 pl-5 text-sm text-white/75">
+                <span>{{ textOf(open[f.key]).trimEnd().split('\n').length }} {{ t.lines }}</span>
+                <button type="button" class="min-h-10 rounded-lg px-3 font-semibold text-white hover:bg-white/15" :aria-label="`${open[f.key]}: ${t.copyFile}`" @click="copyFile(open[f.key])">{{ file.copied.value && copiedName === open[f.key] ? t.copiedFile : t.copyFile }}</button>
+              </div>
+              <div class="h-[32rem]">
+                <CodeEditor :key="open[f.key]" :ref="(el) => (editors[f.key] = el as Editor)" :model-value="textOf(open[f.key])" :lang="f.key" :label="open[f.key]" @update:model-value="(text) => edit(open[f.key], text)" @run="run" />
+              </div>
+            </div>
+          </div>
+          <div v-else class="h-[28rem]">
+            <template v-for="f in FILES" :key="f.key">
+              <CodeEditor v-if="tab === f.key" :ref="(el) => (editors[f.key] = el as Editor)" v-model="code[f.key]" :lang="f.key" :label="f.name" @run="run" />
             </template>
           </div>
           <div v-if="logs.length" class="border-t border-white/15 px-5 py-3 font-mono text-sm">
@@ -228,7 +273,8 @@ onMounted(() => preview.value?.run())
           ref="preview"
           class="min-h-0 flex-1"
           :code="code"
-          :engine="project.engine"
+          :engine="engine"
+          :files="full ? files : undefined"
           :lang="lang"
           :title="`${project.title}, ${t.yours}`"
           @run="onRun"

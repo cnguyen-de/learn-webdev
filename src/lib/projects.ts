@@ -1,5 +1,6 @@
 import type { L, Lang } from './i18n.ts'
-import type { Code, Engine, FileKey } from './runner.ts'
+import { engineOf, inLanguage } from './fullProject.ts'
+import type { Code, Engine, FileKey, ProjectFile } from './runner.ts'
 
 export interface Mission {
   id: string
@@ -34,6 +35,8 @@ export interface ProjectInfo {
   /** Background colour of the project's page. Dark ink text must be readable on it. */
   color: string
   missions: Mission[]
+  /** Prepared files that run before the student's own, in this order. Shown once the project is finished. */
+  extraFiles: string[]
   /** Open-ended ideas once all missions are done. */
   ideas: L<string[]>
 }
@@ -48,6 +51,9 @@ export interface Project extends Localized<ProjectInfo> {
   starter: Code
   finished: Code
   engine: Engine
+  extras: ProjectFile[]
+  /** The complete index.html, with {{code}} where the student's part goes. */
+  page: string
 }
 
 const infos = import.meta.glob<{ default: ProjectInfo }>('../projects/*/project.ts', { eager: true })
@@ -65,25 +71,31 @@ const code = (dir: string): Code => ({
 })
 
 export function getProjects(lang: Lang): Project[] {
-  return Object.values(infos).map(({ default: p }) => ({
-    id: p.id,
-    lang,
-    color: p.color,
-    title: p.title[lang],
-    tagline: p.tagline[lang],
-    pitch: p.pitch[lang],
-    ideas: p.ideas[lang],
-    missions: p.missions.map((m) => ({
-      ...m,
-      title: m.title[lang],
-      story: m.story[lang],
-      concept: m.concept[lang],
-      steps: m.steps[lang],
-      hint: m.hint[lang],
-      solution: m.solution[lang],
-    })),
-    starter: code(`${p.id}/starter/${lang}`),
-    finished: code(`${p.id}/finished/${lang}`),
-    engine: { js: file(`${p.id}/engine.js`), css: file(`${p.id}/engine.css`) },
-  }))
+  return Object.values(infos).map(({ default: p }) => {
+    const extras = p.extraFiles.map((name): ProjectFile => ({ name, type: name.endsWith('.css') ? 'css' : 'js', text: inLanguage(file(`${p.id}/${name}`), lang) }))
+    return {
+      id: p.id,
+      lang,
+      color: p.color,
+      title: p.title[lang],
+      tagline: p.tagline[lang],
+      pitch: p.pitch[lang],
+      ideas: p.ideas[lang],
+      missions: p.missions.map((m) => ({
+        ...m,
+        title: m.title[lang],
+        story: m.story[lang],
+        concept: m.concept[lang],
+        steps: m.steps[lang],
+        hint: m.hint[lang],
+        solution: m.solution[lang],
+      })),
+      starter: code(`${p.id}/starter/${lang}`),
+      finished: code(`${p.id}/finished/${lang}`),
+      engine: engineOf(extras),
+      extras,
+      extraFiles: p.extraFiles,
+      page: inLanguage(file(`${p.id}/page.html`), lang).replace('{{lang}}', lang).replace('{{title}}', p.title[lang]),
+    }
+  })
 }

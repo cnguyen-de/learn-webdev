@@ -3,11 +3,15 @@
  *  - no check passes on the untouched starter
  *  - every check passes on the finished version
  *  - neither version throws an error
+ *  - all of this also holds for the complete files shown at the end, and they run from a plain folder
  * Usage: node tests/projects.mjs [project-id]
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { chromium } from 'playwright'
-import { buildPreview } from '../src/lib/runner.ts'
+import { allFiles, engineOf, inLanguage } from '../src/lib/fullProject.ts'
+import { buildPreview, buildProject, buildStandalone } from '../src/lib/runner.ts'
 
 const root = new URL('../src/projects/', import.meta.url)
 const read = (path) => (existsSync(new URL(path, root)) ? readFileSync(new URL(path, root), 'utf8') : '')
@@ -25,10 +29,13 @@ const report = (ok, text) => {
 for (const id of ids) {
   console.log(id)
   const { default: project } = await import(new URL(`${id}/project.ts`, root))
-  const engine = { js: read(`${id}/engine.js`), css: read(`${id}/engine.css`) }
-  for (const version of ['starter/de', 'starter/en', 'finished/de', 'finished/en']) {
+  const versions = ['starter/de', 'starter/en', 'finished/de', 'finished/en'].flatMap((v) => [[v, false], [v, true]])
+  await Promise.all(versions.map(async ([version, full]) => {
     const lang = version.slice(-2)
+    const extras = project.extraFiles.map((name) => ({ name, type: name.split('.').pop(), text: inLanguage(read(`${id}/${name}`), lang) }))
+    const name = full ? `${version}, complete files` : version
     const files = code(`${id}/${version}`)
+    const all = allFiles(inLanguage(read(`${id}/page.html`), lang).replace('{{lang}}', lang).replace('{{title}}', project.title[lang]), files, extras)
     const page = await browser.newPage({ viewport: { width: 720, height: 560 } })
     await page.setContent('<iframe sandbox="allow-scripts" style="border:0;width:700px;height:540px"></iframe>')
     const results = await page.evaluate(
@@ -58,16 +65,34 @@ for (const id of ids) {
         return { checks, errors }
       },
       {
-        doc: buildPreview(files, engine, lang),
+        doc: full ? buildProject(all) : buildPreview(files, engineOf(extras), lang),
         files,
         missions: project.missions,
       },
     )
     const want = version.startsWith('finished')
-    for (const [mission, ok] of Object.entries(results.checks)) report(ok === want, `${version}: ${mission} is ${ok ? 'done' : 'open'}`)
-    report(results.errors.length === 0, `${version}: no errors ${results.errors.join('; ')}`)
+    for (const [mission, ok] of Object.entries(results.checks)) report(ok === want, `${name}: ${mission} is ${ok ? 'done' : 'open'}`)
+    report(results.errors.length === 0, `${name}: no errors ${results.errors.join('; ')}`)
     await page.close()
-  }
+    if (!full) return
+
+    // The way a student would keep it: all files in a folder, or everything in one file.
+    const folder = mkdtempSync(join(tmpdir(), 'project-'))
+    for (const f of all) writeFileSync(join(folder, f.name), f.text)
+    writeFileSync(join(folder, 'one.html'), buildStandalone(all))
+    for (const start of ['index.html', 'one.html']) {
+      const own = await browser.newPage({ viewport: { width: 1000, height: 800 } })
+      const errors = []
+      own.on('pageerror', (e) => errors.push(e.message))
+      own.on('requestfailed', (r) => errors.push(r.url()))
+      await own.goto(`file://${join(folder, start)}`)
+      await own.locator('button').first().click()
+      await own.waitForTimeout(500)
+      report(!errors.length, `${name}: ${start} runs from a folder ${errors.join('; ')}`)
+      await own.close()
+    }
+    rmSync(folder, { recursive: true })
+  }))
 }
 await browser.close()
 console.log(failures ? `${failures} problem(s)` : 'All good')

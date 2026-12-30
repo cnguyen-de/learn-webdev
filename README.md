@@ -23,5 +23,5 @@ It is a static site: Astro prebuilds every page, Vue widgets wake up when they s
 - `src/lib/playgrounds.ts`: starter code and tasks of the small editors inside lessons
 - `src/components/widgets/`: the interactive parts, each with its own German and English texts
 - `src/components/animals/`: Fuchsi the fox
-- `src/projects/<id>/`: end projects (`starter`, `finished`, missions in `project.ts`, hidden `engine`)
+- `src/projects/<id>/`: end projects (`starter`, `finished`, missions in `project.ts`, the prepared files in `extraFiles`, which are shown once the project is finished)
 - `src/lib/runner.ts`: runs student code in a sandboxed iframe, with friendly errors and protection against endless loops

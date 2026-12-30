@@ -12,6 +12,7 @@ export default {
     en: 'An animal band in a back alley plays the beat you tap. You build the stage, the dance, new members and the big drop.',
   },
   color: '#ffb648',
+  extraFiles: ['band.css', 'animals.js', 'sounds.js', 'band.js'],
   missions: [
     {
       id: 'night',
@@ -208,8 +209,7 @@ export default {
         const stage = document.querySelector('.stage'), before = window.__band.speed
         if (stage.classList.contains('party')) return false
         document.querySelector('#drop').click()
-        // Projects saved with the older starter call the band's own drop.
-        return window.__band.drops > 0 || (stage.classList.contains('party') && window.__band.speed !== before)`,
+        return stage.classList.contains('party') && window.__band.speed !== before`,
     },
     {
       id: 'crowd',
@@ -248,7 +248,7 @@ export default {
       },
       check: `
         const crowd = document.querySelector('.crowd')
-        const wild = () => window.__band.cheers > 0 || crowd.classList.contains('wild')
+        const wild = () => crowd.classList.contains('wild')
         const poke = () => (crowd.querySelector('.fan') || crowd).dispatchEvent(new MouseEvent('click', { bubbles: true }))
         poke()
         if (wild()) return false

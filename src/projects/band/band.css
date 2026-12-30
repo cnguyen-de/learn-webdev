@@ -1,6 +1,8 @@
-/* Bin Street Band: the parts of the look students do not need to open. */
+/* DE: Diese Datei gestaltet Bühne, Tiere und Beat-Maschine. Deine eigenen Regeln stehen in style.css. | EN: This file styles the stage, the animals and the beat grid. Your own rules are in style.css. */
+* { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
+  margin: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -14,9 +16,9 @@ body {
 button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #1c2a31; outline-offset: 2px; }
 
-/* stage */
+/* DE: Bühne | EN: Stage */
 .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: size; background-color: #1f6466; isolation: isolate; }
-.scenery, .fx, .flash { position: absolute; inset: 0; pointer-events: none; }
+.scenery, .fx { position: absolute; inset: 0; pointer-events: none; }
 .scenery { z-index: -3; }
 .scenery svg { width: 100%; height: 100%; display: block; }
 .floor {
@@ -27,22 +29,20 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
     repeating-linear-gradient(90deg, #7d4a2c 0 82px, #5b3322 82px 85px) 0 100% / 100% 42% no-repeat,
     linear-gradient(#c98a52, #a0653a);
 }
-.stage::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 26cqh 48cqh at var(--spot, 50%) 58%, transparent 82%, #071f29 100%); opacity: 0; transition: opacity .35s; }
-.stage.dark::after { opacity: .72; }
-.flash { z-index: 7; background: #fff1d6; opacity: 0; }
 .fx { z-index: 6; overflow: hidden; }
 .fx > * { position: absolute; }
 .bit svg { display: block; width: 24px; fill: currentColor; }
 .dust { width: 13px; height: 13px; border-radius: 50%; background: #ffe9c4; }
 .spark i { display: block; width: 5px; height: 15px; border-radius: 3px; translate: -50% -50%; }
-.paper { width: 9px; height: 14px; border-radius: 2px; }
 
+/* DE: Lichterkette | EN: String of lights */
 .bulbs { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 34px; pointer-events: none; }
 .bulbs svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bulb { position: absolute; width: 11px; height: 14px; margin-left: -5.5px; border-radius: 45% 45% 50% 50%; background: #d9a75a; transition: background .25s, box-shadow .25s; }
 .bulb::before { content: ''; position: absolute; left: 2.5px; top: -4px; width: 6px; height: 5px; border-radius: 1px; background: #0a2c36; }
 .bulb.now, .party .bulb { background: #fff3c4; box-shadow: 0 0 0 4px #ffd06766, 0 0 16px 7px #ffd06788; transition: none; }
 
+/* DE: Lampen | EN: Lamps */
 .lights { position: absolute; inset: 0; display: flex; justify-content: space-around; pointer-events: none; z-index: 0; }
 .light { position: relative; flex: 1; color: #ffd27a; transform-origin: 50% 0; transition: color .3s; }
 .light::before { content: ''; position: absolute; left: 50%; top: 24px; width: 74cqh; height: calc(84cqh - 24px); translate: -50% 0; background: linear-gradient(currentColor, transparent 96%); opacity: .4; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
@@ -53,10 +53,12 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
 .party .light:nth-child(even) { animation-direction: alternate-reverse; }
 @keyframes sweep { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
 
+/* DE: Schild | EN: Sign */
 .sign { position: absolute; z-index: 3; pointer-events: none; transform-origin: 50% 0; top: 24px; left: 50%; margin: 0; translate: -50% 0; width: max-content; max-width: 92%; line-height: 1.1; font-weight: 900; box-shadow: 0 4px 0 #0a2c3666; }
 .sign::before, .sign::after { content: ''; position: absolute; bottom: 100%; width: 3px; height: 40px; background: #0a2c36; }
 .sign::before { left: 14%; } .sign::after { right: 14%; }
 
+/* DE: Tiere | EN: Animals */
 .band { position: absolute; z-index: 2; left: 6px; right: 6px; bottom: 11cqh; height: 69cqh; pointer-events: none; }
 .player { position: relative; flex: 0 1 auto; min-width: 0; width: calc(var(--w, 180) / 210 * 69cqh); height: 100%; background: none; transform-origin: 50% 100%; pointer-events: auto; cursor: pointer; }
 .player svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
@@ -77,16 +79,17 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
 #frog svg, #goose svg { animation: hop-in .8s .25s both cubic-bezier(.3, 1.5, .5, 1); }
 @keyframes hop-in { from { transform: translateY(-120%) rotate(-25deg); } }
 
+/* DE: Publikum | EN: Crowd */
 .crowd { position: absolute; z-index: 4; left: 50%; bottom: -2cqh; translate: -50% 0; height: 19cqh; display: flex; justify-content: center; cursor: pointer; color: #0c2a34; }
 .fan { display: block; height: 100%; aspect-ratio: 60 / 66; margin: 0 -.3cqh; transform-origin: 50% 100%; }
 .fan svg { height: 100%; display: block; overflow: visible; fill: currentColor; }
 .fan:nth-child(even) { translate: 0 2.6cqh; color: #123a45; }
 .paws { opacity: 0; transform: translateY(14px); transition: .2s; }
-.wild .paws, .cheering .paws { opacity: 1; transform: none; }
-.wild .fan, .cheering .fan { animation: hop var(--beat, .55s) calc(var(--i) * -.07s) ease-out infinite; }
+.wild .paws { opacity: 1; transform: none; }
+.wild .fan { animation: hop var(--beat, .55s) calc(var(--i) * -.07s) ease-out infinite; }
 @keyframes hop { 0%, 100% { transform: scale(1.08, .9); } 45% { transform: translateY(-34%) scale(.95, 1.06); } }
 
-/* buttons and grid */
+/* DE: Buttons und Beat-Maschine | EN: Buttons and beat grid */
 .controls { position: relative; z-index: 3; }
 .controls button { min-height: 38px; transition: transform .1s, box-shadow .1s; box-shadow: 0 4px 0 #0003; }
 .controls button:hover { filter: brightness(1.05); }
@@ -96,6 +99,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
 .stage:not(.playing) ~ .controls #play { animation: invite 1.5s ease-in-out infinite; }
 @keyframes invite { 0% { box-shadow: 0 4px 0 #0003, 0 0 0 0 #ffbe3dcc; } 70%, 100% { box-shadow: 0 4px 0 #0003, 0 0 0 14px #ffbe3d00; } }
 
+/* DE: Beat-Maschine: Zeilen und Felder | EN: Beat grid: rows and cells */
 .grid { display: flex; flex-direction: column; gap: clamp(3px, .8vh, 5px); padding: 2px 10px clamp(8px, 2vh, 14px); touch-action: none; }
 .row { display: grid; grid-template-columns: 50px repeat(16, minmax(0, 1fr)); gap: clamp(2px, .5vw, 5px); height: clamp(18px, 4.9vh, 28px); }
 .row.tall { height: clamp(38px, 11vh, 64px); }
@@ -114,7 +118,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
 .tall .step.on::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc((var(--note) - 1) / 7 * 74% + 13%); border-radius: 5px; background: var(--row); opacity: .28; }
 @media (min-width: 560px) { .row { grid-template-columns: 58px repeat(16, minmax(0, 1fr)); } .label { font-size: 15px; } .grid { padding-inline: 16px; } }
 
-/* phones: the band stands closer together, in two rows */
+/* DE: Auf dem Handy steht die Band enger zusammen, in zwei Reihen | EN: On phones the band stands closer together, in two rows */
 @container (max-aspect-ratio: 7/4) {
   .player { z-index: 1; }
   .player svg { scale: 1.08; }
@@ -129,7 +133,8 @@ button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; 
   .band:has(.player:nth-child(4)) .player svg, .player svg { scale: 1.12; }
 }
 
+/* DE: Für Menschen, die Animationen abgeschaltet haben | EN: For people who have turned off animations */
 @media (prefers-reduced-motion: reduce) {
-  .breathe, .blink, #frog svg, #goose svg, #play, .party .light, .wild .fan, .cheering .fan { animation: none !important; }
+  .breathe, .blink, #frog svg, #goose svg, #play, .party .light, .wild .fan { animation: none !important; }
   .player { animation-play-state: paused !important; }
 }
