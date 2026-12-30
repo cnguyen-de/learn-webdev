@@ -27,6 +27,11 @@ Here are a few ways to select the elements you want to change. You’ll use the 
 - `.new` matches every element with the class `new`, as in `class="new"`.
 - `#highlight` matches the element with `id="highlight"`.
 
+You can combine selectors too. Without a space, both parts describe the same element. With a space, the second element is inside the first.
+
+- `p.red` matches every paragraph with the class `red`.
+- `section p` matches every paragraph inside a `section`.
+
 You can reuse a class as often as you like, but each ID must be unique on the page. To give an element several classes, separate them with spaces, as in `class="trip new"`.
 
 <SelectorLab client:visible lang="en" />
