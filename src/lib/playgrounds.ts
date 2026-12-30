@@ -52,7 +52,14 @@ const likeHtml = (text: string) => `<div class="post">
   <p id="message">${text}</p>
 </div>
 `
-const CLICK = "const b = document.querySelector('#like'), n = () => parseInt(document.querySelector('#count').textContent), red = () => b.classList.contains('liked'), msg = () => document.querySelector('#message').textContent;"
+/** Clicks four times on a fresh page and remembers what was there before and after every click. */
+const LIKES = `const seen = (window.__likes ??= (() => {
+  const b = document.querySelector('#like'), text = (id) => document.querySelector(id).textContent.trim()
+  const look = () => ({ n: text('#count'), red: b.classList.contains('liked'), msg: text('#message') })
+  const states = [look()]
+  for (let i = 0; i < 4; i++) { b.click(); states.push(look()) }
+  return states
+})());`
 
 /** Keyed by lesson id. Lives here and not in the MDX, because MDX strips indentation from code strings. */
 export const playgrounds: Record<string, L<Playground>> = {
@@ -73,8 +80,8 @@ export const playgrounds: Record<string, L<Playground>> = {
       },
       goals: [
         { text: 'Ersetze den Text im `h1` durch deinen Namen oder einen Nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Dein Name'" },
-        { text: 'Bring die Liste auf mindestens drei Links. Jeder steckt in einem eigenen `<li>`.', check: "return [...document.querySelectorAll('ul li')].filter((l) => l.querySelector('a[href]')?.textContent.trim()).length >= 3" },
-        { text: 'Ergänze unten eine `<section>` mit einer `<h2>` und einem `<p>` darin.', check: "return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim())" },
+        { text: 'Bring die Liste auf mindestens drei Links. Jeder steckt in einem eigenen `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
+        { text: 'Ergänze unter der Liste eine `<section>` mit einer `<h2>` und einem `<p>` darin.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
       ],
       hint: 'Kopiere die ganze Zeile von `<li>` bis `</li>` und ändere dann `href` und Text. Bei der `<section>` kommen `<h2>…</h2>` und `<p>…</p>` zwischen `<section>` und `</section>`.',
     },
@@ -94,8 +101,8 @@ export const playgrounds: Record<string, L<Playground>> = {
       },
       goals: [
         { text: 'Replace the text in the `h1` with your name or a nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Your name'" },
-        { text: 'Extend the list to at least three links. Each one sits in its own `<li>`.', check: "return [...document.querySelectorAll('ul li')].filter((l) => l.querySelector('a[href]')?.textContent.trim()).length >= 3" },
-        { text: 'Add a `<section>` at the bottom with an `<h2>` and a `<p>` inside.', check: "return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim())" },
+        { text: 'Extend the list to at least three links. Each one sits in its own `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
+        { text: 'Add a `<section>` below the list with an `<h2>` and a `<p>` inside.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
       ],
       hint: 'Copy the whole line from `<li>` to `</li>`, then change `href` and the text. For the `<section>`, put `<h2>…</h2>` and `<p>…</p>` between `<section>` and `</section>`.',
     },
@@ -122,9 +129,9 @@ button.addEventListener('click', () => {
 `,
       },
       goals: [
-        { text: 'Der erste Klick macht aus 128 eine 129, der zweite wieder eine 128.', check: `${CLICK} const a = n(); b.click(); const c = n(); b.click(); const d = n(); b.click(); const e = n(); b.click(); return c === a + 1 && d === a && e === c && n() === a` },
-        { text: 'Solange du likest, hat der Button die Klasse `liked`. Danach nicht mehr.', check: `${CLICK} const a = red(); b.click(); const c = red(); b.click(); return !a && c && !red()` },
-        { text: 'Der Text in `message` wechselt mit.', check: `${CLICK} const a = msg(); b.click(); const c = msg(); b.click(); return !!c && a !== c && msg() !== c` },
+        { text: 'Der erste Klick macht aus 128 eine 129, der zweite wieder eine 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
+        { text: 'Nach dem ersten Klick hat der Button die Klasse `liked`, nach dem zweiten nicht mehr.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
+        { text: 'Nach dem ersten Klick steht in `message` ein anderer Text, nach dem zweiten wieder der ursprüngliche.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
       ],
       hint: 'Die Variable `liked` merkt sich den Zustand, wird aber noch nirgends benutzt. Prüfe sie im Klick mit `if (liked) { … } else { … }`. In jedem Zweig änderst du `likes`, setzt `liked` neu und benutzt `button.classList.add(\'liked\')` oder `.remove(\'liked\')`.',
     },
@@ -149,9 +156,9 @@ button.addEventListener('click', () => {
 `,
       },
       goals: [
-        { text: 'The first click turns 128 into 129, the second one back into 128.', check: `${CLICK} const a = n(); b.click(); const c = n(); b.click(); const d = n(); b.click(); const e = n(); b.click(); return c === a + 1 && d === a && e === c && n() === a` },
-        { text: 'While you like it, the button has the class `liked`. Afterwards it does not.', check: `${CLICK} const a = red(); b.click(); const c = red(); b.click(); return !a && c && !red()` },
-        { text: 'The text in `message` changes along with it.', check: `${CLICK} const a = msg(); b.click(); const c = msg(); b.click(); return !!c && a !== c && msg() !== c` },
+        { text: 'The first click turns 128 into 129, the second one back into 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
+        { text: 'After the first click the button has the class `liked`, after the second it does not.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
+        { text: 'After the first click `message` shows a different text, after the second the original one again.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
       ],
       hint: 'The variable `liked` is meant to remember the state, but nothing uses it yet. Check it inside the click with `if (liked) { … } else { … }`. In each branch, change `likes`, set `liked` again and use `button.classList.add(\'liked\')` or `.remove(\'liked\')`.',
     },

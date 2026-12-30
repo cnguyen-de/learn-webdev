@@ -28,7 +28,7 @@ const GOALS = [
   { check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Night Shift'", solution: "document.querySelector('h1').textContent = 'Mia'" },
   { check: "return !document.querySelector('.ad')", solution: "document.querySelector('.ad').remove()" },
   { check: "return document.body.classList.contains('dark')", solution: "document.body.classList.add('dark')" },
-  { check: "return Number((document.querySelector('#followers')?.textContent ?? '').replace(/\\D/g, '')) >= 1e6", solution: "document.querySelector('#followers').textContent = 1000000" },
+  { check: "const n = (document.querySelector('#followers')?.textContent ?? '').trim(); return /^(\\d+|\\d{1,3}([., ]\\d{3})+)$/.test(n) && Number(n.replace(/\\D/g, '')) >= 1e6", solution: "document.querySelector('#followers').textContent = 1000000" },
 ]
 const typed = ref("document.querySelector('h1').textContent = ''")
 const log = ref<{ id: number; code: string; out: string; ok: boolean }[]>([])

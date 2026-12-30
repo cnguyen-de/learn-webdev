@@ -9,7 +9,8 @@
     "check": "astro check",
     "test:projects": "node tests/projects.mjs",
     "test:lessons": "node tests/lessons.mjs",
-    "test:progress": "node tests/progress.mjs"
+    "test:progress": "node tests/progress.mjs",
+    "test:playgrounds": "node tests/playgrounds.mjs"
   },
   "engines": {
     "node": ">=22"

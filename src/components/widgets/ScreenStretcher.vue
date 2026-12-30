@@ -8,8 +8,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('layout', 'resize')
 const t = {
-  de: { title: 'Handy oder Laptop?', task: 'Zieh die Breite klein und groß. Schalte dann flex-wrap ein und vergleiche.', width: 'Breite vom Bildschirm', phone: 'Handy', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Zu eng. Die Karten werden gequetscht und die Texte abgeschnitten.', fits: 'Was keinen Platz hat, rutscht in die nächste Zeile.', roomy: 'Genug Platz für eine Reihe.' },
-  en: { title: 'Phone or laptop?', task: 'Drag the width small and large. Then switch flex-wrap on and compare.', width: 'Width of the screen', phone: 'Phone', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Too tight. The cards are squeezed and the texts cut off.', fits: 'Whatever has no room moves to the next line.', roomy: 'Enough room for one row.' },
+  de: { title: 'Handy oder Laptop?', task: 'Mach den Bildschirm so schmal wie ein Handy und schau dir die Karten an. Schalte dann flex-wrap ein. Was ändert sich?', width: 'Breite vom Bildschirm', phone: 'Handy', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Zu eng. Die Karten werden gequetscht und die Texte abgeschnitten.', fits: 'Was keinen Platz hat, rutscht in die nächste Zeile.', roomy: 'Genug Platz für eine Reihe.' },
+  en: { title: 'Phone or laptop?', task: 'Make the screen as narrow as a phone and look at the cards. Then switch flex-wrap on. What changes?', width: 'Width of the screen', phone: 'Phone', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Too tight. The cards are squeezed and the texts cut off.', fits: 'Whatever has no room moves to the next line.', roomy: 'Enough room for one row.' },
 }[props.lang]
 const size = ref(90)
 const wrap = ref(false)
@@ -21,9 +21,8 @@ const small = computed(() => size.value < 45)
 const seen = ref(new Set<string>())
 const CARDS = [{ name: 'Night Shift', bg: '#1f6466', fg: '#ffc53d' }, { name: 'Glass City', bg: '#3c2a63', fg: '#ff8fb6' }, { name: 'Backyard', bg: '#c94f33', fg: '#ffe3b8' }, { name: 'Slow Rain', bg: '#24508a', fg: '#a8d5ff' }]
 watch([size, wrap], () => {
-  if (small.value) seen.value.add(wrap.value ? 'small-wrap' : 'small')
-  if (wrap.value && size.value > 75) seen.value.add('big-wrap')
-  if (seen.value.has('small-wrap') && seen.value.has('big-wrap')) complete()
+  if (small.value) seen.value.add(wrap.value ? 'wrap' : 'nowrap')
+  if (seen.value.size === 2) complete()
 })
 </script>
 
@@ -38,7 +37,7 @@ watch([size, wrap], () => {
     </div>
     <div class="mt-5 h-[27rem]">
       <div class="mx-auto h-full rounded-2xl bg-ink p-2.5 transition-[width] duration-150" :style="{ width: `${size}%` }">
-        <div ref="screen" class="h-full overflow-hidden rounded-lg bg-white p-2.5">
+        <div ref="screen" class="h-full overflow-x-hidden overflow-y-auto rounded-lg bg-white p-2.5">
           <div class="flex gap-2.5" :class="wrap ? 'flex-wrap' : 'flex-nowrap'">
             <div v-for="(c, i) in CARDS" :key="c.name" class="h-36 min-w-0 overflow-hidden rounded-lg text-white" :class="wrap ? 'flex-[1_1_6.5rem]' : 'flex-1'" :style="{ background: c.bg }"><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" class="h-24 w-full" aria-hidden="true"><circle v-if="i === 0" cx="50" cy="60" r="34" :fill="c.fg" /><path v-else-if="i === 1" d="M10 60L40 8L58 60ZM50 60L76 20L96 60Z" :fill="c.fg" /><path v-else-if="i === 2" d="M12 14H88V24H12ZM12 32H66V42H12ZM12 50H80V60H12Z" :fill="c.fg" /><path v-else d="M20 6V34M40 18V54M60 4V30M80 22V56" :stroke="c.fg" stroke-width="7" stroke-linecap="round" /></svg><p class="px-3 py-2 font-semibold whitespace-nowrap">{{ c.name }}</p></div>
           </div>

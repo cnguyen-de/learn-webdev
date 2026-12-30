@@ -80,9 +80,8 @@ const PLAY = {
       for (const [i, v] of picks.entries()) await puzzle.getByRole('button', { name: v, exact: true }).nth(picks[0] === v && i ? i : 0).click()
       await puzzle.getByRole('button', { name: /Next level|OK/ }).click()
     }
-    await page.getByRole('switch').click()
     await slide(widget(page, 'Phone or laptop?').locator('input'), 30)
-    await slide(widget(page, 'Phone or laptop?').locator('input'), 95)
+    await page.getByRole('switch').click()
   },
   async js(page) {
     const lab = widget(page, 'Connect an event to a function')

@@ -14,6 +14,7 @@ It is a static site: Astro prebuilds every page, Vue widgets wake up when they s
 | `pnpm test:projects` | prove every project mission can be solved |
 | `pnpm test:lessons` | play every widget to the end (needs `pnpm build && pnpm preview`) |
 | `pnpm test:progress` | export and import (same) |
+| `pnpm test:playgrounds` | lesson exercises accept right solutions and reject wrong ones |
 
 ## Where things live
 
