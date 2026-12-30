@@ -61,16 +61,16 @@ export default {
       minutes: 6,
       steps: {
         de: [
-          'Ändere oben in `script.js` die Zahl bei `speed`. 80 ist gemütlich, 140 ist Party.',
-          'Tipp dir in der Beat-Maschine einen Rhythmus zusammen, bis er dir gefällt.',
-          'Schreib ihn in die Zeile `boom`: ein `x` für jeden Schlag, ein Punkt für jede Pause.',
-          'Drück auf „Code ausführen“ und dann auf Play.',
+          'Ändere oben in `script.js` die Zahl bei `speed`. 80 ist langsam, 140 ist schnell.',
+          'Darunter steht der Beat. In der Zeile `boom` ist jedes `x` ein Trommelschlag und jeder Punkt eine Pause. Mach aus ein paar Punkten ein `x`.',
+          'Drück auf „Code ausführen“. Deine neuen Schläge siehst du jetzt in der Beat-Maschine. Mit Play hörst du sie.',
+          'Extra: Ändere auch die Zeile `clap` oder `tick`.',
         ],
         en: [
-          'Change the number at `speed` at the top of `script.js`. 80 is cosy, 140 is a party.',
-          'Tap a rhythm in the beat machine until you like it.',
-          'Write it into the `boom` line: an `x` for every hit, a dot for every pause.',
-          'Press “Run my changes”, then press Play.',
+          'Change the number at `speed` at the top of `script.js`. 80 is slow, 140 is fast.',
+          'The beat is just below. In the `boom` line, every `x` is a drum hit and every dot is a pause. Turn a few dots into an `x`.',
+          'Press “Run my changes”. You can now see your new hits in the beat machine. Press Play to hear them.',
+          'Extra: change the `clap` or `tick` line too.',
         ],
       },
       hint: {
