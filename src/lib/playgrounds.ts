@@ -13,7 +13,29 @@ export interface Playground {
   hint: string
 }
 
-const PAGE_CSS = 'body{padding:22px;max-width:30rem;font-size:17px;line-height:1.5;color:#1b1722}h1{margin-top:0;line-height:1.1}a{color:#1a5fb4}'
+/** Reacts to the tags: every element the student gets right visibly changes the page. */
+const CONCERT_CSS = `body{min-height:100vh;padding:24px;background:#16131d;color:#f4efff;font-size:17px;line-height:1.5}
+p{margin:0 0 10px;color:#c3b8d3}
+h1{margin:0 0 14px;font-size:clamp(46px,17vw,84px);line-height:.9;font-weight:900;text-transform:uppercase;overflow-wrap:anywhere;color:#f5bd41}
+img{display:block;width:100%;height:180px;margin:0 0 16px;object-fit:cover;border-radius:16px;background:#2a2436}
+ul{display:grid;gap:8px;margin:18px 0;padding:0;list-style:none}
+li{padding:11px 16px;border-left:6px solid #ff8a5c;border-radius:10px;background:#2a2436;font-size:20px;font-weight:700}
+a{display:inline-block;padding:12px 26px;border-radius:99px;background:#f5bd41;color:#16131d;font-weight:800;text-decoration:none}`
+const concertHtml = (place: string, tickets: string) => `<p>Night Shift</p>
+<p>${place}</p>
+
+<p>Mia</p>
+<p>Low Tide</p>
+<p>DJ Kilo</p>
+
+<p>${tickets}</p>
+`
+const CONCERT_CHECKS = [
+  "return !!document.querySelector('h1')?.textContent.trim()",
+  "return [...document.images].some((i) => /^(\\/img\\/(stage|city|desert)\\.svg|https?:\\/\\/.+)$/.test(i.getAttribute('src')) && i.alt.trim())",
+  "return [...document.querySelectorAll('ul')].some((ul) => new Set([...ul.children].filter((l) => l.tagName === 'LI').map((l) => l.textContent.trim()).filter(Boolean)).size >= 3)",
+  "return [...document.querySelectorAll('a')].some((a) => /^(https?:\\/\\/|\\/|#)./.test(a.getAttribute('href')) && a.textContent.trim())",
+]
 
 const LIKE_CSS = `body {
   min-height: 100vh;
@@ -65,46 +87,30 @@ const LIKES = `const seen = (window.__likes ??= (() => {
 export const playgrounds: Record<string, L<Playground>> = {
   html: {
     de: {
-      title: 'Deine eigene Link-Seite',
-      task: 'In Instagram- oder TikTok-Profilen findest du oft einen Link zu so einer Seite. Hier erstellst du deine eigene.',
+      title: 'Deine Konzertseite',
+      task: 'Das Design dieser Seite ist schon fertig. Es fehlen aber die passenden Tags, bisher ist alles ein Absatz. Probier aus, wie sich die Seite mit jedem Tag verändert. Band, Acts und Bild kannst du dir selbst aussuchen.',
       files: ['html'],
-      start: {
-        html: `<h1>Dein Name</h1>
-<p>Ein Satz über dich.</p>
-
-<ul>
-  <li><a href="https://beats.example">Meine Playlist</a></li>
-</ul>
-`,
-        css: PAGE_CSS,
-      },
+      start: { html: concertHtml('Freitag, 19 Uhr, Jugendzentrum Nord', 'Tickets holen'), css: CONCERT_CSS },
       goals: [
-        { text: 'Ersetze den Text im `h1` durch deinen Namen oder einen Nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Dein Name'" },
-        { text: 'Ergänze die Liste, bis sie mindestens drei Links enthält. Setz jeden Link in ein eigenes `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
-        { text: 'Füg unter der Liste eine `<section>` mit einer Überschrift `<h2>` und einem Absatz `<p>` ein.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
+        { text: 'Mach aus dem Bandnamen eine Hauptüberschrift. Ersetz `<p>` durch `<h1>` und `</p>` durch `</h1>`.', check: CONCERT_CHECKS[0]! },
+        { text: 'Füg darunter ein Bild ein. Als `src` kannst du `/img/stage.svg`, `/img/city.svg` oder `/img/desert.svg` verwenden. In `alt` beschreibst du, was darauf zu sehen ist.', check: CONCERT_CHECKS[1]! },
+        { text: 'Mach aus den drei Acts eine Liste mit `<ul>` und `<li>`.', check: CONCERT_CHECKS[2]! },
+        { text: 'Mach aus „Tickets holen“ einen Link mit `<a>` und `href`.', check: CONCERT_CHECKS[3]! },
       ],
-      hint: 'Kopier die ganze Zeile von `<li>` bis `</li>` und ändere den Wert von `href` und den Linktext. Für die `<section>` schreibst du `<h2>…</h2>` und `<p>…</p>` zwischen `<section>` und `</section>`.',
+      hint: 'Ein Bild sieht so aus: `<img src="/img/city.svg" alt="Stadt bei Nacht">`. Bei der Liste schreibst du `<ul>` vor den ersten und `</ul>` hinter den letzten Act. Jeder Act steht dann zwischen `<li>` und `</li>`. Der Link beginnt mit `<a href="https://tickets.example">` und endet mit `</a>`.',
     },
     en: {
-      title: 'Your own link page',
-      task: 'Build a page of links like the ones you often see in Instagram or TikTok bios.',
+      title: 'Your concert page',
+      task: 'The design of this page is ready, but everything is still a paragraph. Add the right tags and watch how each one changes the page. You can choose your own band, acts and picture.',
       files: ['html'],
-      start: {
-        html: `<h1>Your name</h1>
-<p>One sentence about you.</p>
-
-<ul>
-  <li><a href="https://beats.example">My playlist</a></li>
-</ul>
-`,
-        css: PAGE_CSS,
-      },
+      start: { html: concertHtml('Friday, 7 pm, Youth Centre North', 'Get tickets'), css: CONCERT_CSS },
       goals: [
-        { text: 'Replace the text in the `h1` with your name or a nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Your name'" },
-        { text: 'Add links until you have at least three in the list. Put each one in its own `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
-        { text: 'Add a `<section>` below the list with an `<h2>` and a `<p>` inside.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
+        { text: 'Turn the band name into the main heading. Replace `<p>` with `<h1>` and `</p>` with `</h1>`.', check: CONCERT_CHECKS[0]! },
+        { text: 'Add a picture below it. For `src`, you can use `/img/stage.svg`, `/img/city.svg` or `/img/desert.svg`. In `alt`, describe what the picture shows.', check: CONCERT_CHECKS[1]! },
+        { text: 'Turn the three acts into a list with `<ul>` and `<li>`.', check: CONCERT_CHECKS[2]! },
+        { text: 'Turn “Get tickets” into a link with `<a>` and `href`.', check: CONCERT_CHECKS[3]! },
       ],
-      hint: 'Copy the whole line from `<li>` to `</li>`, then change `href` and the text. In your new `<section>`, put `<h2>…</h2>` and `<p>…</p>` between the opening `<section>` and closing `</section>` tags.',
+      hint: 'A picture looks like this: `<img src="/img/city.svg" alt="City at night">`. For the list, write `<ul>` before the first act and `</ul>` after the last one. Each act goes between `<li>` and `</li>`. The link starts with `<a href="https://tickets.example">` and ends with `</a>`.',
     },
   },
   js: {

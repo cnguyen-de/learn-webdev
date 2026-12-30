@@ -1,4 +1,5 @@
 import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import TagWriter from '~/components/widgets/TagWriter.vue'
 import NestingTree from '~/components/widgets/NestingTree.vue'
 import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
@@ -24,18 +25,42 @@ Mit **Attributen** machst du zusätzliche Angaben zu einem Element. Bei einem Li
 <a href="https://beats.example">Hör dir das an</a>
 ```
 
+## Welche Tags du schließen musst
+
+Das schließende Tag zeigt dem Browser, wo der Inhalt eines Elements endet. Es sieht aus wie das öffnende, hat aber einen Schrägstrich vor dem Namen. Manche Elemente haben keinen Inhalt. Bei einem Bild gibst du alles in Attributen an, deshalb gibt es kein `</img>`.
+
+```html
+<img src="/img/stage.svg" alt="Konzertbühne">
+```
+
+In `src` steht die Adresse des Bildes. Den Text in `alt` liest ein Vorleseprogramm vor. Er erscheint auch, wenn das Bild nicht geladen werden kann.
+
+- **Mit schließendem Tag:** `<h1>`, `<p>`, `<strong>`, `<a>`, `<button>`, `<ul>`, `<li>`, `<section>`
+- **Ohne schließendes Tag:** `<img>` für ein Bild, `<br>` für einen Zeilenumbruch, `<hr>` für eine Trennlinie, `<input>` für ein Eingabefeld
+
+<TagWriter client:visible lang="de" />
+
 ## Elemente liegen ineinander
 
 Elemente können andere Elemente enthalten. So entsteht ein Baum aus Eltern und Kindern. Wenn du den Code einrückst, siehst du leichter, welches Element in welchem steckt. Für den Browser spielt die Einrückung dabei keine Rolle. Das zuletzt geöffnete Element schließt du zuerst, wie hier bei `<p><strong>…</strong></p>`.
 
 <NestingTree client:visible lang="de" />
 
-## Bau deine eigene Seite
+In einer Liste steht jeder Eintrag in einem eigenen `<li>`. Um alle Einträge herum kommt `<ul>`. Andere Elemente dürfen nicht direkt in `<ul>` stehen.
 
-Während du tippst, siehst du in der Vorschau, was sich auf deiner Seite ändert.
+```html
+<ul>
+  <li>Night Shift</li>
+  <li>Slow Rain</li>
+</ul>
+```
 
-<LessonPlayground client:visible lang="de" lesson="html" checkpoint="page" />
+## Bau eine Konzertseite
 
-In der nächsten Lektion gestaltest du die Seite mit CSS.
+Während du tippst, siehst du in der Vorschau, was sich ändert. Ist im HTML ein Fehler, steht unter dem Editor, in welcher Zeile du nachsehen musst.
+
+<LessonPlayground client:visible lang="de" lesson="html" checkpoint="concert" />
+
+Das CSS für diese Seite war schon fertig. In der nächsten Lektion schreibst du es selbst.
 
 <QuizCards client:visible lang="de" lesson="html" />

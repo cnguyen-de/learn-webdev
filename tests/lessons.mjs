@@ -54,12 +54,21 @@ const PLAY = {
   },
   async html(page) {
     for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'The same text, five tags').getByRole('button', { name: tag, exact: true }).click()
+    const writer = widget(page, 'Opening and closing')
+    for (const html of ['<p>Doors</p>', '<h1>Night Shift</h1>', '<img src="/img/stage.svg" alt="Stage">', '<p>Friday<br>Youth Centre</p>', '<button>Tickets</button>']) {
+      await writer.getByLabel('Your HTML').fill(html)
+      await writer.getByRole('button', { name: 'Next' }).click()
+    }
     const tree = widget(page, 'Code and elements')
     for (const line of ['<section>', '<button>', '<main>']) {
       await tree.getByRole('button', { name: line }).click()
       await tree.getByRole('button', { name: 'Next', exact: true }).click()
     }
-    await editor(page, null, () => '<h1>Mia</h1><ul>' + '<li><a href="#">x</a></li>'.repeat(3) + '</ul><section><h2>Hi</h2><p>Text</p></section>')
+    const concert = (list) => `<h1>Mia</h1>\n<img src="/img/city.svg" alt="City">\n<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n${list}\n<a href="https://tickets.example">Tickets</a>`
+    await editor(page, null, () => concert('<section></section>\n</ul>'))
+    await page.getByText('Line 7: <section> can’t go directly inside <ul>').waitFor()
+    await page.getByText('Almost there. Fix the mistake').waitFor()
+    await editor(page, null, () => concert('</ul>'))
     await wait(2500)
   },
   async css(page) {

@@ -32,8 +32,8 @@ export const lessons: Lesson[] = [
     id: 'html',
     title: { de: 'Der Aufbau einer HTML-Seite', en: 'Structuring a page with HTML' },
     promise: { de: 'Du schreibst das HTML für deine erste eigene Seite und lernst dabei, wie die Elemente zusammengehören.', en: 'Write the HTML for your first page and see how the elements fit together.' },
-    minutes: 13, tone: '#f5bd41', glyph: '<h1>',
-    checkpoints: ['tags', 'nesting', 'page', 'quiz'],
+    minutes: 16, tone: '#f5bd41', glyph: '<h1>',
+    checkpoints: ['tags', 'write', 'nesting', 'concert', 'quiz'],
   },
   {
     id: 'css',

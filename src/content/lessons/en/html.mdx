@@ -1,4 +1,5 @@
 import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import TagWriter from '~/components/widgets/TagWriter.vue'
 import NestingTree from '~/components/widgets/NestingTree.vue'
 import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
@@ -24,18 +25,42 @@ You can add extra details called **attributes** to a tag. For example, a link ne
 <a href="https://beats.example">Listen to this</a>
 ```
 
+## Which tags you need to close
+
+A closing tag tells the browser where an element’s content ends. It looks like the opening tag but has a slash before the name. Some elements have no content. For an image, you put everything in attributes, so there’s no `</img>`.
+
+```html
+<img src="/img/stage.svg" alt="Concert stage">
+```
+
+The `src` attribute holds the address of the image. Screen readers read out the text in `alt`, and it also appears if the image can’t be loaded.
+
+- **With a closing tag:** `<h1>`, `<p>`, `<strong>`, `<a>`, `<button>`, `<ul>`, `<li>`, `<section>`
+- **Without a closing tag:** `<img>` for an image, `<br>` for a line break, `<hr>` for a dividing line, `<input>` for an input field
+
+<TagWriter client:visible lang="en" />
+
 ## Nesting elements
 
 When you put one element inside another, the outer element is the parent and the inner one is its child. Together, the elements form a tree. The browser doesn’t need indentation to work out the structure, but it helps you see what goes where. Close the tag you opened last first, as in `<p><strong>…</strong></p>`.
 
 <NestingTree client:visible lang="en" />
 
-## Build your own page
+In a list, each item goes in its own `<li>`, and `<ul>` goes around all of them. You can’t put other elements directly inside `<ul>`.
 
-The preview updates as you type your HTML.
+```html
+<ul>
+  <li>Night Shift</li>
+  <li>Slow Rain</li>
+</ul>
+```
 
-<LessonPlayground client:visible lang="en" lesson="html" checkpoint="page" />
+## Build a concert page
 
-In the next lesson, you’ll use CSS to change how your page looks.
+The preview updates as you type. If there’s a mistake in your HTML, a message below the editor tells you which line it’s on.
+
+<LessonPlayground client:visible lang="en" lesson="html" checkpoint="concert" />
+
+The CSS for this page was already written. In the next lesson, you’ll write your own.
 
 <QuizCards client:visible lang="en" lesson="html" />
