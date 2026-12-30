@@ -1,0 +1,51 @@
+import EventLab from '~/components/widgets/EventLab.vue'
+import DomConsole from '~/components/widgets/DomConsole.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Variablen, Bedingungen und Schleifen kennst du vermutlich schon, vielleicht aus Scratch oder Python. In **JavaScript** sehen sie nur etwas anders aus:
+
+```js
+let likes = 128          // Variable, darf sich ändern
+const name = 'Mia'       // Konstante, bleibt gleich
+
+if (likes >= 100) {      // Bedingung
+  console.log('Wow, ' + name)
+}
+```
+
+Drei Zeichen, die oft verwechselt werden: `=` speichert einen Wert, `===` prüft auf Gleichheit, `>=` heißt „mindestens“. Und `+` hat zwei Aufgaben: Zahlen addiert es, Texte hängt es aneinander. Steht eine Zahl in Anführungszeichen, zählt sie als Text.
+
+Neu ist vor allem, wie dein Code mit der Seite spricht. Darum geht es hier.
+
+## Events: Code, der auf etwas wartet
+
+Ein Programm auf einer Webseite läuft nicht von oben nach unten durch und ist dann fertig. Es wartet auf **Events**: einen Klick, eine Taste, eine Bewegung. Du legst fest, welche Funktion dann ausgeführt wird.
+
+<EventLab client:visible lang="de" />
+
+Die Funktion steht dort ohne Klammern. `playKick` übergibt die Funktion, `playKick()` würde sie sofort ausführen.
+
+Was du mit `let` in einer Funktion anlegst, entsteht bei jedem Aufruf neu. Soll sich dein Programm etwas zwischen zwei Klicks merken, muss die Variable außerhalb stehen.
+
+## Das DOM: die Seite als Objekt
+
+Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `document.querySelector()` holst du dir ein Element daraus. Als Suchbegriff benutzt du einen CSS-Selektor. Danach kannst du es verändern:
+
+- `element.textContent = '…'` ändert den Text.
+- `element.classList.add('…')` gibt ihm eine CSS-Klasse.
+- `element.remove()` löscht es.
+
+<DomConsole client:visible lang="de" />
+
+<FuchsiTip>**Das geht auf jeder Webseite.** Drück F12 und öffne die Konsole. Du änderst dabei nur deine eigene Kopie, nach dem Neuladen ist alles wie vorher. Deshalb beweist ein Screenshot von einem Chat oder Profil auch gar nichts.</FuchsiTip>
+
+## Alles zusammen: ein Like-Button
+
+Event, Variable, Bedingung und DOM in einem. Der Button hier hat noch einen Fehler, den echte Apps nicht haben sollten.
+
+<LessonPlayground client:visible lang="de" lesson="js" checkpoint="like" />
+
+<QuizCards client:visible lang="de" lesson="js" />

@@ -1,0 +1,51 @@
+import EventLab from '~/components/widgets/EventLab.vue'
+import DomConsole from '~/components/widgets/DomConsole.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+You probably know variables, conditions and loops already, maybe from Scratch or Python. In **JavaScript** they just look a little different:
+
+```js
+let likes = 128          // variable, may change
+const name = 'Mia'       // constant, stays the same
+
+if (likes >= 100) {      // condition
+  console.log('Wow, ' + name)
+}
+```
+
+Three signs that are often mixed up: `=` stores a value, `===` checks whether two things are equal, `>=` means “at least”. And `+` has two jobs: it adds numbers, but it joins texts together. A number in quote marks counts as text.
+
+What is really new is how your code talks to the page. That is what this lesson is about.
+
+## Events: code that waits for something
+
+A program on a website does not run from top to bottom and then stop. It waits for **events**: a click, a key, a movement. You decide which function runs when one happens.
+
+<EventLab client:visible lang="en" />
+
+The function is written without brackets there. `playKick` hands over the function, `playKick()` would run it right away.
+
+Whatever you create with `let` inside a function is created again on every call. If your program should remember something between two clicks, the variable has to be outside.
+
+## The DOM: the page as an object
+
+From your HTML the browser builds a tree of objects, the **DOM**. With `document.querySelector()` you get an element from it. You search with a CSS selector. Then you can change the element:
+
+- `element.textContent = '…'` changes the text.
+- `element.classList.add('…')` gives it a CSS class.
+- `element.remove()` deletes it.
+
+<DomConsole client:visible lang="en" />
+
+<FuchsiTip>**This works on any website.** Press F12 and open the console. You only change your own copy, and after a reload everything is back to normal. That is also why a screenshot of a chat or a profile proves nothing.</FuchsiTip>
+
+## All together: a like button
+
+Event, variable, condition and DOM in one. This button still has a bug that real apps should not have.
+
+<LessonPlayground client:visible lang="en" lesson="js" checkpoint="like" />
+
+<QuizCards client:visible lang="en" lesson="js" />
