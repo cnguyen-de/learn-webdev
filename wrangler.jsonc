@@ -2,8 +2,9 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "learn-webdev",
   "compatibility_date": "2026-12-01",
-  // Static files only, no server code.
-  "assets": { "directory": "./dist" },
+  // Only redirects http:// to https://. Scripts, fonts and images skip it.
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/*", "!/_astro/*", "!/img/*"] },
   "workers_dev": false,
   "routes": [{ "pattern": "learn.may-solutions.io", "custom_domain": true }]
 }
