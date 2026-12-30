@@ -6,7 +6,7 @@ withDefaults(defineProps<{ variant?: 'solid' | 'tone' | 'quiet'; size?: 'sm' | '
 const variants = {
   solid: 'bg-ink text-white hover:bg-[#3a3346]',
   tone: 'bg-tone text-ink hover:brightness-95',
-  quiet: 'bg-white text-ink ring-1 ring-inset ring-ink/20 hover:bg-ink/5',
+  quiet: 'bg-white text-ink ring-1 ring-inset ring-ink/20 hover:bg-[#e6e3ec]',
 }
 const sizes = { sm: 'min-h-10 px-4 text-[0.95rem]', md: 'min-h-12 px-6 text-[1.0625rem]' }
 </script>
