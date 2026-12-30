@@ -70,7 +70,8 @@ const look = (option: string) => {
       </button>
     </div>
     <div v-if="question">
-      <p class="text-xl font-semibold"><RichText :text="question.q" /></p>
+      <p class="text-sm font-semibold text-tone-deep">{{ t.count }} {{ index + 1 }} / {{ questions.length }}</p>
+      <p class="mt-1 text-xl font-semibold"><RichText :text="question.q" /></p>
       <pre v-if="question.code" class="mt-4 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-[0.95rem] leading-relaxed text-white">{{ question.code }}</pre>
       <div class="mt-4 grid gap-3 md:grid-cols-2">
         <button
