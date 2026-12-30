@@ -138,14 +138,14 @@ export default {
       minutes: 6,
       steps: {
         de: [
-          'Such in `style.css` ganz unten `@keyframes dance`. Dort steht, wie sich die Tiere bewegen. Bei `0px` bleiben sie noch stehen.',
+          'Such in `style.css` weiter unten `@keyframes dance`. Dort steht, wie sich die Tiere bewegen. Bei `0px` bleiben sie noch stehen.',
           'Mach aus `translateY(0px)` zum Beispiel `translateY(-14px)`. Damit hüpfen die Tiere nach oben.',
           'Jetzt schaltest du den Tanz ein. Schreib in die leere Regel darunter: `animation: dance var(--beat) infinite;`',
           'Drück auf Play. `var(--beat)` ist genau so lang wie ein Schlag deiner Musik.',
           'Extra: Schreib hinter `translateY(-14px)` noch `rotate(5deg)`.',
         ],
         en: [
-          'At the bottom of `style.css`, find `@keyframes dance`. It says how the animals move. At `0px`, they stay where they are.',
+          'Further down in `style.css`, find `@keyframes dance`. It says how the animals move. At `0px`, they stay where they are.',
           'Change `translateY(0px)` to `translateY(-14px)`, for example. That makes the animals hop up.',
           'Now switch the dance on. Write this in the empty rule below: `animation: dance var(--beat) infinite;`',
           'Press Play. `var(--beat)` lasts exactly as long as one beat of your music.',
@@ -174,36 +174,42 @@ export default {
       id: 'drop',
       title: { de: 'Der große Drop', en: 'The big drop' },
       story: {
-        de: 'Unter der Bühne ist ein roter Button. Niemand hat ihn angeschlossen. Trau dich.',
-        en: 'There is a red button below the stage. Nobody has plugged it in yet. Go on.',
+        de: 'Der rote Button unter der Bühne kann noch nicht viel. Bau einen richtigen Drop ein.',
+        en: 'The red button below the stage doesn’t do much yet. Give it a proper drop.',
       },
       file: 'js',
-      concept: { de: 'Funktionen aufrufen', en: 'Calling functions' },
+      concept: { de: 'Eine Funktion erweitern', en: 'Extending a function' },
       minutes: 4,
       steps: {
         de: [
-          'Such in `script.js` den Teil mit `dropButton`. Der rote Button reagiert schon auf Klicks, aber es passiert noch nichts.',
-          'Schreib in die leere Zeile zwischen den geschweiften Klammern `dropTheBeat()`. Damit rufst du die Funktion für den Drop auf.',
-          'Drück auf „Code ausführen“ und dann auf Play. Warte kurz und klick auf den roten Button.',
+          'Such in `script.js` die Funktion `dropTheBeat`. Sie läuft bei jedem Klick auf den roten Button und spielt bisher nur einen Ton.',
+          'Die Band soll beim Drop schneller werden. Schreib dafür `setSpeed(150)` unter `play(\'boom\')`. Das Tempo kannst du selbst aussuchen.',
+          'Schalte in der nächsten Zeile das Partylicht ein. Gib `stage` dafür mit `classList.add` die Klasse `party`. Die Regel dazu steht schon in `style.css`.',
+          'Drück auf „Code ausführen“ und auf Play. Klick dann auf den roten Button.',
+          'Extra: Ändere in `style.css` die Farbe bei `.stage.party`.',
         ],
         en: [
-          'In `script.js`, find the part with `dropButton`. The red button already reacts to clicks, but nothing happens yet.',
-          'In the empty line between the braces, write `dropTheBeat()`. This calls the function for the drop.',
-          'Press “Run my changes”, then press Play. Wait a moment and click the red button.',
+          'In `script.js`, find the function `dropTheBeat`. It runs every time you click the red button. So far, it only plays one sound.',
+          'The band should speed up at the drop. To do this, write `setSpeed(150)` below `play(\'boom\')`. You can pick the speed yourself.',
+          'In the next line, switch on the party light. Use `classList.add` to give `stage` the class `party`. The rule for it is already in `style.css`.',
+          'Press “Run my changes” and press Play. Then click the red button.',
+          'Extra: change the colour of `.stage.party` in `style.css`.',
         ],
       },
       hint: {
-        de: 'Schau dir weiter oben `clearButton` an. Dort steht an derselben Stelle `clearBeat()`. Die runden Klammern gehören dazu.',
-        en: 'Look at `clearButton` further up. It has `clearBeat()` in the same place. You need the parentheses too.',
+        de: 'Beide Zeilen gehören zwischen die geschweiften Klammern von `dropTheBeat`. Eine Klasse fügst du so hinzu: `element.classList.add(\'…\')`. Statt `element` schreibst du hier `stage`.',
+        en: 'Both lines go between the braces of `dropTheBeat`. This is how you add a class: `element.classList.add(\'…\')`. Here, write `stage` instead of `element`.',
       },
       solution: {
-        de: 'const dropButton = document.querySelector(\'#drop\')\n\ndropButton.addEventListener(\'click\', () => {\n  dropTheBeat()\n})',
-        en: 'const dropButton = document.querySelector(\'#drop\')\n\ndropButton.addEventListener(\'click\', () => {\n  dropTheBeat()\n})',
+        de: 'function dropTheBeat() {\n  play(\'boom\')\n  setSpeed(150)\n  stage.classList.add(\'party\')\n}',
+        en: 'function dropTheBeat() {\n  play(\'boom\')\n  setSpeed(150)\n  stage.classList.add(\'party\')\n}',
       },
       check: `
-        const before = window.__band.drops
+        const stage = document.querySelector('.stage'), before = window.__band.speed
+        if (stage.classList.contains('party')) return false
         document.querySelector('#drop').click()
-        return before === 0 && window.__band.drops > 0`,
+        // Projects saved with the older starter call the band's own drop.
+        return window.__band.drops > 0 || (stage.classList.contains('party') && window.__band.speed !== before)`,
     },
     {
       id: 'crowd',
@@ -218,25 +224,27 @@ export default {
       minutes: 8,
       steps: {
         de: [
-          'Such in `script.js` die Variable `hype`. Sie zählt schon, wie oft jemand auf das Publikum klickt.',
-          'Schreib unter `hype = hype + 1` ein `if`, das prüft, ob `hype === 5` ist.',
-          'Wenn das stimmt, soll `cheer()` laufen. Gib dem Publikum außerdem mit `crowd.classList.add(\'wild\')` die Klasse `wild`.',
+          'Such in `script.js` die Funktion `cheer`. Sie lässt das Publikum tanzen und klatschen, wird aber noch nirgends aufgerufen.',
+          'Darunter zählt `hype`, wie oft jemand auf das Publikum klickt. Schreib unter `hype = hype + 1` ein `if`, das prüft, ob `hype === 5` ist.',
+          'Wenn das stimmt, ruf `cheer()` auf.',
           'Drück auf „Code ausführen“ und klick fünfmal auf die Tiere ganz vorne.',
+          'Extra: Ruf `cheer()` auch in `dropTheBeat` auf. Dann jubelt das Publikum auch beim Drop.',
         ],
         en: [
-          'In `script.js`, find the variable `hype`. It already counts the clicks on the crowd.',
-          'Below `hype = hype + 1`, write an `if` that checks whether `hype === 5`.',
-          'If it is, run `cheer()`. Also give the crowd the class `wild` with `crowd.classList.add(\'wild\')`.',
+          'In `script.js`, find the function `cheer`. It makes the crowd dance and clap, but nothing calls it yet.',
+          'Below it, `hype` counts the clicks on the crowd. Under `hype = hype + 1`, write an `if` that checks whether `hype === 5`.',
+          'If it is, call `cheer()`.',
           'Press “Run my changes” and click the animals at the very front five times.',
+          'Extra: call `cheer()` in `dropTheBeat` too. Then the crowd also cheers at the drop.',
         ],
       },
       hint: {
-        de: 'So fängst du an: `if (hype === 5) {`. Darunter kommen die zwei Befehle und am Ende `}`. Alles steht noch in der Funktion, also vor `})`.',
-        en: 'Start like this: `if (hype === 5) {`. Then come the two commands and a `}` at the end. All of it goes inside the function, before the `})`.',
+        de: 'So fängst du an: `if (hype === 5) {`. Darunter kommt `cheer()` und dann `}`. Alles steht noch vor `})`.',
+        en: 'Start like this: `if (hype === 5) {`. Then comes `cheer()`, followed by a `}`. All of it goes before the `})`.',
       },
       solution: {
-        de: 'const crowd = document.querySelector(\'.crowd\')\nlet hype = 0\n\ncrowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add(\'wild\')\n  }\n})',
-        en: 'const crowd = document.querySelector(\'.crowd\')\nlet hype = 0\n\ncrowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add(\'wild\')\n  }\n})',
+        de: 'crowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n  }\n})',
+        en: 'crowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n  }\n})',
       },
       check: `
         const crowd = document.querySelector('.crowd')
@@ -299,7 +307,7 @@ export default {
     de: [
       'Gib der Band einen neuen Namen. Er steht im `<h1>` in `index.html`.',
       'Hol Greta auf die Bühne: Ihre `id` ist `goose`. Schreib ihr dann eine eigene Zeile in den Beat: `goose: \'....x...\'`.',
-      'Bau einen Zufalls-Button. `setBeat(randomBeat())` würfelt einen neuen Beat.',
+      'Bau in `index.html` einen neuen Button. Beim Klick soll `cheer()` laufen.',
       'Spiel die Melodie auf den Tasten 1 bis 8: `play(\'tune\', 1)` ist der tiefste Ton.',
       'Gib jeder Lampe eine eigene Farbe: `.light:nth-child(2)` ist die mittlere.',
       'Mach die Band schneller, solange sie spielt: `speed = speed + 10` und danach `setSpeed(speed)`.',
@@ -307,7 +315,7 @@ export default {
     en: [
       'Give the band a new name. It is in the `<h1>` in `index.html`.',
       'Bring Greta on stage: her `id` is `goose`. Then write her own line in the beat: `goose: \'....x...\'`.',
-      'Build a surprise button. `setBeat(randomBeat())` rolls a new beat.',
+      'Add a new button in `index.html`. Clicking it should run `cheer()`.',
       'Play the tune on keys 1 to 8: `play(\'tune\', 1)` is the lowest note.',
       'Give every lamp its own colour: `.light:nth-child(2)` is the middle one.',
       'Speed the band up while it plays: `speed = speed + 10`, then `setSpeed(speed)`.',

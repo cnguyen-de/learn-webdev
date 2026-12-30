@@ -1,3 +1,7 @@
+// Befehle für die Band. Du kannst sie überall in deinem Code benutzen:
+// play('boom')   spielt einen Ton, auch 'clap' oder 'tick'
+// setSpeed(150)  ändert das Tempo
+
 // Wie schnell ist die Band? Probier 80 oder 140!
 let speed = 104
 
@@ -49,16 +53,26 @@ onBeat(() => {
   sign.classList.toggle('tilt')
 })
 
-// Der rote Button reagiert schon auf Klicks, tut aber noch nichts
+// Der Drop: Diese Funktion läuft, wenn du auf den roten Button klickst
+const stage = document.querySelector('.stage')
 const dropButton = document.querySelector('#drop')
 
-dropButton.addEventListener('click', () => {
+function dropTheBeat() {
+  play('boom')
   
-})
+}
 
-// Bonus: Hier wird gezählt, wie oft jemand auf das Publikum klickt
+dropButton.addEventListener('click', dropTheBeat)
+
+// Bonus: Das Publikum
 const crowd = document.querySelector('.crowd')
 let hype = 0
+
+function cheer() {
+  // So jubelt das Publikum
+  crowd.classList.add('wild')
+  play('clap')
+}
 
 crowd.addEventListener('click', () => {
   hype = hype + 1

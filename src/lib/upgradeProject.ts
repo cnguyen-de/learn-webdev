@@ -1,19 +1,25 @@
 import type { Code } from './runner.ts'
 
 /** What the newer band starter brings along, by file. Each part starts with its own comment. */
-const PARTS = { css: ['@keyframes dance', '.playing .player'], js: ['dropButton', 'crowd', 'keydown'] } as const
+const PARTS = { css: ['.stage.party', '@keyframes dance', '.playing .player', '.wild .fan'], js: ['dropButton', '.crowd', 'keydown'] } as const
+/** Prepared parts of earlier versions. They are only replaced if the student has not touched them. */
+const UNTOUCHED = [
+  /\n\/\/[^\n]*\nconst dropButton = [^\n]*\n\ndropButton\.addEventListener\('click', \(\) => \{\s*\}\)\n/,
+  /\n\/\/[^\n]*\nconst crowd = [^\n]*\nlet hype = 0\n\ncrowd\.addEventListener\('click', \(\) => \{\n  hype = hype \+ 1\s*\}\)\n/,
+]
 
 /**
- * Projects saved before 30 December 2026 lack the prepared parts that the missions now mention.
+ * Projects saved before 31 December 2026 lack the prepared parts that the missions now mention.
  * Adds the missing ones at the end and keeps everything the student wrote.
- * The old starter wrote `function () {`; replacing it also marks the code as upgraded.
  */
 export function upgradeProject(saved: Code, starter: Code): Code {
-  if (!/addEventListener\('click', function \(\)/.test(saved.js)) return { ...saved }
-  const add = (file: 'css' | 'js') => {
+  if (saved.js.includes('function cheer')) return { ...saved }
+  const add = (file: 'css' | 'js', text: string) => {
     const parts = starter[file].split(/\n(?=\/\*|\/\/)/)
-    const missing = PARTS[file].filter((key) => !saved[file].includes(key)).map((key) => parts.find((p) => p.includes(key))?.trimEnd())
-    return `${[saved[file].trimEnd(), ...missing.filter(Boolean)].join('\n\n')}\n`
+    const missing = PARTS[file].filter((key) => !text.includes(key)).map((key) => parts.find((p) => p.includes(key))?.trimEnd())
+    return `${[text.trimEnd(), ...missing.filter(Boolean)].join('\n\n')}\n`
   }
-  return { html: saved.html, css: add('css'), js: add('js').replace(/function \((event)?\) \{/g, (_, arg = '') => `(${arg}) => {`) }
+  const js = UNTOUCHED.reduce((text, part) => text.replace(part, ''), saved.js).replace(/function \((event)?\) \{/g, (_, arg = '') => `(${arg}) => {`)
+  const commands = js.includes('setSpeed(150)') ? '' : `${starter.js.split('\n\n')[0]}\n\n`
+  return { html: saved.html, css: add('css', saved.css), js: commands + add('js', js) }
 }

@@ -57,6 +57,11 @@
   color: white;
 }
 
+/* The party light: this rule applies when the stage has the class party */
+.stage.party {
+  background-color: #c8442f;
+}
+
 /* The dance: how the animals move on every beat */
 @keyframes dance {
   50% {
@@ -67,4 +72,9 @@
 /* This rule only applies while the music is playing */
 .playing .player {
   
+}
+
+/* Bonus: how the crowd dances when it has the class wild */
+.wild .fan {
+  animation: dance var(--beat) infinite;
 }

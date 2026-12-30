@@ -57,6 +57,11 @@
   color: white;
 }
 
+/* Das Partylicht: Diese Regel gilt, wenn die Bühne die Klasse party hat */
+.stage.party {
+  background-color: #c8442f;
+}
+
 /* Der Tanz: So bewegen sich die Tiere bei jedem Schlag */
 @keyframes dance {
   50% {
@@ -67,4 +72,9 @@
 /* Diese Regel gilt nur, solange die Musik läuft */
 .playing .player {
   
+}
+
+/* Bonus: So tanzt das Publikum, wenn es die Klasse wild hat */
+.wild .fan {
+  animation: dance var(--beat) infinite;
 }
