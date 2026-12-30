@@ -1,0 +1,150 @@
+/**
+ * Plays every widget of every lesson to the end, like a student would, and checks that every checkpoint is reached.
+ * Usage: node tests/lessons.mjs [lesson-id]   (needs `pnpm build && pnpm preview`)
+ */
+import { chromium } from 'playwright'
+
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321'
+const only = process.argv[2]
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+const quiz = async (page) => {
+  const box = page.locator('section[aria-label="Test yourself"]')
+  await box.scrollIntoViewIfNeeded()
+  for (let q = 0; q < 5; q++) {
+    for (const option of await box.locator('.grid button').all()) {
+      await option.click()
+      if (await box.getByRole('button', { name: /Next question|OK/ }).count()) break
+    }
+    await box.getByRole('button', { name: /Next question|OK/ }).click()
+  }
+}
+const slide = (range, value) => range.fill(String(value))
+const editor = async (page, find, replace) => {
+  const code = page.locator('.cm-content')
+  await code.scrollIntoViewIfNeeded()
+  const text = (await code.locator('.cm-line').allInnerTexts()).map((l) => l.replace(/\n$/, '')).join('\n')
+  await code.fill(replace(text))
+}
+
+const widget = (page, title) => page.locator(`section[aria-label="${title}"]`)
+
+const PLAY = {
+  async journey(page) {
+    const trip = widget(page, 'Pressing Enter, in slow motion')
+    await trip.getByRole('button', { name: 'Press Enter' }).click()
+    for (let i = 0; i < 6; i++) await trip.getByRole('button', { name: 'Next step' }).click()
+    const dns = widget(page, 'Ask DNS yourself')
+    for (const name of ['beats.example', 'beats.example', 'nope.example']) {
+      await dns.getByLabel('Domain').fill(name)
+      await page.keyboard.press('Enter')
+    }
+    for (const part of ['https://', 'beats.example', ':443', '/songs/night', '?speed=120']) await widget(page, 'Taking a URL apart').getByRole('button', { name: part, exact: true }).click()
+  },
+  async secure(page) {
+    for (const port of [443, 25565, 25, 80, 22]) await page.getByRole('button', { name: `Port ${port},` }).click()
+    for (const mode of ['http://', 'https://']) {
+      await page.getByRole('button', { name: mode, exact: true }).click()
+      await page.getByRole('button', { name: 'Log in', exact: true }).click()
+      await wait(4000)
+    }
+    for (let n = 1; n <= 9; n++) {
+      if (n === 7) await page.getByRole('button', { name: 'Request packet 7 again' }).click()
+      await page.getByRole('button', { name: `Packet ${n}`, exact: true }).click()
+    }
+  },
+  async html(page) {
+    for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'One text, five tags').getByRole('button', { name: tag, exact: true }).click()
+    const tree = widget(page, 'Code and elements')
+    for (const line of ['<section>', '<button>', '<main>']) {
+      await tree.getByRole('button', { name: line }).click()
+      await tree.getByRole('button', { name: 'Next', exact: true }).click()
+    }
+    await editor(page, null, () => '<h1>Mia</h1><ul>' + '<li><a href="#">x</a></li>'.repeat(3) + '</ul><section><h2>Hi</h2><p>Text</p></section>')
+    await wait(2500)
+  },
+  async css(page) {
+    for (const v of ['gold', '40px', '50%', 'black', '1.3']) await widget(page, 'Design a music player').getByRole('button', { name: v, exact: true }).click()
+    for (const s of ['li', '.new', '#hit', 'li.new', '.playlist li']) {
+      await page.getByLabel('Your selector').fill(s)
+      await page.getByRole('button', { name: 'Next round' }).click()
+    }
+    const box = widget(page, 'The box model').locator('input')
+    await slide(box.nth(0), 30)
+    await slide(box.nth(1), 4)
+  },
+  async layout(page) {
+    const puzzle = widget(page, 'Flexbox puzzle')
+    for (const picks of [['center'], ['end'], ['space-between'], ['end'], ['center', 'center'], ['column', 'end']]) {
+      for (const [i, v] of picks.entries()) await puzzle.getByRole('button', { name: v, exact: true }).nth(picks[0] === v && i ? i : 0).click()
+      await puzzle.getByRole('button', { name: /Next level|OK/ }).click()
+    }
+    await page.getByRole('switch').click()
+    await slide(widget(page, 'Phone or laptop?').locator('input'), 30)
+    await slide(widget(page, 'Phone or laptop?').locator('input'), 95)
+  },
+  async js(page) {
+    const lab = widget(page, 'Connect an event to a function')
+    for (const trick of ['playKick', 'turn', 'paint']) {
+      await lab.locator('select').nth(1).selectOption(trick)
+      await lab.getByRole('button').click({ force: true })
+    }
+    const dom = widget(page, 'Change a finished page')
+    for (const line of ["const title = document.querySelector('h1')", "title.textContent = 'Mia'", "document.querySelector('.ad').remove()", "document.body.classList.add('dark')", "document.querySelector('#followers').textContent = '1.000.000'"]) {
+      await dom.getByLabel('Line of JavaScript').fill(line)
+      await page.keyboard.press('Enter')
+      await dom.getByText(line).waitFor()
+    }
+    await editor(page, null, (code) => code.replace('likes = likes + 1', "liked = !liked\n  likes = liked ? likes + 1 : likes - 1\n  button.classList.toggle('liked', liked)\n  message.textContent = liked ? 'Yes' : 'Do you like this?'"))
+    await wait(2500)
+  },
+  async motion(page) {
+    const frames = widget(page, 'Frames per second').locator('input')
+    await slide(frames.nth(0), 60)
+    await slide(frames.nth(1), 8)
+    const lab = widget(page, 'Jump physics')
+    const jump = async (power, gravity) => {
+      await slide(lab.locator('input').nth(0), power)
+      await slide(lab.locator('input').nth(1), gravity)
+      await lab.getByRole('button', { name: 'Jump!' }).click()
+      await lab.getByRole('status').filter({ hasText: /\w/ }).waitFor({ timeout: 6000 })
+    }
+    await jump(13, 0.5)
+    await jump(7, 0.1)
+    await page.getByRole('button', { name: /Player, move it/ }).focus()
+    for (let i = 0; i < 26; i++) await page.keyboard.press('ArrowRight')
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown')
+  },
+}
+
+const browser = await chromium.launch()
+const results = await Promise.all(
+  Object.entries(PLAY).filter(([id]) => !only || id === only).map(async ([id, play]) => {
+    const page = await (await browser.newContext({ viewport: { width: 1100, height: 900 } })).newPage()
+    page.setDefaultTimeout(9000)
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+    try {
+      await page.goto(`${BASE}/en/lessons/${id}`)
+      // Islands hydrate when seen, so visit the whole page once.
+      for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) {
+        await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y)
+        await wait(120)
+      }
+      await wait(500)
+      await play(page)
+      await quiz(page)
+      await wait(300)
+    } catch (e) {
+      errors.push(e.message.split('\n').slice(0, 3).join(' '))
+    }
+    const steps = await page.getByRole('img', { name: /done$/ }).first().getAttribute('aria-label').catch(() => '?')
+    const [got, all] = steps.split(/\D+/)
+    const ok = got === all && !errors.length
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${id}: ${steps} ${errors.join(' | ')}`)
+    return ok
+  }),
+)
+await browser.close()
+process.exit(results.every(Boolean) ? 0 : 1)
