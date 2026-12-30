@@ -1,0 +1,42 @@
+import SiteJourney from '~/components/widgets/SiteJourney.vue'
+import DnsTerminal from '~/components/widgets/DnsTerminal.vue'
+import UrlParts from '~/components/widgets/UrlParts.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+
+Du tippst eine Adresse ein, drückst Enter, und die Seite ist da. Dazwischen liegt etwa eine Zehntelsekunde, in der erstaunlich viel passiert.
+
+Eine Webseite besteht aus Dateien. Sie liegen auf einem anderen Computer, dem **Server**. Er läuft rund um die Uhr und wartet auf Anfragen. Dein Browser muss ihn finden, eine Verbindung aufbauen und die Dateien abholen.
+
+<SiteJourney client:visible lang="de" />
+
+Diese Zeitleiste gibt es wirklich: Drück am Computer F12, öffne den Tab „Netzwerk“ und lade eine Seite neu. Du siehst dann jede einzelne Datei und wie lange sie gebraucht hat.
+
+## DNS: vom Namen zur Nummer
+
+Jeder Server ist über eine **IP-Adresse** erreichbar, zum Beispiel `203.0.113.7`. Weil sich das niemand merken will, gibt es Domains wie `beats.example`. Das **DNS** (Domain Name System) übersetzt zwischen beiden.
+
+Antworten werden eine Weile gespeichert, im sogenannten **Cache**. Deshalb geht der zweite Besuch schneller.
+
+<DnsTerminal client:visible lang="de" />
+
+## Was in einer URL steckt
+
+Die vollständige Adresse einer Seite heißt **URL**. Jeder Teil davon sagt dem Browser etwas anderes.
+
+<UrlParts client:visible lang="de" />
+
+## Statuscodes: was der Server antwortet
+
+Jede Antwort beginnt mit einer dreistelligen Zahl, dem **Statuscode**. Die erste Ziffer verrät schon, worum es geht:
+
+- <a href="https://http.cat/200" target="_blank" rel="noreferrer">`200`</a>: Alles in Ordnung, hier ist die Seite.
+- <a href="https://http.cat/301" target="_blank" rel="noreferrer">`301`</a>: Die Seite ist umgezogen, der Browser geht automatisch zur neuen Adresse.
+- <a href="https://http.cat/404" target="_blank" rel="noreferrer">`404`</a>: Der Server ist da, aber unter diesem Pfad gibt es nichts.
+- <a href="https://http.cat/500" target="_blank" rel="noreferrer">`500`</a>: Im Programm auf dem Server ist etwas schiefgegangen.
+
+Codes mit 4 bedeuten also: Mit der Anfrage stimmt etwas nicht. Codes mit 5 bedeuten: Der Fehler liegt beim Server. Findet der Browser dagegen gar keinen Server, bekommst du auch keinen Statuscode, sondern eine Fehlermeldung vom Browser selbst.
+
+Probier es aus: Öffne diese Seite in einem neuen Tab und häng `/gibtsnicht` an die Adresse. Alle anderen Codes findest du auf <a href="https://http.cat/" target="_blank" rel="noreferrer">http.cat</a>, jeden mit passendem Katzenfoto. Tipp oben auf einen Code, um seins zu sehen.
+
+<QuizCards client:visible lang="de" lesson="journey" />

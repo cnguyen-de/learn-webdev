@@ -1,0 +1,191 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref, useTemplateRef } from 'vue'
+import type { Lang } from '~/lib/i18n'
+import { useCheckpoint } from '~/lib/checkpoint'
+import { sound } from '~/lib/sound'
+import WidgetFrame from '~/components/ui/WidgetFrame.vue'
+import BaseButton from '~/components/ui/BaseButton.vue'
+
+const props = defineProps<{ lang: Lang }>()
+const { done, complete } = useCheckpoint('journey', 'journey')
+
+/** Centre points of the three computers, in % of the stage. */
+const SPOT = { browser: [19, 58], dns: [50, 17], server: [81, 58] } as const
+type Place = keyof typeof SPOT
+interface Leg { from: Place; to: Place; text: string }
+interface Step { id: string; ms: number; legs: Leg[]; title: string; text: string }
+
+const t = {
+  de: {
+    title: 'Einmal Enter drücken, in Zeitlupe', task: 'Öffne beats.example Schritt für Schritt. Danach schalte auf http um und vergleiche.',
+    start: 'Enter drücken', next: 'Nächster Schritt', back: 'Zurück', again: 'Nochmal', auto: 'Automatisch', stop: 'Anhalten', step: 'Schritt', total: 'Gesamt', server: 'Webserver', dns: 'DNS-Server', page: 'Beats', sub: 'Dein Beat in 16 Schritten', waiting: 'wartet auf Antwort', note: 'Die Zeiten sind typische Beispielwerte.', time: 'Was wie lange dauert',
+    names: { url: 'Adresse', dns: 'DNS', tcp: 'Verbindung', tls: 'Verschlüsselung', req: 'Anfrage', res: 'Antwort', render: 'Aufbau' } as Record<string, string>,
+    s: {
+      url: ['Der Name reicht nicht', 'Du gibst beats.example ein. Computer adressieren sich aber über Nummern, die IP-Adressen. Der Browser muss also erst herausfinden, welche Nummer zu diesem Namen gehört.'],
+      dns: ['DNS: aus Name wird Nummer', 'Der Browser fragt einen DNS-Server. DNS steht für Domain Name System, das Namensverzeichnis des Internets. Die Antwort: 203.0.113.7. Der Browser merkt sie sich eine Weile.'],
+      tcp: ['Verbindung aufbauen', 'Browser und Server prüfen mit drei kurzen Nachrichten, ob beide bereit sind. Der Browser spricht dabei einen Port an, also ein bestimmtes Programm auf dem Server.'],
+      tls: ['Verschlüsselung aushandeln', 'Der Server weist sich mit einem Zertifikat aus. Dann einigen sich beide auf einen geheimen Schlüssel. Ab hier kann unterwegs niemand mehr mitlesen. Das ist das S in HTTPS.'],
+      req: ['Die Anfrage', 'Jetzt erst sagt der Browser, was er will: GET / heißt „gib mir die Startseite“. So eine Anfrage nennt man Request.'],
+      res: ['Die Antwort', 'Der Server schickt den Status 200 (alles in Ordnung) und dann die Dateien: HTML, CSS und JavaScript. Das ist die Response.'],
+      render: ['Der Browser baut die Seite', 'Aus dem Text der drei Dateien entsteht das, was du siehst. Alles zusammen dauert hier etwas mehr als eine Zehntelsekunde.'],
+    } as Record<string, [string, string]>,
+    leg: { cert: 'Zertifikat', key: 'Schlüssel' },
+  },
+  en: {
+    title: 'Pressing Enter, in slow motion', task: 'Open beats.example step by step. Then switch to http and compare.',
+    start: 'Press Enter', next: 'Next step', back: 'Back', again: 'Again', auto: 'Autoplay', stop: 'Pause', step: 'Step', total: 'Total', server: 'Web server', dns: 'DNS server', page: 'Beats', sub: 'Your beat in 16 steps', waiting: 'waiting for a response', note: 'The times are typical example values.', time: 'What takes how long',
+    names: { url: 'Address', dns: 'DNS', tcp: 'Connection', tls: 'Encryption', req: 'Request', res: 'Response', render: 'Rendering' } as Record<string, string>,
+    s: {
+      url: ['A name is not enough', 'You enter beats.example. But computers address each other by numbers, called IP addresses. So the browser first has to find out which number belongs to this name.'],
+      dns: ['DNS: from name to number', 'The browser asks a DNS server. DNS stands for Domain Name System, the directory of the internet. The answer: 203.0.113.7. The browser remembers it for a while.'],
+      tcp: ['Opening a connection', 'With three short messages, browser and server check that both are ready. The browser addresses a port, which means one particular program on the server.'],
+      tls: ['Agreeing on encryption', 'The server identifies itself with a certificate. Then both agree on a secret key. From here on nobody along the way can read the messages. That is the S in HTTPS.'],
+      req: ['The request', 'Only now does the browser say what it wants: GET / means “give me the start page”. This is called a request.'],
+      res: ['The response', 'The server sends the status 200 (all good) and then the files: HTML, CSS and JavaScript. This is the response.'],
+      render: ['The browser builds the page', 'The text of the three files turns into what you see. In this example it all takes a little more than a tenth of a second.'],
+    } as Record<string, [string, string]>,
+    leg: { cert: 'certificate', key: 'key' },
+  },
+}[props.lang]
+
+const secure = ref(true)
+const index = ref(-1)
+const auto = ref(false)
+const label = ref('')
+const packet = useTemplateRef<HTMLElement>('packet')
+
+const steps = computed<Step[]>(() => {
+  const port = secure.value ? 443 : 80
+  const leg = (from: Place, to: Place, text: string): Leg => ({ from, to, text })
+  const list: [string, number, Leg[]][] = [
+    ['url', 0, []],
+    ['dns', 24, [leg('browser', 'dns', 'beats.example?'), leg('dns', 'browser', '203.0.113.7')]],
+    ['tcp', 18, [leg('browser', 'server', `SYN :${port}`), leg('server', 'browser', 'SYN-ACK'), leg('browser', 'server', 'ACK')]],
+    ['tls', 31, [leg('server', 'browser', t.leg.cert), leg('browser', 'server', t.leg.key)]],
+    ['req', 9, [leg('browser', 'server', 'GET /')]],
+    ['res', 42, [leg('server', 'browser', '200 OK'), leg('server', 'browser', 'HTML'), leg('server', 'browser', 'CSS + JS')]],
+    ['render', 20, []],
+  ]
+  return list.filter(([id]) => id !== 'tls' || secure.value).map(([id, ms, legs]) => ({ id, ms, legs, title: t.s[id][0], text: t.s[id][1] }))
+})
+const step = computed(() => steps.value[index.value])
+const last = computed(() => steps.value.length - 1)
+const built = computed(() => index.value === last.value)
+const reached = (id: string) => index.value >= steps.value.findIndex((s) => s.id === id)
+const rows = computed(() => {
+  let start = 0
+  const total = steps.value.reduce((n, s) => n + s.ms, 0)
+  return steps.value.filter((s) => s.ms).map((s) => {
+    const row = { id: s.id, ms: s.ms, left: (start / total) * 100, width: (s.ms / total) * 100, shown: reached(s.id) }
+    start += s.ms
+    return row
+  })
+})
+const elapsed = computed(() => rows.value.filter((r) => r.shown).reduce((n, r) => n + r.ms, 0))
+
+let run = 0 // a newer step cancels the animation of the older one
+async function send(legs: Leg[]) {
+  const mine = ++run
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  for (const l of legs) {
+    label.value = l.text
+    const [a, b] = [SPOT[l.from], SPOT[l.to]]
+    const at = (p: readonly [number, number]) => ({ left: `${p[0]}%`, top: `${p[1]}%` })
+    const move = packet.value?.animate([at(a), at(b)], { duration: calm ? 700 : 1000, easing: calm ? 'steps(1, start)' : 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' })
+    await move?.finished.catch(() => {})
+    if (mine !== run) return
+  }
+  label.value = ''
+}
+
+let timer: ReturnType<typeof setTimeout> | undefined
+function go(to: number) {
+  clearTimeout(timer)
+  index.value = to
+  sound.tap()
+  void send(steps.value[to].legs)
+  if (to === last.value) {
+    auto.value = false
+    if (secure.value) complete()
+  }
+  if (auto.value) timer = setTimeout(() => go(index.value + 1), 2600 + steps.value[to].legs.length * 1000)
+}
+function toggleAuto() {
+  auto.value = !auto.value
+  if (auto.value) go(Math.min(index.value + 1, last.value))
+  else clearTimeout(timer)
+}
+function setSecure(on: boolean) {
+  clearTimeout(timer)
+  secure.value = on
+  auto.value = false
+  index.value = -1
+  run++
+  label.value = ''
+}
+onBeforeUnmount(() => { clearTimeout(timer); run++ })
+</script>
+
+<template>
+  <WidgetFrame :title="t.title" :task="t.task" :done="done">
+    <div class="mb-4 inline-flex rounded-xl bg-white p-1 font-mono font-bold" role="group">
+      <button v-for="on in [true, false]" :key="String(on)" type="button" class="min-h-10 rounded-lg px-4" :class="secure === on && 'bg-ink text-white'" :aria-pressed="secure === on" @click="setSecure(on)">{{ on ? 'https://' : 'http://' }}</button>
+    </div>
+
+    <div class="relative h-80 overflow-hidden rounded-2xl bg-night text-white sm:h-96">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full" aria-hidden="true">
+        <g fill="none" stroke-width="2" stroke-dasharray="5 6"><path d="M19 58L50 17" vector-effect="non-scaling-stroke" class="transition-[stroke]" :stroke="step?.id === 'dns' ? 'var(--color-tone)' : '#ffffff40'" /><path d="M19 58H81" vector-effect="non-scaling-stroke" :stroke="reached('tcp') ? (secure && reached('tls') ? '#5fd38d' : 'var(--color-tone)') : '#ffffff40'" /></g>
+      </svg>
+
+      <div class="absolute top-[17%] left-1/2 w-32 -translate-1/2 rounded-xl bg-[#332d40] px-2 py-3 text-center sm:w-44" :class="step?.id === 'dns' && 'ring-2 ring-tone'">
+        <p class="text-sm font-semibold sm:text-base">{{ t.dns }}</p><p class="font-mono text-[0.8rem] text-white/75">198.51.100.53</p>
+      </div>
+
+      <div class="absolute top-[58%] left-[19%] w-[34%] -translate-1/2 overflow-hidden rounded-xl bg-white text-ink" >
+        <div class="flex items-center gap-1.5 bg-[#dcd8e4] p-1.5 sm:p-2">
+          <span v-for="n in 3" :key="n" class="size-2 rounded-full bg-ink/25 max-sm:hidden" />
+          <span class="flex-1 truncate rounded-md bg-white px-2 py-0.5 text-[0.72rem] sm:text-sm">{{ secure ? 'https' : 'http' }}://beats.example</span>
+        </div>
+        <div class="grid h-24 place-items-center sm:h-36">
+          <div v-if="built" class="grid size-full animate-pop place-content-center justify-items-center bg-[#1f6466] p-2 text-center text-white">
+            <p class="font-display text-lg leading-none font-bold sm:text-3xl">{{ t.page }}</p><p class="mt-1 text-[0.72rem] max-sm:hidden sm:text-sm">{{ t.sub }}</p>
+            <span class="mt-2 grid grid-cols-8 gap-1"><i v-for="n in 8" :key="n" class="size-2.5 rounded-[3px] sm:size-3.5" :class="[1, 4, 7].includes(n) ? 'bg-sun' : 'bg-white/25'" /></span>
+          </div>
+          <span v-else-if="index >= 0" class="size-6 animate-spin rounded-full border-3 border-ink/15 border-t-ink" />
+        </div>
+      </div>
+
+      <div class="absolute top-[58%] left-[81%] w-[32%] -translate-1/2 rounded-xl bg-[#332d40] p-2.5 sm:w-[28%] sm:p-4">
+        <p class="text-sm font-semibold sm:text-base">{{ t.server }}</p><p class="font-mono text-[0.75rem] text-white/75 sm:text-sm">{{ reached('dns') ? '203.0.113.7' : '?' }}</p>
+        <ul class="mt-2 grid gap-1 font-mono text-[0.75rem] sm:text-sm">
+          <li v-for="p in [[443, 'https'], [80, 'http'], [22, 'ssh']]" :key="p[0]" class="flex justify-between rounded-md px-2 py-0.5 transition-colors duration-500 sm:py-1" :class="reached('tcp') && p[0] === (secure ? 443 : 80) ? 'bg-tone font-bold text-ink' : 'bg-white/10'"><span>:{{ p[0] }}</span><span class="max-sm:hidden">{{ p[1] }}</span></li>
+        </ul>
+      </div>
+
+      <span ref="packet" class="absolute -translate-1/2 rounded-lg px-2.5 py-1 font-mono text-[0.8rem] font-bold whitespace-nowrap text-ink sm:text-base" :class="[label ? 'opacity-100' : 'opacity-0', secure && index > steps.findIndex((s) => s.id === 'tls') ? 'bg-[#5fd38d]' : 'bg-tone']">{{ label }}</span>
+    </div>
+
+    <div class="mt-5 grid gap-6 md:grid-cols-2">
+      <div aria-live="polite" class="md:min-h-52">
+        <template v-if="step">
+          <p class="text-sm font-semibold text-ink-soft">{{ t.step }} {{ index + 1 }} / {{ steps.length }}</p>
+          <h4 class="font-display text-xl font-bold">{{ step.title }}</h4>
+          <p class="mt-1">{{ step.text }}</p>
+        </template>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <BaseButton v-if="index < last" size="sm" @click="go(index + 1)">{{ index < 0 ? t.start : t.next }}</BaseButton>
+          <BaseButton v-else size="sm" @click="setSecure(secure)">{{ t.again }}</BaseButton>
+          <BaseButton v-if="index > 0" size="sm" variant="quiet" @click="go(index - 1)">{{ t.back }}</BaseButton>
+          <BaseButton v-if="index < last" size="sm" variant="quiet" @click="toggleAuto">{{ auto ? t.stop : t.auto }}</BaseButton>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white p-4">
+        <p class="flex justify-between font-semibold"><span>{{ t.time }}</span><span class="tabular-nums">{{ elapsed }} ms</span></p>
+        <ul class="mt-2 grid gap-1.5 text-sm">
+          <li v-for="r in rows" :key="r.id" class="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-2"><span>{{ t.names[r.id] }}</span><span class="relative h-4 rounded bg-panel"><span class="absolute inset-y-0 rounded transition-[width] duration-700" :class="r.id === 'tls' ? 'bg-[#2e9e5f]' : 'bg-tone-deep'" :style="{ left: `${r.left}%`, width: r.shown ? `${r.width}%` : '0' }" /></span><span class="text-right tabular-nums">{{ r.shown ? `${r.ms} ms` : '' }}</span></li>
+        </ul>
+        <p class="mt-2 text-sm text-ink-soft">{{ t.note }}</p>
+      </div>
+    </div>
+  </WidgetFrame>
+</template>
