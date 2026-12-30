@@ -60,10 +60,11 @@ function next() {
       <div>
         <p class="font-display text-xl font-bold" role="status"><RichText :text="finished ? t.end : `${round + 1}. ${current[0]}`" /></p>
         <p v-if="!finished" class="mt-2"><RichText :text="current[1]" /></p>
-        <form class="mt-5" @submit.prevent="solved && next()">
-          <label class="block font-semibold">{{ t.label }}<input v-model="typed" autocapitalize="none" autocomplete="off" spellcheck="false" :disabled="finished" class="mt-1 block min-h-12 w-full rounded-lg bg-night px-4 font-mono text-lg text-tone" /></label>
+        <BaseButton v-if="finished" class="mt-5" variant="quiet" @click="round = 0">{{ t.again }}</BaseButton>
+        <form v-else class="mt-5" @submit.prevent="solved && next()">
+          <label class="block font-semibold">{{ t.label }}<input v-model="typed" autocapitalize="none" autocomplete="off" spellcheck="false" class="mt-1 block min-h-12 w-full rounded-lg bg-night px-4 font-mono text-lg text-tone" /></label>
           <p class="mt-2 min-h-7">{{ lit === null ? t.bad : typed ? t.hits(lit.length) : '' }}</p>
-          <BaseButton v-if="!finished" class="mt-2" :disabled="!solved" @click="next">{{ t.next }}</BaseButton><BaseButton v-else class="mt-2" variant="quiet" @click="round = 0">{{ t.again }}</BaseButton>
+          <BaseButton class="mt-2" :disabled="!solved" @click="next">{{ t.next }}</BaseButton>
         </form>
       </div>
       <div class="space-y-1 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-[0.9rem] text-white sm:text-[0.95rem]">
