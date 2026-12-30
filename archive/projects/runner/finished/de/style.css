@@ -1,0 +1,93 @@
+/* Der Himmel. Probier mal skyblue, pink oder gold! */
+#game {
+  background: #8fd0c8;
+  transition: background 2s;
+}
+
+/* Die Stadt. Jede Farbe streicht eine ganze Häuserreihe. */
+.far  { color: #f3a473; }
+.near { color: #d9694f; }
+#roof { color: #1f7378; }
+
+#sun {
+  right: 14%;
+  top: 14%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff0c4;
+}
+
+/* Krümel. Ja, dein Waschbär darf auch grün sein. */
+#hero, .mugshot {
+  --fur: #8d9db0;
+  --scarf: #e2493b;
+}
+#hero { width: 124px; }
+
+/* Snacks, die tanzen */
+@keyframes dance {
+  from { transform: rotate(-14deg); }
+  to   { transform: translateY(-10px) rotate(14deg) scale(1.15); }
+}
+.snack { animation: dance 0.4s infinite alternate ease-in-out; }
+
+/* Die Nacht */
+#game.night { background: #1d3a5f; }
+
+/* Schrift, Knöpfe, Punkte */
+#start {
+  inset: 13% 4% auto;
+  text-align: center;
+}
+h1 {
+  margin: 0 0 20px;
+  color: #fffaf0;
+  font: 900 clamp(46px, 14vw, 88px)/0.9 "Arial Rounded MT Bold", system-ui;
+  text-shadow: 0 5px 0 #22303c;
+  rotate: -3deg;
+}
+#start p, .badge {
+  width: fit-content;
+  margin: 14px auto;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: #fffaf0;
+  color: #22303c;
+  font-weight: bold;
+}
+#game .badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  margin: 0;
+  font-size: 20px;
+}
+button {
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 99px;
+  background: #22303c;
+  color: #fffaf0;
+  font-size: 20px;
+  font-weight: bold;
+}
+button:hover { scale: 1.06; }
+
+/* Der Steckbrief fällt nach einem Crash ins Bild. */
+#over {
+  right: 7%;
+  top: 66px;
+  width: 220px;
+  padding: 10px 24px 18px;
+  background: #fbe6b8;
+  color: #4b2a1c;
+  text-align: center;
+  rotate: 2deg;
+  animation: drop 0.6s 0.6s backwards;
+}
+#over h2 { margin: 0 -9px 8px; font: 900 38px Rockwell, Georgia, serif; }
+@keyframes drop {
+  from { transform: translateY(-130%) rotate(-20deg); }
+  70%  { transform: translateY(12px) rotate(3deg); }
+}

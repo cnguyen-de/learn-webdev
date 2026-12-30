@@ -1,0 +1,39 @@
+<div id="game">
+
+  <!-- The town. style.css paints it. -->
+  <div id="world">
+    <div id="sun"></div>
+    <div class="houses far"></div>
+    <div class="houses near"></div>
+    <div id="roof"></div>
+    <div id="hero"></div>
+  </div>
+
+  <!-- Everything Biscuit can meet. Add a line and it joins the game! -->
+  <div id="props" hidden>
+    <div class="obstacle chimney"></div>
+    <div class="obstacle flowerpot"></div>
+    <div class="snack donut"></div>
+    <div class="snack croissant"></div>
+    <div class="snack cheese"></div>
+  </div>
+
+  <p class="badge">Snacks <b id="score">0</b></p>
+
+  <!-- You see this first. -->
+  <section id="start" class="screen">
+    <h1>Snack Heist</h1>
+    <p>Biscuit is hungry. The town is full of snacks.</p>
+    <button>Start the heist</button>
+    <p>Press space or tap to jump</p>
+  </section>
+
+  <!-- You see this after a crash. -->
+  <section id="over" class="screen" hidden>
+    <h2>Wanted</h2>
+    <div class="mugshot"></div>
+    <p>Biscuit the raccoon, for stealing <b id="final">0</b> snacks</p>
+    <button>Escape again</button>
+  </section>
+
+</div>

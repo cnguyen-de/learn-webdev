@@ -1,0 +1,41 @@
+import DressCat from '~/components/widgets/DressCat.vue'
+import SelectorLaser from '~/components/widgets/SelectorLaser.vue'
+import BoxModel from '~/components/widgets/BoxModel.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Dein Skelett steht. Aber mal ehrlich: Mit Knochen allein gewinnt man keinen Modepreis. Zeit für **CSS**, den Kleiderschrank des Webs.
+
+## Eine Regel ist wie ein Zettel an den Schneider
+
+Eine CSS-Regel sagt zwei Dinge: **wer** etwas bekommt und **was** er bekommt.
+
+```css
+.pulli {
+  background: orange;
+}
+```
+
+Vor der Klammer steht, wer gemeint ist: der `.pulli`. In der Klammer steht, was passiert: Der Hintergrund wird orange. Farben haben englische Namen, zum Beispiel `gold`, `pink` oder `tomato`. Ja, wirklich: Tomate.
+
+<DressCat client:visible lang="de" />
+
+## Wer ist gemeint?
+
+Auf einer Seite gibt es viele Elemente. Mit einem **Selektor** zeigst du auf die richtigen, wie mit einem Scheinwerfer im Theater.
+
+- `hund` trifft alle Hunde (das Tag)
+- `.muede` trifft alle Müden (die Klasse)
+- `#chef` trifft genau einen (die ID)
+
+<SelectorLaser client:visible lang="de" />
+
+<FuchsiTip>**Merkhilfe:** Eine Klasse ist wie eine Schulklasse, da passen viele rein. Eine ID ist wie dein Ausweis, den gibt es nur einmal.</FuchsiTip>
+
+## Alles ist eine Kiste
+
+Jedes Element auf einer Seite ist eine rechteckige Kiste. Innen kann sie ein Kissen haben, drumherum einen Karton und außen Abstand zu den Nachbarn.
+
+<BoxModel client:visible lang="de" />
+
+<QuizCards client:visible lang="de" lesson="css" />

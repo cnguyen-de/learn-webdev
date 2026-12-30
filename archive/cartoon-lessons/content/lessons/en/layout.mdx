@@ -1,0 +1,30 @@
+import DuckPond from '~/components/widgets/DuckPond.vue'
+import ScreenStretcher from '~/components/widgets/ScreenStretcher.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+You have plenty of boxes now. But the browser just stacks them, like laundry on a chair. To tidy up there is **flexbox**.
+
+The trick: you do not talk to every single duck. You tell the **pond** how to arrange its ducks.
+
+```css
+.pond {
+  display: flex;
+}
+```
+
+From now on all ducks swim in a row. And then you can push them around.
+
+<DuckPond client:visible lang="en" />
+
+<FuchsiTip>**To remember:** `justify-content` goes along the row. `align-items` goes across it. Even professionals mix them up all the time!</FuchsiTip>
+
+## One page, many screens
+
+Your page should look just as good on a phone as on a laptop. With `flex-wrap: wrap` boxes may slip into the next row when it gets tight. Like people waiting for the next bus.
+
+<ScreenStretcher client:visible lang="en" />
+
+By the way: the page you are reading is built with flexbox too. Make your window narrow and watch what the boxes do!
+
+<QuizCards client:visible lang="en" lesson="layout" />

@@ -1,0 +1,39 @@
+<div id="game">
+
+  <!-- Die Stadt. Ihre Farben stehen in style.css. -->
+  <div id="world">
+    <div id="sun"></div>
+    <div class="houses far"></div>
+    <div class="houses near"></div>
+    <div id="roof"></div>
+    <div id="hero"></div>
+  </div>
+
+  <!-- Das alles kann im Spiel auftauchen. Neue Zeile, neues Ding! -->
+  <div id="props" hidden>
+    <div class="obstacle chimney"></div>
+    <div class="obstacle flowerpot"></div>
+    <div class="snack donut"></div>
+    <div class="snack croissant"></div>
+    <div class="snack cheese"></div>
+  </div>
+
+  <p class="badge">Snacks <b id="score">0</b></p>
+
+  <!-- Das siehst du zuerst. -->
+  <section id="start" class="screen">
+    <h1>Snack&shy;räuber</h1>
+    <p>Krümel hat Hunger. Und die Stadt ist voller Snacks.</p>
+    <button>Auf Beutezug!</button>
+    <p>Springen: Leertaste oder tippen</p>
+  </section>
+
+  <!-- Das siehst du nach einem Crash. -->
+  <section id="over" class="screen" hidden>
+    <h2>Gesucht!</h2>
+    <div class="mugshot"></div>
+    <p>Krümel, der Waschbär. Beute: <b id="final">0</b> Snacks</p>
+    <button>Nochmal!</button>
+  </section>
+
+</div>

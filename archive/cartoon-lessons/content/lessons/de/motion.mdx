@@ -1,0 +1,31 @@
+import FlipBook from '~/components/widgets/FlipBook.vue'
+import JumpLab from '~/components/widgets/JumpLab.vue'
+import HitboxLab from '~/components/widgets/HitboxLab.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Mario springt. Autos rasen. Katzen fliegen durchs All. Willst du wissen, was dahintersteckt? Ein Daumenkino. Mehr nicht.
+
+Der Bildschirm zeigt nie echte Bewegung. Er zeigt nur viele Bilder hintereinander, und in jedem ist der Hase **ein kleines Stück weiter**.
+
+<FlipBook client:visible lang="de" />
+
+Diesen Ablauf nennt man **Game Loop**: bewegen, zeichnen, bewegen, zeichnen. Meistens 60-mal pro Sekunde. In JavaScript startest du ihn mit `requestAnimationFrame`. Das heißt so viel wie: „Browser, sag Bescheid, wenn das nächste Bild dran ist.“
+
+## Springen in zwei Zeilen
+
+Wirf einen Ball hoch. Erst ist er schnell, dann wird er langsamer, bleibt kurz stehen und fällt wieder runter. Schwerkraft zieht nämlich in jedem Moment ein bisschen.
+
+Im Spiel brauchst du dafür nur zwei Zeilen, die in jedem Bild laufen.
+
+<JumpLab client:visible lang="de" />
+
+## Woher weiß das Spiel, dass du getroffen wurdest?
+
+Für uns ist das klar, wir sehen es ja. Der Computer sieht nichts. Er kennt nur unsichtbare Kisten um jede Figur. Sie heißen **Hitboxen**. Überlappen sich zwei, ist es ein Treffer.
+
+<HitboxLab client:visible lang="de" />
+
+<FuchsiTip>**Kennst du das?** „Der hat mich doch gar nicht berührt!“ Dann war die Hitbox größer als die Figur. Nette Spiele machen gefährliche Hitboxen extra klein.</FuchsiTip>
+
+<QuizCards client:visible lang="de" lesson="motion" />

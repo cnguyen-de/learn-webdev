@@ -1,0 +1,36 @@
+import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import NestingBoxes from '~/components/widgets/NestingBoxes.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+Die Taube hat drei Sachen mitgebracht: HTML, CSS und JavaScript. Stell dir eine Webseite wie ein Tier vor.
+
+- **HTML** ist das Skelett. Es sagt, was da ist.
+- **CSS** ist Fell und Kleidung. Es sagt, wie es aussieht.
+- **JavaScript** ist das Gehirn. Es sagt, was passiert.
+
+Heute kommt das Skelett dran. Ohne Knochen kein Hund.
+
+## Tags sind Etiketten
+
+Ein Browser ist schlau, aber er kann nicht raten. Du musst ihm sagen: Das hier ist eine Überschrift, das da ist ein Knopf. Dafür klebst du **Tags** an deinen Text.
+
+Fast jedes Tag kommt doppelt: eins zum Aufmachen, eins zum Zumachen. Das zweite hat einen Schrägstrich, `<p>` und `</p>`. Wie zwei Scheiben Brot, und dein Text ist der Käse.
+
+<TagSwitcher client:visible lang="de" />
+
+## Tags können in Tags stecken
+
+Eine Webseite besteht aus Kisten in Kisten, in denen noch mehr Kisten sind. Damit man das gut sieht, rückt man den Code innen ein Stück ein.
+
+<NestingBoxes client:visible lang="de" />
+
+## Jetzt baust du
+
+Links ist echter Code, rechts ist die echte Seite. Kaputtmachen kannst du nichts. Ändere alles, was du willst!
+
+<LessonPlayground client:visible lang="de" lesson="html" checkpoint="page" />
+
+Sieht noch etwas nackt aus? Stimmt. Es ist ja auch ein Skelett. Das Outfit kommt in der nächsten Lektion.
+
+<QuizCards client:visible lang="de" lesson="html" />

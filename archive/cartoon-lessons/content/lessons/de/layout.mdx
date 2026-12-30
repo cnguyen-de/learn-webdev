@@ -1,0 +1,30 @@
+import DuckPond from '~/components/widgets/DuckPond.vue'
+import ScreenStretcher from '~/components/widgets/ScreenStretcher.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Kisten hast du jetzt viele. Aber der Browser stapelt sie einfach untereinander, wie Wäsche auf dem Stuhl. Für Ordnung gibt es **Flexbox**.
+
+Der Trick: Du redest nicht mit jeder Ente einzeln. Du sagst dem **Teich**, wie er seine Enten sortieren soll.
+
+```css
+.teich {
+  display: flex;
+}
+```
+
+Ab jetzt schwimmen alle Enten in einer Reihe. Und dann kannst du sie herumschieben.
+
+<DuckPond client:visible lang="de" />
+
+<FuchsiTip>**Zum Merken:** `justify-content` geht in die Richtung der Reihe. `align-items` geht quer dazu. Verwechseln übrigens auch Profis ständig!</FuchsiTip>
+
+## Eine Seite, viele Bildschirme
+
+Deine Seite soll auf dem Handy genauso gut aussehen wie am Laptop. Mit `flex-wrap: wrap` dürfen Kisten in die nächste Reihe rutschen, wenn es eng wird. Wie Leute, die auf den nächsten Bus warten.
+
+<ScreenStretcher client:visible lang="de" />
+
+Übrigens: Auch die Seite, die du gerade liest, ist mit Flexbox gebaut. Mach dein Fenster schmal und schau, was die Kisten tun!
+
+<QuizCards client:visible lang="de" lesson="layout" />

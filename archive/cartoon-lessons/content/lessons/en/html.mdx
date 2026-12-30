@@ -1,0 +1,36 @@
+import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import NestingBoxes from '~/components/widgets/NestingBoxes.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+The pigeon brought three things: HTML, CSS and JavaScript. Think of a website as an animal.
+
+- **HTML** is the skeleton. It says what is there.
+- **CSS** is the fur and the clothes. It says how it looks.
+- **JavaScript** is the brain. It says what happens.
+
+Today is all about the skeleton. No bones, no dog.
+
+## Tags are labels
+
+A browser is smart, but it cannot guess. You have to tell it: this is a heading, that is a button. To do that you stick **tags** onto your text.
+
+Almost every tag comes in a pair: one to open, one to close. The second one has a slash, `<p>` and `</p>`. Like two slices of bread, and your text is the cheese.
+
+<TagSwitcher client:visible lang="en" />
+
+## Tags can live inside tags
+
+A website is made of boxes in boxes with even more boxes inside. To keep that easy to read, you push the inner code a bit to the right.
+
+<NestingBoxes client:visible lang="en" />
+
+## Now you build
+
+On the left is real code, on the right is the real page. You cannot break anything. Change whatever you like!
+
+<LessonPlayground client:visible lang="en" lesson="html" checkpoint="page" />
+
+Looks a bit naked? True. It is only a skeleton, after all. The outfit comes in the next lesson.
+
+<QuizCards client:visible lang="en" lesson="html" />

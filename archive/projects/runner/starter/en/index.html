@@ -1,0 +1,39 @@
+<div id="game">
+
+  <!-- The town. style.css paints it. -->
+  <div id="world">
+    <div id="sun"></div>
+    <div class="houses far"></div>
+    <div class="houses near"></div>
+    <div id="roof"></div>
+    <div id="hero"></div>
+  </div>
+
+  <!-- All of this can show up in the game. New line, new thing! -->
+  <div id="props" hidden>
+    <div class="obstacle chimney"></div>
+    <div class="obstacle flowerpot"></div>
+    <div class="snack donut"></div>
+    <div class="snack croissant"></div>
+    <div class="snack cheese"></div>
+  </div>
+
+  <p class="badge">Snacks <b id="score">0</b></p>
+
+  <!-- You see this first. -->
+  <section id="start" class="screen">
+    <h1>Snack Heist</h1>
+    <p>Crumbs is hungry. And the town is full of snacks.</p>
+    <button>Start the heist</button>
+    <p>Jump: press space or tap</p>
+  </section>
+
+  <!-- You see this after a crash. -->
+  <section id="over" class="screen" hidden>
+    <h2>Wanted!</h2>
+    <div class="mugshot"></div>
+    <p>Crumbs the raccoon. Stolen snacks: <b id="final">0</b></p>
+    <button>Run again!</button>
+  </section>
+
+</div>

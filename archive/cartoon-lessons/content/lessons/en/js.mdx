@@ -1,0 +1,46 @@
+import RuleBuilder from '~/components/widgets/RuleBuilder.vue'
+import CookieJar from '~/components/widgets/CookieJar.vue'
+import PartyGate from '~/components/widgets/PartyGate.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Your page has bones and clothes now. But it just stands around. When you press the button, this happens: nothing. It needs a brain. It needs **JavaScript**.
+
+## When this happens, do that
+
+You teach a dog tricks: when I say “sit”, then sit down. It works just the same with a website.
+
+The “when” is called an **event**. The trick itself is called a **function**.
+
+<RuleBuilder client:visible lang="en" />
+
+## Variables are jars with labels
+
+A game has to remember things: points, lives, your name. That is what **variables** are for. Picture a jar with a label. You can look inside and change what is in it.
+
+`let cookies = 0` means: take a new jar, stick “cookies” on it and put 0 inside.
+
+And `cookies = cookies + 1`? That means: look how many are in there, add one more and put them back.
+
+<CookieJar client:visible lang="en" />
+
+## if: the bouncer in your code
+
+Sometimes something should only happen under one condition. For that there is `if` and `else`.
+
+- `>` means greater than, `<` means less than
+- `>=` means at least
+- `===` means exactly equal
+
+<PartyGate client:visible lang="en" />
+
+## Rescue the cookie button
+
+Now everything comes together: event, variable and `if`. Sadly, a mistake crept in. A mistake like that is called a **bug**. Can you find it?
+
+<LessonPlayground client:visible lang="en" lesson="js" checkpoint="clicker" />
+
+<FuchsiTip>**Bugs are normal.** Even professionals create them every day. Good programmers do not make fewer mistakes, they just find them faster.</FuchsiTip>
+
+<QuizCards client:visible lang="en" lesson="js" />

@@ -1,0 +1,41 @@
+import DressCat from '~/components/widgets/DressCat.vue'
+import SelectorLaser from '~/components/widgets/SelectorLaser.vue'
+import BoxModel from '~/components/widgets/BoxModel.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Your skeleton is standing. But honestly: nobody wins a fashion prize with just bones. Time for **CSS**, the wardrobe of the web.
+
+## A rule is like a note to the tailor
+
+A CSS rule says two things: **who** gets something and **what** they get.
+
+```css
+.jumper {
+  background: orange;
+}
+```
+
+Before the bracket comes who it is for: the `.jumper`. Inside the brackets comes what happens: the background turns orange. Colours have names, like `gold`, `pink` or `tomato`. Yes, really: tomato.
+
+<DressCat client:visible lang="en" />
+
+## Who do you mean?
+
+A page has lots of elements. With a **selector** you point at the right ones, like a spotlight in a theatre.
+
+- `dog` hits all dogs (the tag)
+- `.sleepy` hits everyone sleepy (the class)
+- `#boss` hits exactly one (the ID)
+
+<SelectorLaser client:visible lang="en" />
+
+<FuchsiTip>**How to remember:** a class is like a class at school, lots of people fit in. An ID is like your ID card, there is only one.</FuchsiTip>
+
+## Everything is a box
+
+Every element on a page is a rectangular box. It can have a cushion inside, cardboard around it, and distance to its neighbours outside.
+
+<BoxModel client:visible lang="en" />
+
+<QuizCards client:visible lang="en" lesson="css" />

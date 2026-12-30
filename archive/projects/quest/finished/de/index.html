@@ -1,0 +1,26 @@
+<!-- Das Spielfenster. Alles, was du siehst, steckt hier drin. -->
+<main id="game">
+
+  <!-- In diese leere Box zeichnet script.js die Insel -->
+  <div id="island"></div>
+
+  <!-- Eine durchsichtige Schicht darüber: für Nacht, Nebel, Regen ... -->
+  <div id="sky"></div>
+
+  <!-- Die Leiste oben -->
+  <header>
+    <h1>Krümelinsel</h1>
+    <p>Muscheln: <span id="count">0</span></p>
+    <button id="dance">Tanzen!</button>
+    <ul id="bag"></ul>
+  </header>
+
+  <!-- Die Sprechbox. Sie ist versteckt, bis jemand redet. -->
+  <section id="dialogue" hidden>
+    <div>
+      <h2 id="who">Name</h2>
+      <p id="words">Text</p>
+    </div>
+  </section>
+
+</main>

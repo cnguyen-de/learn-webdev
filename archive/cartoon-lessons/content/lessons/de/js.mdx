@@ -1,0 +1,46 @@
+import RuleBuilder from '~/components/widgets/RuleBuilder.vue'
+import CookieJar from '~/components/widgets/CookieJar.vue'
+import PartyGate from '~/components/widgets/PartyGate.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Deine Seite hat jetzt Knochen und Klamotten. Aber sie steht nur rum. Wenn man auf den Knopf drückt, passiert: nichts. Es fehlt das Gehirn. Es fehlt **JavaScript**.
+
+## Wenn das passiert, dann mach das
+
+Einem Hund bringst du Tricks bei: Wenn ich „Sitz“ sage, dann setz dich. Mit einer Webseite geht das genauso.
+
+Das „Wenn“ heißt **Event** (Ereignis). Der Trick selbst heißt **Funktion**.
+
+<RuleBuilder client:visible lang="de" />
+
+## Variablen sind Gläser mit Etikett
+
+Ein Spiel muss sich Sachen merken: Punkte, Leben, deinen Namen. Dafür gibt es **Variablen**. Stell dir ein Glas mit einem Etikett vor. Du kannst hineinschauen und den Inhalt ändern.
+
+`let kekse = 0` heißt: Nimm ein neues Glas, kleb „kekse“ drauf und leg 0 hinein.
+
+Und `kekse = kekse + 1`? Das heißt: Schau nach, wie viele drin sind, nimm eins mehr und leg es zurück.
+
+<CookieJar client:visible lang="de" />
+
+## if: Der Türsteher im Code
+
+Manchmal soll etwas nur unter einer Bedingung passieren. Dafür gibt es `if` (wenn) und `else` (sonst).
+
+- `>` heißt größer als, `<` heißt kleiner als
+- `>=` heißt mindestens
+- `===` heißt genau gleich
+
+<PartyGate client:visible lang="de" />
+
+## Rette den Keks-Knopf
+
+Jetzt kommt alles zusammen: Event, Variable und `if`. Leider hat sich ein Fehler eingeschlichen. So ein Fehler heißt **Bug**, also Käfer. Findest du ihn?
+
+<LessonPlayground client:visible lang="de" lesson="js" checkpoint="clicker" />
+
+<FuchsiTip>**Bugs sind normal.** Auch Profis bauen jeden Tag welche ein. Gute Programmiererinnen und Programmierer machen nicht weniger Fehler, sie finden sie nur schneller.</FuchsiTip>
+
+<QuizCards client:visible lang="de" lesson="js" />

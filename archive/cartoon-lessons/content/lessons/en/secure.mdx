@@ -1,0 +1,30 @@
+import PortDoors from '~/components/widgets/PortDoors.vue'
+import FoxPost from '~/components/widgets/FoxPost.vue'
+import PacketPuzzle from '~/components/widgets/PacketPuzzle.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+Our pigeon knows the address of the server now. But a server is like a tower block: many programs live there. One sends out websites, one accepts emails, one lets people play Minecraft.
+
+To make sure every pigeon reaches the right program, each one has its own door with a number. That number is called a **port**.
+
+<PortDoors client:visible lang="en" />
+
+You almost never have to type the number. The browser knows: `http` means door 80, `https` means door 443.
+
+## HTTP is a postcard
+
+On its way to the server your message passes many other computers. The Wi-Fi in a café, for example. With **HTTP** it is like a postcard: whoever gets their paws on it can read it.
+
+With **HTTPS** it sits in a chest that only the right server can unlock.
+
+<FoxPost client:visible lang="en" />
+
+Careful, there is a catch: HTTPS only means that nobody reads along **on the way**. It does not mean that the people behind the website are nice. A scammer can use a locked chest too. So always check that the name of the site is really right.
+
+## Big things travel in small pieces
+
+Pictures and videos do not fit into one packet. So they are cut up, sent, and put back together on your side. And what if one gets lost?
+
+<PacketPuzzle client:visible lang="en" />
+
+<QuizCards client:visible lang="en" lesson="secure" />

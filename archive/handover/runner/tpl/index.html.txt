@@ -1,0 +1,43 @@
+<div id="game">
+
+  <!-- {{Die Stadt. Ihre Farben stehen in style.css.|The town. style.css paints it.}} -->
+  <div id="world">
+    <div id="sun"></div>
+    <div class="houses far"></div>
+    <div class="houses near"></div>
+    <div id="roof"></div>
+    <div id="hero"></div>
+  </div>
+
+  <!-- {{Das alles kann im Spiel auftauchen. Neue Zeile, neues Ding!|All of this can show up in the game. New line, new thing!}} -->
+  <div id="props" hidden>
+    <div class="obstacle chimney"></div>
+    <div class="obstacle flowerpot"></div>
+[[    <div class="obstacle cat"></div>
+    <div class="obstacle pigeon"></div>
+]]    <div class="snack donut"></div>
+    <div class="snack croissant"></div>
+    <div class="snack cheese"></div>
+[[    <div class="snack pizza"></div>
+]]  </div>
+
+  <p class="badge">Snacks <b id="score">0</b></p>
+
+  <!-- {{Das siehst du zuerst.|You see this first.}} -->
+  <section id="start" class="screen">
+    <h1>{{Snack&shy;räuber|Snack Heist}}</h1>
+    <p>{{Krümel hat Hunger. Und die Stadt ist voller Snacks.|Crumbs is hungry. And the town is full of snacks.}}</p>
+    <button>{{Auf Beutezug!|Start the heist}}</button>
+    <p>{{Springen: Leertaste oder tippen|Jump: press space or tap}}</p>
+  </section>
+
+  <!-- {{Das siehst du nach einem Crash.|You see this after a crash.}} -->
+  <section id="over" class="screen" hidden>
+    <h2>{{Gesucht!|Wanted!}}</h2>
+    <div class="mugshot"></div>
+    <p>{{Krümel, der Waschbär. Beute: <b id="final">0</b> Snacks|Crumbs the raccoon. Stolen snacks: <b id="final">0</b>}}</p>
+[[    <p>{{Rekord|Best heist}}: <b id="best">0</b></p>
+]]    <button>{{Nochmal!|Run again!}}</button>
+  </section>
+
+</div>

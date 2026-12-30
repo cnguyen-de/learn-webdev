@@ -1,0 +1,31 @@
+import FlipBook from '~/components/widgets/FlipBook.vue'
+import JumpLab from '~/components/widgets/JumpLab.vue'
+import HitboxLab from '~/components/widgets/HitboxLab.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+Mario jumps. Cars race. Cats fly through space. Want to know the secret behind it? A flip book. That is all.
+
+A screen never shows real movement. It just shows many pictures in a row, and in each one the rabbit has moved **a tiny bit further**.
+
+<FlipBook client:visible lang="en" />
+
+This cycle is called the **game loop**: move, draw, move, draw. Usually 60 times per second. In JavaScript you start it with `requestAnimationFrame`. It means something like: “Browser, tell me when it is time for the next picture.”
+
+## Jumping in two lines
+
+Throw a ball in the air. First it is fast, then it slows down, stops for a moment and falls again. That is because gravity pulls a little in every single moment.
+
+In a game you only need two lines for that, and they run in every picture.
+
+<JumpLab client:visible lang="en" />
+
+## How does the game know you were hit?
+
+For us it is obvious, we can see it. The computer sees nothing. It only knows invisible boxes around every character. They are called **hitboxes**. When two of them overlap, it is a hit.
+
+<HitboxLab client:visible lang="en" />
+
+<FuchsiTip>**Sound familiar?** “It did not even touch me!” Then the hitbox was bigger than the character. Kind games make dangerous hitboxes extra small.</FuchsiTip>
+
+<QuizCards client:visible lang="en" lesson="motion" />

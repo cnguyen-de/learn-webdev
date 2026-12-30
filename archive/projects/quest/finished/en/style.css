@@ -1,0 +1,82 @@
+/* THE GROUND. Every tile has a class, for example .grass */
+.water { background: #2f9c9f; }
+.sand  { background: #f9dfa3; }
+.grass { background: #a9ca58; }
+
+.lava {
+  background: orangered;
+  animation: glow 0.8s infinite alternate;
+}
+@keyframes glow {
+  to { background: gold; }
+}
+
+/* THE THINGS. How about pink trees? */
+.tree       { color: #2f8a63; }
+.flower     { color: #f4633a; }
+.house      { color: #e2583a; }
+.lighthouse { color: #e2583a; }
+#hero       { color: #2c6fae; } /* the scarf */
+
+/* THE SKY. It lies on top of the island like coloured glass. */
+#sky {
+  background: radial-gradient(
+    circle at var(--hero-x) var(--hero-y),
+    transparent, rgb(15 25 80 / 80%) 260px
+  );
+}
+
+/* THE BAR AT THE TOP */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+}
+h1 {
+  margin: 0 auto 0 4px;
+  font-size: 26px;
+  color: #fffaf0;
+  text-shadow: 0 3px 0 #1d5f6b;
+}
+header p, header button {
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #fffaf0;
+  font: inherit;
+}
+#bag { gap: 5px; }
+#bag li {
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  border-radius: 13px;
+  background: #fffaf0;
+}
+
+/* THE TALKING BOX */
+#dialogue {
+  display: flex;
+  gap: 14px;
+  width: min(94%, 540px);
+  min-height: 126px;
+  padding: 14px 22px 14px 14px;
+  border-radius: 28px;
+  background: #fffaf0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+#who   { margin: 2px 0 4px; font-size: 18px; color: #d9482b; }
+#words { margin: 0; font-size: 18px; line-height: 1.35; }
+
+/* THE DANCE. Nobody has the class "dancing" yet. */
+.dancing #hero, .dancing .neighbour {
+  animation: dance 0.44s infinite alternate;
+}
+@keyframes dance {
+  from { transform: rotate(-12deg); }
+  to   { transform: rotate(12deg) translateY(-12px); }
+}

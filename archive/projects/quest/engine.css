@@ -1,0 +1,185 @@
+/* Hidden helper styles for Crumb Island: positions, depth and motion. Colours live in style.css. */
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+#game {
+  --hero-x: 50%; --hero-y: 50%;
+  position: fixed; inset: 0; overflow: hidden; outline: none; touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  color: #2b2a3a; cursor: pointer;
+}
+#island { position: absolute; inset: 0; }
+#sky { position: absolute; inset: 0; pointer-events: none; }
+.sea { position: absolute; inset: 0; }
+.sea::after { content: ''; position: absolute; inset: 0; background: radial-gradient(farthest-corner at 45% 40%, rgba(255,255,255,.1), transparent 45%, rgba(12,50,90,.34)); }
+.world, .lights { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.lights { pointer-events: none; }
+.fx { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+#game > header { position: absolute; left: 0; right: 0; top: 0; z-index: 3; }
+#game > header h1, #game > header p { pointer-events: none; }
+#dialogue { position: absolute; left: 0; right: 0; bottom: 12px; margin-inline: auto; z-index: 5; }
+
+/* Ground */
+.region { position: absolute; pointer-events: none; }
+.region > div { position: absolute; inset: 0; }
+.side { filter: brightness(.74) saturate(1.15); }
+.waves { position: absolute; animation: drift 7s ease-in-out infinite alternate; }
+.waves path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .3; }
+.w1 { animation-duration: 9s; animation-delay: -3s; }
+.w2 { animation-duration: 11s; animation-delay: -6s; }
+@keyframes drift { from { transform: translateX(-9px); } to { transform: translateX(12px); } }
+.shallow { fill: none; stroke: #fff; stroke-width: 70; stroke-linejoin: round; opacity: .16; }
+.foam { fill: none; stroke: #fff; stroke-width: 26; stroke-linejoin: round; opacity: .5; animation: foam 3.6s ease-in-out infinite alternate; }
+@keyframes foam { to { opacity: .24; } }
+.dots { fill: none; stroke: #b98a4a; stroke-width: 4; stroke-linecap: round; opacity: .3; }
+.tufts { fill: none; stroke: #2d6a35; stroke-width: 2.6; stroke-linecap: round; opacity: .32; }
+.patches { fill: #fff; } .patches ellipse { opacity: .1; }
+
+.tile { position: absolute; width: 64px; height: 64px; }
+.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plank { animation: plank .45s cubic-bezier(.3,1.6,.6,1) backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes plank { from { transform: translateY(-46px) rotate(14deg); opacity: 0; } }
+.custom { width: 64.5px; height: 64.5px; border-radius: var(--round); }
+.custom.top-edge::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 7px 0 rgba(24,42,70,.24); }
+.custom:not(.blank)::after { content: ''; position: absolute; left: var(--dot); top: calc(100% - var(--dot) - 12px); width: 15px; height: 13px; border-radius: 50%; background: rgba(255,255,255,.42); box-shadow: 13px -11px 0 -4px rgba(255,255,255,.34); animation: bubble 3s ease-in-out var(--wait) infinite; }
+@keyframes bubble { 0%, 100% { transform: scale(0); opacity: 0; } 55% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.35); opacity: 0; } }
+.custom.blank { background: #fff6e0; outline: 3px dashed #b98a4a; outline-offset: -6px; }
+.custom.blank::after { content: attr(data-word); position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px sans-serif; color: #7d4c31; }
+
+/* Things and animals. The outer box sits on the map, the inner box is free for your own CSS. */
+.spot, .actor.me { position: absolute; width: 64px; height: 64px; pointer-events: none; }
+.thing { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.thing > svg { position: absolute; left: 50%; bottom: 3px; overflow: visible; }
+.rock { color: #93a3a0; }
+.spot.see-through .thing { opacity: .55; transition: opacity .2s; }
+.sway { transform-origin: 50% 90%; transform-box: fill-box; animation: sway 4.5s ease-in-out var(--wait) infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(2deg); } }
+.float { position: absolute; left: 9px; top: 6px; width: 46px; height: 46px; animation: bob 1.7s ease-in-out var(--wait) infinite alternate; filter: drop-shadow(0 3px 0 rgba(24,42,70,.2)); }
+.float svg { width: 100%; height: 100%; }
+.item::before { content: ''; position: absolute; left: 16px; top: 50px; width: 32px; height: 9px; border-radius: 50%; background: rgba(24,42,70,.2); }
+@keyframes bob { from { transform: translateY(2px); } to { transform: translateY(-7px) rotate(4deg); } }
+.smoke { fill: #fff; }
+.smoke circle { opacity: 0; animation: smoke 3.6s linear infinite; }
+.smoke circle:nth-child(2) { animation-delay: -1.2s; }
+.smoke circle:nth-child(3) { animation-delay: -2.4s; }
+@keyframes smoke { 0% { opacity: 0; } 15% { opacity: .75; } 100% { opacity: 0; transform: translate(16px,-44px); } }
+.leaf { transition: transform .6s cubic-bezier(.3,1.5,.6,1); }
+.leaf-l { transform-origin: 18px 50px; }
+.leaf-r { transform-origin: 62px 50px; }
+.open .leaf-l { transform: scaleX(.22) skewY(14deg); }
+.open .leaf-r { transform: scaleX(.22) skewY(-14deg); }
+.lock { transition: transform .5s ease-in, opacity .5s; }
+.open .lock { transform: translateY(34px) rotate(20deg); opacity: 0; }
+
+.actor { position: absolute; inset: 0; }
+.actor .shadow { position: absolute; left: 12px; top: 49px; width: 42px; height: 13px; border-radius: 50%; background: rgba(24,42,70,.25); transform: scale(calc(1 - var(--lift, 0) * .28)); }
+.lift, .hop { position: absolute; inset: 0; transform-origin: 50% 92%; }
+#hero, .neighbour { position: absolute; left: -5px; bottom: 5px; width: 74px; height: 89px; transform-origin: 50% 95%; }
+#hero svg, .neighbour svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.mouse.neighbour, #hero.mouse { scale: .9; }
+.neighbour { color: #f4633a; }
+.neighbour.goose { color: #3f7fb8; }
+.neighbour.mouse, .neighbour.bunny { color: #e8b02e; }
+.neighbour.frog, .neighbour.pig { color: #4a6fa5; }
+.neighbour.owl, .neighbour.penguin { color: #e2483c; }
+.head { transform-origin: 50px 74px; transition: transform .16s; animation: breathe 2.4s ease-in-out var(--wait, 0s) infinite alternate; }
+@keyframes breathe { to { transform: translateY(1.8px); } }
+.face { transition: transform .16s cubic-bezier(.3,1.5,.6,1), opacity .1s; }
+.ears { transition: transform .16s; }
+[data-dir='left'] .face { transform: translateX(-9px); }
+[data-dir='right'] .face { transform: translateX(9px); }
+[data-dir='left'] .ears { transform: translateX(2.5px); }
+[data-dir='right'] .ears { transform: translateX(-2.5px); }
+[data-dir='right'] .tail { transform: scaleX(-1); transform-origin: 50px 100px; }
+[data-dir='up'] .face, [data-dir='up'] .belly { opacity: 0; }
+.eyes { animation: blink 4.2s var(--wait, 0s) infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+.eyes-happy, .mouth-open { display: none; }
+.happy .eyes { display: none; }
+.happy .eyes-happy, .happy .mouth-open { display: block; }
+.happy .mouth { display: none; }
+.talking .mouth { opacity: 0; }
+.talking .mouth-open { display: block; transform-box: fill-box; transform-origin: 50% 20%; animation: chat .16s linear infinite alternate; }
+@keyframes chat { from { transform: scaleY(.25); } }
+.tail { transform-origin: 66px 100px; animation: wag 1.3s ease-in-out infinite alternate; }
+[data-dir='right'] .tail { animation: none; transform-origin: 50px 100px; }
+@keyframes wag { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
+.walking .foot-l { animation: foot .2s linear infinite alternate; }
+.walking .foot-r { animation: foot .2s linear infinite alternate-reverse; }
+@keyframes foot { from { transform: translateY(-4px); } to { transform: translateY(3px); } }
+.near .neighbour .arm-r { animation: wave .28s ease-in-out 6 alternate; transform-box: fill-box; transform-origin: 30% 10%; }
+@keyframes wave { to { transform: rotate(-95deg); } }
+
+.bubble {
+  position: absolute; left: 50%; bottom: 100px; width: max-content; padding: 6px 13px 7px; border-radius: 18px;
+  background: #fffaf0; color: #2b2a3a; font: 700 19px/1.2 'Trebuchet MS', 'Segoe UI', sans-serif;
+  transform: translateX(-50%) scale(0); transform-origin: 50% 120%; transition: transform .3s cubic-bezier(.3,1.6,.6,1);
+}
+.bubble::after { content: ''; position: absolute; left: calc(50% - 8px); top: calc(100% - 3px); border: 8px solid transparent; border-top-color: #fffaf0; border-bottom: 0; }
+.bubble.show { transform: translateX(-50%); }
+
+/* Little extras */
+.bit { position: absolute; pointer-events: none; z-index: 900; }
+.dust { width: 11px; height: 11px; margin: -6px; border-radius: 50%; }
+.spark { width: 12px; height: 12px; margin: -6px; background: #fff2b0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.drop { width: 8px; height: 8px; border-radius: 50%; background: #e6fbf6; }
+.ripple { width: 52px; height: 24px; border: 3px solid #fff; border-radius: 50%; z-index: 1; }
+.leaf-bit { width: 11px; height: 8px; border-radius: 80% 0; }
+.paper { width: 9px; height: 14px; border-radius: 2px; }
+.fish { width: 34px; height: 34px; z-index: 5; }
+.fish svg { width: 100%; }
+.ring { position: absolute; width: 46px; height: 28px; margin: -14px -23px; border: 4px solid #fffaf0; border-radius: 50%; z-index: 8; animation: ring .6s ease-out forwards; }
+@keyframes ring { from { transform: scale(.3); } to { transform: scale(1.1); opacity: 0; } }
+.float-word { position: absolute; z-index: 950; padding: 3px 12px 4px; border-radius: 20px; background: #2b2a3a; color: #fffaf0; font: 700 19px/1.25 'Trebuchet MS', 'Segoe UI', sans-serif; white-space: nowrap; }
+.clouds { position: absolute; left: 0; top: 0; z-index: 800; opacity: .09; pointer-events: none; animation: clouds 46s linear infinite; }
+.clouds svg { filter: blur(14px); width: 1400px; display: block; }
+@keyframes clouds { from { transform: translateX(-1300px); } to { transform: translateX(1500px); } }
+.butterfly { position: absolute; z-index: 700; width: 18px; height: 14px; animation: flutter 9s ease-in-out infinite; pointer-events: none; }
+.butterfly i { position: absolute; top: 0; width: 10px; height: 15px; background: #ffe48a; box-shadow: inset 0 -4px 0 #f59a4a; border-radius: 80% 60% 50% 60%; animation: flap .17s linear infinite alternate; }
+.butterfly i:first-child { left: 0; transform-origin: 100% 50%; }
+.butterfly i:last-child { right: 0; transform-origin: 0 50%; }
+@keyframes flap { to { transform: scaleX(.25); } }
+@keyframes flutter { 0%, 100% { transform: none; } 20% { transform: translate(34px,-26px); } 45% { transform: translate(70px,6px); } 65% { transform: translate(22px,22px); } 85% { transform: translate(-22px,-10px); } }
+
+/* Night and the lighthouse */
+.lights > * { position: absolute; }
+.glow, .firefly { opacity: 0; transition: opacity 1s; }
+.window-glow { width: 210px; height: 150px; margin: -75px -105px; background: radial-gradient(closest-side, rgba(255,196,84,.62), rgba(255,176,64,.2) 55%, transparent); }
+.night .window-glow, .lamp-on .window-glow { opacity: 1; }
+.night .window, .lamp-on .window { fill: #ffd66b; }
+.firefly { width: 7px; height: 7px; border-radius: 50%; background: #f6ff9e; box-shadow: 0 0 10px 5px rgba(230,255,110,.45); }
+.night .firefly, .lamp-on .firefly { opacity: 1; animation: firefly 6s ease-in-out infinite; }
+@keyframes firefly { 0%, 100% { transform: none; opacity: .1; } 25% { transform: translate(20px,-18px); opacity: 1; } 50% { transform: translate(34px,8px); opacity: .25; } 75% { transform: translate(8px,16px); opacity: 1; } }
+#island::after { content: ''; position: absolute; inset: 0; background: rgb(18 30 78 / 0); transition: background 1.4s; pointer-events: none; }
+.lamp-on:not(.night) #island::after { background: rgb(18 30 78 / .58); }
+.lamp-light { opacity: 0; transition: opacity 1.2s .3s; }
+.lamp-on .lamp-light { opacity: 1; }
+.lamp-on .lamp { fill: #fff3b8; }
+.halo { position: absolute; width: 240px; height: 240px; margin: -120px; background: radial-gradient(closest-side, #fffbe0, rgba(255,226,130,.65) 22%, rgba(255,210,110,.18) 60%, transparent); }
+.beam { position: absolute; width: 2200px; height: 2200px; margin: -1100px; background: conic-gradient(from 78deg, transparent, rgba(255,240,170,.62) 12deg, transparent 24deg 180deg, rgba(255,240,170,.62) 192deg, transparent 204deg); -webkit-mask: radial-gradient(closest-side, #000, transparent 88%); mask: radial-gradient(closest-side, #000, transparent 88%); animation: beam 9s linear infinite; }
+@keyframes beam { to { transform: rotate(360deg); } }
+
+/* Talking box and buttons */
+#dialogue { cursor: pointer; }
+.portrait { flex: none; align-self: center; width: 92px; height: 98px; border-radius: 22px; background: #a8dccb; overflow: hidden; }
+.portrait svg { display: block; width: 100%; height: 100%; }
+.portrait.lighthouse svg { height: 210%; }
+.is-talking .tools, .is-talking .hint { transform: translateY(80px); opacity: 0; }
+#dialogue.more::after { content: ''; position: absolute; right: 20px; bottom: 12px; border: 8px solid transparent; border-top: 10px solid currentColor; border-bottom: 0; animation: more .5s ease-in-out infinite alternate; }
+@keyframes more { to { transform: translateY(5px); } }
+#bag { list-style: none; margin: 0; padding: 0; display: flex; }
+#bag li:empty { opacity: .45; }
+#bag svg { width: 100%; height: 100%; display: block; }
+.tools { transition: transform .3s, opacity .3s; position: absolute; right: 10px; bottom: 10px; z-index: 4; display: flex; gap: 8px; }
+.tool { width: 44px; height: 44px; padding: 9px; border: 0; border-radius: 50%; background: #fffaf0; color: #2b2a3a; box-shadow: 0 3px 0 rgba(24,42,70,.35); cursor: pointer; }
+.tool:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(24,42,70,.35); }
+.tool[aria-pressed='true'] { background: #ffcb3d; }
+.tool svg { display: block; width: 100%; }
+.tool .off, .tool.muted .on { display: none; }
+.tool.muted .off { display: inline; }
+.hint { position: absolute; left: 14px; right: 122px; bottom: 14px; width: fit-content; z-index: 2; padding: 8px 16px; border-radius: 20px; background: #2b2a3a; color: #fffaf0; font: 600 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif; transition: opacity .4s, transform .4s; pointer-events: none; }
+.hint.gone { opacity: 0; transform: translateY(20px); }
+button:focus-visible { outline: 3px solid #2b2a3a; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .waves, .foam, .sway, .float, .smoke circle, .head, .eyes, .tail, .butterfly, .butterfly i, .clouds, .firefly, .beam, .plank, .custom::after, .arm-r { animation: none !important; }
+}

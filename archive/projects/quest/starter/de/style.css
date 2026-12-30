@@ -1,0 +1,71 @@
+/* DER BODEN. Jedes Feld hat eine Klasse, zum Beispiel .grass */
+.water { background: #2f9c9f; }
+.sand  { background: #f9dfa3; }
+.grass { background: #a9ca58; }
+
+/* DIE SACHEN. Mach die Bäume doch mal pink! */
+.tree       { color: #2f8a63; }
+.flower     { color: #f4633a; }
+.house      { color: #e2583a; }
+.lighthouse { color: #e2583a; }
+#hero       { color: #2c6fae; } /* der Schal */
+
+/* DER HIMMEL. Er liegt wie buntes Glas über der Insel. */
+#sky {
+  background: transparent;
+}
+
+/* DIE LEISTE OBEN */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+}
+h1 {
+  margin: 0 auto 0 4px;
+  font-size: 26px;
+  color: #fffaf0;
+  text-shadow: 0 3px 0 #1d5f6b;
+}
+header p, header button {
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #fffaf0;
+  font: inherit;
+}
+#bag { gap: 5px; }
+#bag li {
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  border-radius: 13px;
+  background: #fffaf0;
+}
+
+/* DIE SPRECHBOX */
+#dialogue {
+  display: flex;
+  gap: 14px;
+  width: min(94%, 540px);
+  min-height: 126px;
+  padding: 14px 22px 14px 14px;
+  border-radius: 28px;
+  background: #fffaf0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+#who   { margin: 2px 0 4px; font-size: 18px; color: #d9482b; }
+#words { margin: 0; font-size: 18px; line-height: 1.35; }
+
+/* DER TANZ. Die Klasse "dancing" hat noch niemand. */
+.dancing #hero, .dancing .neighbour {
+  animation: dance 0.44s infinite alternate;
+}
+@keyframes dance {
+  from { transform: rotate(-12deg); }
+  to   { transform: rotate(12deg) translateY(-12px); }
+}

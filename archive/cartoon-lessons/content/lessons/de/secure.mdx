@@ -1,0 +1,30 @@
+import PortDoors from '~/components/widgets/PortDoors.vue'
+import FoxPost from '~/components/widgets/FoxPost.vue'
+import PacketPuzzle from '~/components/widgets/PacketPuzzle.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+Unsere Taube kennt jetzt die Adresse vom Server. Aber der Server ist wie ein Hochhaus: Da wohnen viele Programme. Eins verschickt Webseiten, eins nimmt E-Mails an, eins lässt Leute Minecraft spielen.
+
+Damit jede Taube beim richtigen Programm landet, hat jedes eine eigene Tür mit einer Nummer. Diese Nummer heißt **Port**.
+
+<PortDoors client:visible lang="de" />
+
+Die Nummer musst du fast nie eintippen. Der Browser weiß: `http` heißt Tür 80, `https` heißt Tür 443.
+
+## HTTP ist eine Postkarte
+
+Auf dem Weg zum Server fliegt deine Nachricht an vielen anderen Computern vorbei. Zum Beispiel am WLAN im Café. Mit **HTTP** ist sie wie eine Postkarte: Wer sie in die Pfote bekommt, kann sie lesen.
+
+Mit **HTTPS** steckt sie in einer Kiste, die nur der richtige Server aufschließen kann.
+
+<FoxPost client:visible lang="de" />
+
+Achtung, ein wichtiger Haken: HTTPS sagt nur, dass **unterwegs** niemand mitliest. Es sagt nicht, dass die Leute hinter der Webseite nett sind. Auch ein Betrüger kann eine verschlossene Kiste benutzen. Schau also immer, ob der Name der Seite wirklich stimmt.
+
+## Große Sachen reisen in kleinen Stücken
+
+Bilder und Videos passen nicht in ein Paket. Darum werden sie zerteilt, verschickt und bei dir wieder zusammengesetzt. Und wenn eins verloren geht?
+
+<PacketPuzzle client:visible lang="de" />
+
+<QuizCards client:visible lang="de" lesson="secure" />
