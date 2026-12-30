@@ -1,0 +1,25 @@
+---
+import '~/styles/main.css'
+import SiteHeader from '~/components/SiteHeader.astro'
+import type { Lang } from '~/lib/i18n'
+interface Props { title: string; lang: Lang; description?: string; tone?: string }
+const { title, lang, tone } = Astro.props
+const description = Astro.props.description ?? {
+  de: 'Lerne mit Fuchsi, wie das Web funktioniert: mit Tieren, kleinen Spielen und deinem eigenen Code.',
+  en: 'Learn how the web works with Fuchsi the fox: animals, small games and your own code.',
+}[lang]
+---
+<!doctype html>
+<html lang={lang} style={tone && `--tone:${tone}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <SiteHeader lang={lang} />
+    <slot />
+  </body>
+</html>

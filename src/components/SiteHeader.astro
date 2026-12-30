@@ -1,0 +1,18 @@
+---
+import FoxHead from '~/components/animals/FoxHead.vue'
+import ProgressMenu from '~/components/ui/ProgressMenu.vue'
+import { href, type Lang } from '~/lib/i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const other: Lang = lang === 'de' ? 'en' : 'de'
+const path = lang === 'en' ? Astro.url.pathname.replace(/^\/en/, '') || '/' : Astro.url.pathname
+const t = { de: { projects: 'Projekt', switch: 'English' }, en: { projects: 'Project', switch: 'Deutsch' } }[lang]
+---
+<header class="flex items-center gap-1 bg-ink px-3 text-white py-2 sm:gap-3 sm:px-8">
+  <a href={href(lang, '/')} class="mr-auto flex items-center gap-2 font-display text-lg leading-none font-bold sm:text-xl">
+    <FoxHead class="w-9" /><span class="max-[26rem]:sr-only">Wild Wide Web</span>
+  </a>
+  <a href={href(lang, '/projects')} class="grid min-h-11 place-items-center rounded-xl px-3 font-semibold hover:bg-white/15">{t.projects}</a>
+  <a href={href(other, path)} hreflang={other} lang={other} class="grid min-h-11 place-items-center rounded-xl px-3 font-semibold hover:bg-white/15">{t.switch}</a>
+  <ProgressMenu client:idle lang={lang} />
+</header>
