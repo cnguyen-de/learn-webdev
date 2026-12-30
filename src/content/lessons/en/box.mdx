@@ -1,0 +1,23 @@
+import BoxModel from '~/components/widgets/BoxModel.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+In part 1, you selected elements and changed how they look. Now you’ll work with their size and the space around them. Then you’ll write your own rules to style a page.
+
+## The box model
+
+The browser gives each element a rectangular box, even if it’s a round button. Around the content, you’ll find the `padding`, then the `border` and finally the `margin`. The background colour covers the content and the `padding`. The `margin` is always transparent.
+
+<BoxModel client:visible lang="en" />
+
+<FuchsiTip>**You can choose what counts towards the width.** With `box-sizing: border-box`, the width you set includes the `padding` and `border`. Many sites use this setting by default.</FuchsiTip>
+
+## Style the packing list
+
+Use the `style.css` tab to change how the page looks and the `index.html` tab to change what’s on it. If there’s a mistake in your code, a message below the editor tells you what’s wrong.
+
+<LessonPlayground client:visible lang="en" lesson="box" checkpoint="practice" plainHint />
+
+<QuizCards client:visible lang="en" lesson="box" />

@@ -8,7 +8,7 @@ import RichText from '~/components/ui/RichText.vue'
 
 /** Hover or tap any part, in the drawing, the sum or the sliders, to see where it is and how big it is. */
 const props = defineProps<{ lang: Lang }>()
-const { done, complete } = useCheckpoint('css', 'box')
+const { done, complete } = useCheckpoint('box', 'box')
 type Layer = 'content' | 'padding' | 'border' | 'margin'
 const t = {
   de: {

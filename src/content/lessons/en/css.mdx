@@ -1,10 +1,7 @@
 import RuleParts from '~/components/widgets/RuleParts.vue'
 import StyleLab from '~/components/widgets/StyleLab.vue'
 import SelectorLab from '~/components/widgets/SelectorLab.vue'
-import BoxModel from '~/components/widgets/BoxModel.vue'
-import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
-import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
 With **CSS**, you can change the colours, spacing and fonts on your page. You can also use it to animate elements.
@@ -35,19 +32,5 @@ You can combine selectors too. Without a space, both parts describe the same ele
 You can reuse a class as often as you like, but each ID must be unique on the page. To give an element several classes, separate them with spaces, as in `class="trip new"`.
 
 <SelectorLab client:visible lang="en" />
-
-## The box model
-
-The browser gives each element a rectangular box, even if it’s a round button. Around the content, you’ll find the `padding`, then the `border` and finally the `margin`. The background colour covers the content and the `padding`. The `margin` is always transparent.
-
-<BoxModel client:visible lang="en" />
-
-<FuchsiTip>**You can choose what counts towards the width.** With `box-sizing: border-box`, the width you set includes the `padding` and `border`. Many sites use this setting by default.</FuchsiTip>
-
-## Style the packing list
-
-Use the `style.css` tab to change how the page looks and the `index.html` tab to change what’s on it. If there’s a mistake in your code, a message below the editor tells you what’s wrong.
-
-<LessonPlayground client:visible lang="en" lesson="css" checkpoint="practice" plainHint />
 
 <QuizCards client:visible lang="en" lesson="css" />

@@ -1,0 +1,23 @@
+import BoxModel from '~/components/widgets/BoxModel.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Im ersten Teil hast du Elemente ausgewählt und ihr Aussehen geändert. Jetzt geht es darum, wie groß sie sind und wie viel Platz zwischen ihnen bleibt. Danach gestaltest du eine Seite mit eigenen Regeln.
+
+## Das Box-Modell
+
+Für den Browser ist jedes Element ein Rechteck, auch ein runder Button. Von innen nach außen besteht es aus Inhalt, `padding`, `border` und `margin`. Die Hintergrundfarbe ist auch im Bereich des `padding` zu sehen. Der Außenabstand (`margin`) bleibt durchsichtig.
+
+<BoxModel client:visible lang="de" />
+
+<FuchsiTip>**Du kannst die Breite auch von Rand zu Rand angeben.** Mit `box-sizing: border-box` sind `padding` und `border` in der angegebenen Breite schon enthalten. Auf vielen Webseiten gilt diese Einstellung für alle Elemente.</FuchsiTip>
+
+## Gestalte die Packliste
+
+Im Tab `style.css` änderst du das Aussehen der Seite, im Tab `index.html` ihren Inhalt. Steckt im Code ein Fehler, steht unter dem Editor, was nicht stimmt.
+
+<LessonPlayground client:visible lang="de" lesson="box" checkpoint="practice" plainHint />
+
+<QuizCards client:visible lang="de" lesson="box" />

@@ -87,6 +87,8 @@ const PLAY = {
       await page.getByRole('button', { name: 'Next round' }).click()
     }
     await page.getByLabel('Your selector').waitFor({ state: 'detached' })
+  },
+  async box(page) {
     const model = widget(page, 'The box model')
     for (const [part, says] of [['content', '100px wide'], ['padding', 'between the content and the border'], ['margin', 'doesn’t count']]) {
       await model.locator(`[data-layer=${part}]`).hover({ position: { x: 3, y: 3 } })
@@ -102,15 +104,6 @@ const PLAY = {
     await page.getByRole('button', { name: 'index.html' }).click()
     await editor(page, null, (code) => code.replace('<li>', '<li class="important">'))
     await wait(2500)
-  },
-  async layout(page) {
-    const puzzle = widget(page, 'Flexbox puzzle')
-    for (const picks of [['center'], ['end'], ['space-between'], ['end'], ['center', 'center'], ['column', 'end']]) {
-      for (const [i, v] of picks.entries()) await puzzle.getByRole('button', { name: v, exact: true }).nth(picks[0] === v && i ? i : 0).click()
-      await puzzle.getByRole('button', { name: /Next level|OK/ }).click()
-    }
-    await slide(widget(page, 'Phone or laptop?').locator('input'), 30)
-    await page.getByRole('switch').click()
   },
   async js(page) {
     const lab = widget(page, 'Connect an event to a function')

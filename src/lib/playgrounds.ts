@@ -161,7 +161,7 @@ export const playgrounds: Record<string, L<Playground>> = {
       hint: 'A picture looks like this: `<img src="/img/city.svg" alt="City at night">`. For the list, write `<ul>` before the first activity and `</ul>` after the last one. Each activity goes between `<li>` and `</li>`. The link starts with `<a href="https://en.wikipedia.org/wiki/Hamburg">` and ends with `</a>`.',
     },
   },
-  css: {
+  box: {
     de: {
       title: 'Packliste für Hamburg',
       task: 'Bisher sieht die Packliste noch ziemlich langweilig aus. Ändere die beiden vorhandenen Regeln und schreib danach eigene. Farben und Größen suchst du dir selbst aus.',

@@ -18,7 +18,7 @@ const item = (s) => `<li>${s}</li>`
 /** `KEY` stands for the class name, which differs between the languages. */
 const packed = (css) => ({ css: `body { background: lightblue } li { padding: 10px; background: white } ${css}` })
 const CASES = {
-  css: [
+  box: [
     ['starter', {}, '00000'],
     ['right solution', { ...packed('.KEY { background: gold } button { border-radius: 50% }'), html: '<ul><li class="KEY">a</li><li class="KEY">b</li><li>c</li></ul><button>x</button>' }, '11111'],
     ['class without a dot, padding on two sides, same colour as the page', { css: 'body { background: pink } li { padding: 0 10px; background: pink } KEY { background: gold }' }, '10000'],
@@ -63,7 +63,7 @@ const CSS_CASES = [
   ['li {\n  color: red\n  margin: 0;\n}', '2 semicolon'], ['li {\n  color:;\n}', '2 value after'], ['li {\n  colr: red;\n}', '2 no property'],
   ['li {\n  padding: 10;\n}', '2 10px'], ['li {\n  color: tomatoe;\n}', '2 valid value'],
 ]
-for (const lang of ['de', 'en']) for (const p of [playgrounds.css, playgrounds.html, playgrounds.js]) CSS_CASES.push([p[lang].start.css, ''])
+for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.js]) CSS_CASES.push([p[lang].start.css, ''])
 const lab = await browser.newPage()
 await lab.addScriptTag({ content: stripTypeScriptTypes(await readFile(new URL('../src/lib/cssCheck.ts', import.meta.url), 'utf8')).replace(/^import.*$/gm, '').replace('export ', '') })
 for (const [css, want] of CSS_CASES) {
@@ -88,7 +88,7 @@ const HTML = [
 ]
 const files = ['starter', 'finished'].flatMap((v) => ['de', 'en'].map((l) => `src/projects/band/${v}/${l}/index.html`))
 for (const f of files) HTML.push([await readFile(new URL(`../${f}`, import.meta.url), 'utf8').catch(() => ''), ''])
-for (const lang of ['de', 'en']) for (const p of [playgrounds.css, playgrounds.html, playgrounds.js]) HTML.push([p[lang].start.html, ''])
+for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.js]) HTML.push([p[lang].start.html, ''])
 for (const [html, want] of HTML) {
   const p = checkHtml(html, 'en')
   const [line, ...words] = want.split(' ')

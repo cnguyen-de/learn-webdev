@@ -1,10 +1,7 @@
 import RuleParts from '~/components/widgets/RuleParts.vue'
 import StyleLab from '~/components/widgets/StyleLab.vue'
 import SelectorLab from '~/components/widgets/SelectorLab.vue'
-import BoxModel from '~/components/widgets/BoxModel.vue'
-import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
-import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
 Mit **CSS** legst du fest, welche Farben und Schriften deine Seite hat und wie viel Platz zwischen den Elementen bleibt. Auch Animationen kannst du mit CSS machen.
@@ -35,19 +32,5 @@ Du kannst Selektoren auch kombinieren. Ohne Leerzeichen muss beides auf dasselbe
 Eine Klasse darfst du beliebig oft vergeben, eine ID nur einmal pro Seite. Hat ein Element mehrere Klassen, trennst du sie mit Leerzeichen, wie in `class="ausflug neu"`.
 
 <SelectorLab client:visible lang="de" />
-
-## Das Box-Modell
-
-Für den Browser ist jedes Element ein Rechteck, auch ein runder Button. Von innen nach außen besteht es aus Inhalt, `padding`, `border` und `margin`. Die Hintergrundfarbe ist auch im Bereich des `padding` zu sehen. Der Außenabstand (`margin`) bleibt durchsichtig.
-
-<BoxModel client:visible lang="de" />
-
-<FuchsiTip>**Du kannst die Breite auch von Rand zu Rand angeben.** Mit `box-sizing: border-box` sind `padding` und `border` in der angegebenen Breite schon enthalten. Auf vielen Webseiten gilt diese Einstellung für alle Elemente.</FuchsiTip>
-
-## Gestalte die Packliste
-
-Im Tab `style.css` änderst du das Aussehen der Seite, im Tab `index.html` ihren Inhalt. Steckt im Code ein Fehler, steht unter dem Editor, was nicht stimmt.
-
-<LessonPlayground client:visible lang="de" lesson="css" checkpoint="practice" plainHint />
 
 <QuizCards client:visible lang="de" lesson="css" />
