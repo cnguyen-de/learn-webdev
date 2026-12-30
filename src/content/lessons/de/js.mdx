@@ -22,7 +22,7 @@ Neu ist vor allem, wie dein Code mit der Seite spricht. Darum geht es hier.
 
 ## Events: Code, der auf etwas wartet
 
-Ein Programm auf einer Webseite läuft nicht von oben nach unten durch und ist dann fertig. Es wartet auf **Events**: einen Klick, eine Taste, eine Bewegung. Du legst fest, welche Funktion dann ausgeführt wird.
+Ein Programm auf einer Webseite läuft nicht von oben nach unten durch und ist dann fertig. Es wartet auf **Events**: einen Klick, eine Taste, eine Bewegung. Du legst fest, welche **Funktion** dann ausgeführt wird. Eine Funktion ist ein Stück Code mit einem Namen: `playKick()` führt den Code aus, der unter `playKick` gespeichert ist.
 
 <EventLab client:visible lang="de" />
 
@@ -40,11 +40,11 @@ Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `docu
 
 <DomConsole client:visible lang="de" />
 
-<FuchsiTip>**Das geht auf jeder Webseite.** Drück F12 und öffne die Konsole. Du änderst dabei nur deine eigene Kopie, nach dem Neuladen ist alles wie vorher. Deshalb beweist ein Screenshot von einem Chat oder Profil auch gar nichts.</FuchsiTip>
+<FuchsiTip>**Texte ändern geht auf jeder Webseite.** Mit F12 öffnest du die Konsole. Den neuen Text siehst nur du, nach dem Neuladen ist er weg. Ein Screenshot von einem Chat kann also gefälscht sein. Aber Vorsicht: Füg dort nie Code ein, den dir jemand schickt. Er kann in deinem Namen handeln, solange du eingeloggt bist.</FuchsiTip>
 
 ## Alles zusammen: ein Like-Button
 
-Event, Variable, Bedingung und DOM in einem. Der Button hier hat noch einen Fehler, den echte Apps nicht haben sollten.
+Event, Variable, Bedingung und DOM in einem. Der Button hier hat noch einen Fehler, den echte Apps nicht haben sollten. Die Funktion steht diesmal direkt im `addEventListener`: Alles zwischen `() => {` und `}` läuft bei jedem Klick.
 
 <LessonPlayground client:visible lang="de" lesson="js" checkpoint="like" plainHint />
 

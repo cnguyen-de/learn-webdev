@@ -22,7 +22,7 @@ What is really new is how your code talks to the page. That is what this lesson 
 
 ## Events: code that waits for something
 
-A program on a website does not run from top to bottom and then stop. It waits for **events**: a click, a key, a movement. You decide which function runs when one happens.
+A program on a website does not run from top to bottom and then stop. It waits for **events**: a click, a key, a movement. You decide which **function** runs when one happens. A function is a piece of code with a name: `playKick()` runs the code that is stored under `playKick`.
 
 <EventLab client:visible lang="en" />
 
@@ -40,11 +40,11 @@ From your HTML the browser builds a tree of objects, the **DOM**. With `document
 
 <DomConsole client:visible lang="en" />
 
-<FuchsiTip>**This works on any website.** Press F12 and open the console. You only change your own copy, and after a reload everything is back to normal. That is also why a screenshot of a chat or a profile proves nothing.</FuchsiTip>
+<FuchsiTip>**You can change text on any website.** Press F12 to open the console. Only you see the new text, and it is gone after a reload. So a screenshot of a chat can be faked. But be careful: never paste code there that someone sends you. It can act in your name while you are logged in.</FuchsiTip>
 
 ## All together: a like button
 
-Event, variable, condition and DOM in one. This button still has a bug that real apps should not have.
+Event, variable, condition and DOM in one. This button still has a bug that real apps should not have. This time the function is written directly inside `addEventListener`: everything between `() => {` and `}` runs on every click.
 
 <LessonPlayground client:visible lang="en" lesson="js" checkpoint="like" plainHint />
 
