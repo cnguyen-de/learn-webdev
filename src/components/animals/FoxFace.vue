@@ -9,7 +9,7 @@ const EYES = [37, 83]
 </script>
 
 <template>
-  <g>
+  <g data-fuchsi>
     <defs>
       <clipPath :id="id"><path d="M60 96C50 90 26 80 11 59C9 52 16 38 25 31C35 22 48 20 60 20C72 20 85 22 95 31C104 38 111 52 109 59C94 80 70 90 60 96Z" /></clipPath>
     </defs>

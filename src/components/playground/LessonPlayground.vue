@@ -10,11 +10,12 @@ import { sound } from '~/lib/sound'
 import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 import BaseButton from '~/components/ui/BaseButton.vue'
 import RichText from '~/components/ui/RichText.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 import CodeEditor from './CodeEditor.vue'
 import PreviewFrame from './PreviewFrame.vue'
 
 /** A small live editor with a to-do list that ticks itself off while the student types. */
-const props = defineProps<{ lang: Lang; lesson: string; checkpoint: string }>()
+const props = defineProps<{ lang: Lang; lesson: string; checkpoint: string; plainHint?: boolean }>()
 const { title, task, files, start, goals, hint } = playgrounds[props.lesson][props.lang]
 const t = {
   de: { reset: 'Von vorn', done: 'Alle Aufgaben erledigt', goals: 'Aufgaben', hint: 'Tipp anzeigen', line: 'Zeile', preview: 'Vorschau' },
@@ -83,7 +84,7 @@ function onProblem(text: string, line: number | null) {
         <RichText :text="g.text" />
       </li>
     </ul>
-    <details class="mt-4"><summary class="w-fit cursor-pointer font-semibold">{{ t.hint }}</summary><p class="mt-2 max-w-2xl"><RichText :text="hint" /></p></details>
+    <details class="mt-4"><summary class="w-fit cursor-pointer font-semibold">{{ t.hint }}</summary><FuchsiTip :plain="plainHint" class="mt-4 mb-2"><RichText :text="hint" /></FuchsiTip></details>
     <BaseButton class="mt-4" size="sm" variant="quiet" @click="Object.assign(code, original)">{{ t.reset }}</BaseButton>
   </WidgetFrame>
 </template>

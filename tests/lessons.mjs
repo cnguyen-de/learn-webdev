@@ -1,5 +1,6 @@
 /**
  * Plays every widget of every lesson to the end, like a student would, and checks that every checkpoint is reached.
+ * Also checks that Fuchsi appears at most twice per lesson, hidden hints included.
  * Usage: node tests/lessons.mjs [lesson-id]   (needs `pnpm build && pnpm preview`)
  */
 import { chromium } from 'playwright'
@@ -136,6 +137,8 @@ const results = await Promise.all(
       await play(page)
       await quiz(page)
       await wait(300)
+      const foxes = await page.locator('main [data-fuchsi]').count()
+      if (foxes > 2) errors.push(`Fuchsi appears ${foxes} times, at most 2 allowed`)
     } catch (e) {
       errors.push(e.message.split('\n').slice(0, 3).join(' '))
     }

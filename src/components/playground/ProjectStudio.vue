@@ -2,7 +2,7 @@
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
 import { useClipboard, useDebounceFn } from '@vueuse/core'
 import BaseButton from '~/components/ui/BaseButton.vue'
-import FoxHead from '~/components/animals/FoxHead.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 import RichText from '~/components/ui/RichText.vue'
 import CodeEditor from './CodeEditor.vue'
 import PreviewFrame from './PreviewFrame.vue'
@@ -153,10 +153,7 @@ onMounted(() => preview.value?.run())
           <li v-for="step in mission.steps" :key="step"><RichText :text="step" /></li>
         </ol>
 
-        <div v-if="showHint" class="mt-4 flex animate-pop items-end gap-3">
-          <FoxHead class="w-12 shrink-0" />
-          <div class="mb-2 rounded-2xl rounded-bl-sm bg-tone-soft p-4"><RichText :text="mission.hint" /></div>
-        </div>
+        <FuchsiTip v-if="showHint" class="mt-5 mb-2 animate-pop"><RichText :text="mission.hint" /></FuchsiTip>
         <pre v-if="showSolution" class="mt-4 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-sm text-white">{{ mission.solution }}</pre>
 
         <p v-if="verdict === 'no'" class="mt-4 font-semibold text-[#b3261e]" role="status">{{ t.no }}</p>
