@@ -80,6 +80,7 @@ const PLAY = {
     await wait(2500)
   },
   async css(page) {
+    for (const part of ['.arrow (Selector)', '} (Curly braces)', 'background (Property)', '50% (Value)', ': (Colon and semicolon)']) await widget(page, 'Taking a CSS rule apart').getByRole('button', { name: part, exact: true }).last().click()
     for (const v of ['gold', '40px', '50%', 'black', '1.3']) await widget(page, 'Design a card for the class trip').getByRole('button', { name: v, exact: true }).click()
     for (const s of ['li', '.new', '#highlight', 'li.new', '.plan li']) {
       await page.getByLabel('Your selector').fill(s)

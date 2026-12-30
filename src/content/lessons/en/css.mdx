@@ -1,3 +1,4 @@
+import RuleParts from '~/components/widgets/RuleParts.vue'
 import StyleLab from '~/components/widgets/StyleLab.vue'
 import SelectorLab from '~/components/widgets/SelectorLab.vue'
 import BoxModel from '~/components/widgets/BoxModel.vue'
@@ -9,14 +10,9 @@ With **CSS**, you can change the colours, spacing and fonts on your page. You ca
 
 ## The parts of a CSS rule
 
-```css
-.arrow {
-  background: tomato;
-  border-radius: 50%;
-}
-```
+A rule tells the browser which elements to change and how they should look. You can put as many properties in a rule as you like.
 
-The **selector** before the opening brace tells the browser which elements the rule applies to. Inside the braces, write a **property** followed by a colon and a **value**. End each pair with a semicolon.
+<RuleParts client:visible lang="en" />
 
 You can use a colour name like `tomato` or a hex code like `#ff6347`. The hex code uses two digits each for red, green and blue.
 

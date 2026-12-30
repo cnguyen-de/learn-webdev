@@ -39,8 +39,8 @@ export const lessons: Lesson[] = [
     id: 'css',
     title: { de: 'Webseiten mit CSS gestalten', en: 'Styling a page with CSS' },
     promise: { de: 'Du gestaltest eine Karte für die Klassenfahrt mit CSS-Regeln und probierst aus, wie Selektoren und das Box-Modell funktionieren.', en: 'Use CSS rules and selectors to style elements and explore the box model.' },
-    minutes: 14, tone: '#ff8fb6', glyph: '{ }',
-    checkpoints: ['style', 'select', 'box', 'quiz'],
+    minutes: 15, tone: '#ff8fb6', glyph: '{ }',
+    checkpoints: ['rule', 'style', 'select', 'box', 'quiz'],
   },
   {
     id: 'layout',

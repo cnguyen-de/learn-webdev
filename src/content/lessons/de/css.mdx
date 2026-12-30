@@ -1,3 +1,4 @@
+import RuleParts from '~/components/widgets/RuleParts.vue'
 import StyleLab from '~/components/widgets/StyleLab.vue'
 import SelectorLab from '~/components/widgets/SelectorLab.vue'
 import BoxModel from '~/components/widgets/BoxModel.vue'
@@ -9,14 +10,9 @@ Mit **CSS** legst du fest, welche Farben und Schriften deine Seite hat und wie v
 
 ## So ist eine Regel aufgebaut
 
-```css
-.pfeil {
-  background: tomato;
-  border-radius: 50%;
-}
-```
+Mit einer Regel sagst du dem Browser, welche Elemente er ändern soll und wie sie danach aussehen. Du kannst darin beliebig viele Eigenschaften angeben.
 
-Der **Selektor** vor der ersten geschweiften Klammer bestimmt, für welche Elemente die Regel gilt. Zwischen den Klammern schreibst du jeweils eine **Eigenschaft** und ihren **Wert**. Dazwischen steht ein Doppelpunkt, am Ende ein Semikolon.
+<RuleParts client:visible lang="de" />
 
 Für Farben kannst du einen Namen (`tomato`) oder einen Hex-Code (`#ff6347`) angeben. Im Hex-Code stehen jeweils zwei Stellen für Rot, Grün und Blau.
 
