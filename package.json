@@ -1,0 +1,43 @@
+{
+  "name": "wild-wide-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:projects": "node tests/projects.mjs",
+    "test:lessons": "node tests/lessons.mjs",
+    "test:progress": "node tests/progress.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/vue": "^7.1.7",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^6.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@lezer/highlight": "^1.2.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
+    "astro": "^7.5.3",
+    "codemirror": "^6.0.2",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/atkinson-hyperlegible-mono';
+
+@theme {
+  --font-display: 'Gabarito Variable', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #1b1722;
+  --color-ink-soft: #5d5868;
+  --color-night: #16131d;
+  --color-sun: #ffc53d;
+  --color-panel: #f3f2f6;
+  --color-fox: #f07a32;
+  --color-coral: #ff5d5d;
+  --color-leaf: #217f47;
+
+  /* Each page sets --tone; everything tinted follows it. */
+  --color-tone: var(--tone, #ffcb3d);
+  --color-tone-soft: color-mix(in oklab, var(--tone, #ffcb3d) 22%, white);
+  --color-tone-mid: color-mix(in oklab, var(--tone, #ffcb3d) 50%, white);
+  --color-tone-deep: color-mix(in oklab, var(--tone, #ffcb3d) 55%, #1b1722);
+
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+  --animate-bob: bob 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-pop: pop 0.6s var(--ease-spring);
+  @keyframes bob {
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes wiggle {
+    25% { transform: rotate(-7deg); }
+    75% { transform: rotate(7deg); }
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+  }
+}
+
+@view-transition { navigation: auto; }
+
+@layer base {
+  html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply overflow-x-clip bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold leading-[1.08] tracking-[-0.01em] text-balance; }
+  .grid > * { min-width: 0; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-ink; }
+  input[type='range'] { @apply h-8 w-full cursor-pointer accent-ink; }
+}
+
+/* Prose of the MDX lessons: plain markdown tags, so utilities can't reach them. */
+@layer components {
+  .lesson > :where(p, ul, ol, h2, h3, blockquote, pre) { @apply mx-auto w-full max-w-[42rem]; }
+  .lesson > :where(* + *) { @apply mt-6; }
+  .lesson > h2 { @apply mt-20 text-3xl sm:text-4xl; }
+  .lesson > h3 { @apply mt-10 text-2xl; }
+  .lesson > :where(ul, ol) { @apply list-disc space-y-2 pl-6 marker:text-tone-deep; }
+  .lesson > ol { @apply list-decimal; }
+  .lesson > :where(p, ul, ol) strong { @apply font-bold; }
+  .lesson > p > code, .lesson > :where(ul, ol) > li > code, .lesson aside code { @apply rounded bg-tone-soft px-1.5 py-0.5 font-mono text-[0.92em]; }
+  .lesson > pre { background: var(--color-night) !important; @apply overflow-x-auto rounded-2xl p-5 font-mono text-[0.95rem] leading-relaxed; }
+  .lesson > :where(p, ul, ol) a { @apply font-semibold underline decoration-tone decoration-3 underline-offset-3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}
+
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes wave { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes nod { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
