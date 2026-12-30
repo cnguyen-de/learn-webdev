@@ -1,0 +1,18 @@
+---
+import Base from '~/layouts/Base.astro'
+import ProjectStudio from '~/components/playground/ProjectStudio.vue'
+import { langs } from '~/lib/i18n'
+import { getProjects } from '~/lib/projects'
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => getProjects(lang).map((project) => ({ params: { lang: lang === 'de' ? undefined : lang, id: project.id }, props: { project } })))
+const { project } = Astro.props
+---
+<Base title={project.title} description={project.pitch} lang={project.lang} tone={project.color}>
+  <main class="min-h-screen bg-tone px-3 pb-16 sm:px-8">
+    <div class="mx-auto max-w-[96rem]">
+      <h1 class="pt-4 text-4xl sm:text-5xl">{project.title}</h1>
+      <p class="mt-2 mb-6 max-w-2xl text-lg">{project.tagline}</p>
+      <ProjectStudio client:only="vue" project={project} />
+    </div>
+  </main>
+</Base>
