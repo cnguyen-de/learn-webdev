@@ -9,6 +9,8 @@ No screen shows real movement. It shows many single pictures, called **frames**,
 
 <FrameLab client:visible lang="en" />
 
+The ball moves the same distance in every frame. Double the frame rate and it is twice as fast. Games prevent this by taking into account how much time has passed since the last frame.
+
 To do this, games keep repeating the same steps: read input, calculate positions, draw again. This is the **game loop**. In JavaScript it looks like this:
 
 ```js

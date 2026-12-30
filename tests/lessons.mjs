@@ -111,7 +111,7 @@ const PLAY = {
       await lab.getByRole('status').filter({ hasText: /\w/ }).waitFor({ timeout: 6000 })
     }
     await jump(13, 0.5)
-    await jump(7, 0.1)
+    await jump(9, 0.2)
     await page.getByRole('button', { name: /Player, move it/ }).focus()
     for (let i = 0; i < 26; i++) await page.keyboard.press('ArrowRight')
     for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown')

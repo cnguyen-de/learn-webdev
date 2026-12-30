@@ -9,6 +9,8 @@ Kein Bildschirm zeigt echte Bewegung. Er zeigt viele Einzelbilder, sogenannte **
 
 <FrameLab client:visible lang="de" />
 
+Der Ball bewegt sich in jedem Frame um dieselbe Strecke. Bei doppelter Bildrate ist er deshalb doppelt so schnell. Spiele verhindern das, indem sie mitrechnen, wie viel Zeit seit dem letzten Frame vergangen ist.
+
 Spiele wiederholen dafür ständig dieselben Schritte: Eingaben lesen, Positionen berechnen, neu zeichnen. Das ist der **Game Loop**. In JavaScript sieht er so aus:
 
 ```js
