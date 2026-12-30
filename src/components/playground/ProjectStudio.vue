@@ -33,7 +33,7 @@ const FILES: { key: FileKey; name: string }[] = [
 ]
 
 const saved = progress.value.code[storeKey]
-const code = reactive<Code>(saved ? upgradeProject(saved, props.project.starter) : { ...props.project.starter })
+const code = reactive<Code>(saved ? upgradeProject(saved, props.project.starter, props.project.finished) : { ...props.project.starter })
 const done = computed(() => progress.value.missions[props.project.id] ?? [])
 const firstOpen = props.project.missions.findIndex((m) => !done.value.includes(m.id))
 const current = ref(Math.max(firstOpen, 0))

@@ -11,9 +11,10 @@ const UNTOUCHED = [
 /**
  * Projects saved before 31 December 2026 lack the prepared parts that the missions now mention.
  * Adds the missing ones at the end and keeps everything the student wrote.
+ * Missions solved back then call functions that were hidden. Those are put above the student's own code.
  */
-export function upgradeProject(saved: Code, starter: Code): Code {
-  if (saved.js.includes('function cheer')) return { ...saved }
+export function upgradeProject(saved: Code, starter: Code, finished: Code): Code {
+  if (saved.js.includes('function cheer') && saved.js.includes('function dropTheBeat')) return { ...saved }
   const add = (file: 'css' | 'js', text: string) => {
     const parts = starter[file].split(/\n(?=\/\*|\/\/)/)
     const missing = PARTS[file].filter((key) => !text.includes(key)).map((key) => parts.find((p) => p.includes(key))?.trimEnd())
@@ -21,5 +22,13 @@ export function upgradeProject(saved: Code, starter: Code): Code {
   }
   const js = UNTOUCHED.reduce((text, part) => text.replace(part, ''), saved.js).replace(/function \((event)?\) \{/g, (_, arg = '') => `(${arg}) => {`)
   const commands = js.includes('setSpeed(150)') ? '' : `${starter.js.split('\n\n')[0]}\n\n`
-  return { html: saved.html, css: add('css', saved.css), js: commands + add('js', js) }
+  let full = commands + add('js', js)
+  for (const [name, button] of [['dropTheBeat', 'dropButton'], ['cheer', 'crowd']] as const) {
+    const listener = `${button}.addEventListener(`
+    const source = finished.js.match(new RegExp(`function ${name}\\(\\) \\{[^]*?\\n\\}\\n`))?.[0]
+    if (!source || full.includes(`function ${name}`) || !full.includes(listener)) continue
+    const stage = name === 'dropTheBeat' && !/(const|let) stage\b/.test(full) ? "const stage = document.querySelector('.stage')\n\n" : ''
+    full = full.replace(listener, () => `${stage}${source}\n${listener}`)
+  }
+  return { html: saved.html, css: add('css', saved.css), js: full }
 }
