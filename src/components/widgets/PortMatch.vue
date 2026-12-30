@@ -44,7 +44,7 @@ function connect(port: number) {
     <div class="rounded-2xl bg-night p-4 text-white sm:p-6">
       <div class="min-h-20" aria-live="polite">
         <p class="text-sm text-white/70">{{ t.incoming }} {{ Math.min(turn + 1, ORDER.length) }} / {{ ORDER.length }}</p>
-        <p class="mt-1 text-lg font-semibold [&_code]:bg-white/15"><RichText :text="finished ? t.end : t.asks[turn]" /></p>
+        <p class="mt-1 text-lg font-semibold [&_code]:bg-white/15 [&_code]:text-white"><RichText :text="finished ? t.end : t.asks[turn]" /></p>
       </div>
       <p class="min-h-8 text-[#ff9b8f]" role="status">{{ wrong ? t.wrong : '' }}</p>
       <ul class="mt-1 grid gap-2">
