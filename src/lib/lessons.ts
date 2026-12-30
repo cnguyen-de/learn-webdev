@@ -51,10 +51,17 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'js',
-    title: { de: 'Wie JavaScript auf Eingaben reagiert', en: 'Making a page interactive with JavaScript' },
-    promise: { de: 'Du nutzt deine Programmierkenntnisse, um eine Webseite auf Klicks reagieren zu lassen.', en: 'Use what you already know about programming to make a page respond to clicks.' },
-    minutes: 15, tone: '#b19cff', glyph: '() =>',
-    checkpoints: ['events', 'dom', 'vote', 'quiz'],
+    title: { de: 'JavaScript, Teil 1: So denkt ein Programm', en: 'JavaScript part 1: how a program runs' },
+    promise: { de: 'Du gehst Programme Zeile für Zeile durch und schreibst selbst Variablen, Bedingungen und eine Funktion.', en: 'Follow programs line by line, then write variables, conditions and a function yourself.' },
+    minutes: 16, tone: '#b19cff', glyph: 'if ()',
+    checkpoints: ['trace', 'calls', 'write', 'quiz'],
+  },
+  {
+    id: 'dom',
+    title: { de: 'JavaScript, Teil 2: Auf Klicks reagieren', en: 'JavaScript part 2: responding to clicks' },
+    promise: { de: 'Du veränderst eine fertige Seite und programmierst Buttons, die zählen, umschalten und Stimmen sammeln.', en: 'Change a finished page and program buttons that count, switch and collect votes.' },
+    minutes: 18, tone: '#67d3ea', glyph: '() =>',
+    checkpoints: ['events', 'dom', 'clicks', 'vote', 'quiz'],
   },
   {
     id: 'motion',

@@ -5,6 +5,8 @@
 import { chromium } from 'playwright'
 import { playgrounds } from '../src/lib/playgrounds.ts'
 import { buildPreview } from '../src/lib/runner.ts'
+import { codeSteps, STEP_ENGINE } from '../src/lib/codeSteps.ts'
+import { traces } from '../src/lib/traces.ts'
 import { checkHtml } from '../src/lib/htmlCheck.ts'
 import { readFile } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
@@ -28,7 +30,7 @@ const CASES = {
     ['right solution', { html: `<h1>Hamburg</h1><img src="/img/city.svg" alt="City"><ul>${['a', 'b', 'c'].map(item).join('')}</ul><a href="https://www.google.com">Go</a>` }, '1111'],
     ['no alt text, same item three times, link without address', { html: `<h1>Hamburg</h1><img src="/img/city.svg"><ul>${item('a').repeat(3)}</ul><a>Go</a>` }, '1000'],
   ],
-  js: [
+  dom: [
     ['starter', {}, '000'],
     ['right solution', { js: vote(12, "button.classList.toggle('voted', voted); message.textContent = voted ? 'Yes' : before") }, '111'],
     ['starts at 0', { js: vote(0, "button.classList.toggle('voted', voted)") }, '010'],
@@ -51,6 +53,29 @@ for (const [lesson, cases] of Object.entries(CASES)) {
   }
 }
 
+/** Every coding step: its solution passes, its starting code does not. */
+let stepCount = 0
+for (const [id, byLang] of Object.entries(codeSteps)) for (const [lang, { page: base, steps }] of Object.entries(byLang)) for (const [i, step] of steps.entries()) {
+  for (const [js, want] of [[step.start, false], [step.solution, true]]) {
+    const page = await browser.newPage()
+    const code = { html: '', css: '', ...base, js }
+    await page.setContent(buildPreview(code, STEP_ENGINE))
+    const got = await page.evaluate(([check, c]) => { try { return !!new Function('code', check)(c) } catch { return false } }, [step.check, code])
+    await page.close()
+    stepCount++
+    if (got !== want) { failed++; console.log(`FAIL step ${id}/${lang} ${i + 1}: ${want ? 'solution rejected' : 'starting code accepted'}`) }
+  }
+}
+console.log(`${stepCount} coding step cases`)
+
+/** The line-by-line programs: following the steps must give what the program really logs. */
+for (const byLang of Object.values(traces)) for (const { programs } of Object.values(byLang)) for (const { code, steps } of programs) {
+  const names = Object.keys(steps.at(-1).vars), logs = []
+  const values = new Function('console', `${code}\nreturn [${names.join()}]`)({ log: (x) => logs.push(String(x)) })
+  const shown = Object.values(steps.at(-1).vars).join(), real = values.map((v) => (typeof v === 'string' ? `'${v}'` : String(v))).join()
+  if (shown !== real || steps.flatMap((s) => s.out ?? []).join() !== logs.join()) { failed++; console.log(`FAIL trace: ${shown} instead of ${real}, console ${logs}`) }
+}
+
 /** Broken CSS and the line plus a word of the message it should lead to. An empty message means: no complaint. */
 const CSS_CASES = [
   ['', ''], ['/* a { */\nli {\n  color: red;\n  background: url(data:image/png;base64,a{b)\n}\n', ''],
@@ -63,7 +88,7 @@ const CSS_CASES = [
   ['li {\n  color: red\n  margin: 0;\n}', '2 semicolon'], ['li {\n  color:;\n}', '2 value after'], ['li {\n  colr: red;\n}', '2 no property'],
   ['li {\n  padding: 10;\n}', '2 10px'], ['li {\n  color: tomatoe;\n}', '2 valid value'],
 ]
-for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.js]) CSS_CASES.push([p[lang].start.css, ''])
+for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.dom]) CSS_CASES.push([p[lang].start.css, ''])
 const lab = await browser.newPage()
 await lab.addScriptTag({ content: stripTypeScriptTypes(await readFile(new URL('../src/lib/cssCheck.ts', import.meta.url), 'utf8')).replace(/^import.*$/gm, '').replace('export ', '') })
 for (const [css, want] of CSS_CASES) {
@@ -88,7 +113,7 @@ const HTML = [
 ]
 const files = ['starter', 'finished'].flatMap((v) => ['de', 'en'].map((l) => `src/projects/band/${v}/${l}/index.html`))
 for (const f of files) HTML.push([await readFile(new URL(`../${f}`, import.meta.url), 'utf8').catch(() => ''), ''])
-for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.js]) HTML.push([p[lang].start.html, ''])
+for (const lang of ['de', 'en']) for (const p of [playgrounds.box, playgrounds.html, playgrounds.dom]) HTML.push([p[lang].start.html, ''])
 for (const [html, want] of HTML) {
   const p = checkHtml(html, 'en')
   const [line, ...words] = want.split(' ')

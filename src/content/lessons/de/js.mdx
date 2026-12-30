@@ -1,51 +1,65 @@
-import EventLab from '~/components/widgets/EventLab.vue'
-import DomConsole from '~/components/widgets/DomConsole.vue'
-import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import CodeTrace from '~/components/widgets/CodeTrace.vue'
+import CodeStepper from '~/components/widgets/CodeStepper.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Vielleicht kennst du Variablen, Bedingungen und Schleifen schon aus Scratch oder Python. In **JavaScript** schreibst du sie etwas anders.
+Vielleicht kennst du Variablen, Bedingungen und Funktionen schon aus Scratch oder Python. In **JavaScript** sehen sie etwas anders aus. Hier übst du sie erst einmal ohne Webseite. In Teil 2 baust du damit Buttons, die etwas tun.
+
+## Werte speichern
+
+In einer **Variablen** merkt sich das Programm einen Wert. Mit `let` legst du eine Variable an, die sich ändern darf. Bei `const` bleibt der Wert gleich.
 
 ```js
-let punkte = 12          // Variable, darf sich ändern
-const name = 'Mia'       // Konstante, bleibt gleich
+let plaetze = 30
+const ziel = 'Hamburg'
 
-if (punkte >= 10) {      // Bedingung
-  console.log('Bestanden, ' + name)
+plaetze = plaetze - 1
+console.log(ziel)
+```
+
+Mit `=` speicherst du einen Wert. Texte stehen in Anführungszeichen, Zahlen nicht. Das `+` addiert Zahlen und hängt Texte aneinander. `console.log()` schreibt etwas in die **Konsole**. Dort kannst du nachsehen, was dein Programm gerade macht.
+
+## Entscheidungen treffen
+
+Mit `if` läuft ein Stück Code nur, wenn eine **Bedingung** stimmt. Sonst läuft der Teil hinter `else`.
+
+```js
+if (plaetze === 0) {
+  console.log('Ausgebucht')
+} else {
+  console.log('Noch frei')
 }
 ```
 
-Mit `=` weist du einer Variablen einen Wert zu. Mit `===` prüfst du, ob zwei Werte gleich sind. `>=` bedeutet „mindestens“. Mit `+` kannst du Zahlen addieren oder Texte aneinanderhängen. Steht eine Zahl in Anführungszeichen, zählt sie als Text.
+- `===` prüft, ob zwei Werte gleich sind.
+- `>=` bedeutet „mindestens“, `<=` bedeutet „höchstens“.
+- `>` bedeutet „größer als“, `<` bedeutet „kleiner als“.
 
-Hier probierst du aus, wie dein Code auf Eingaben reagiert und die Seite verändert.
+<CodeTrace client:visible lang="de" checkpoint="trace" />
 
-## Auf Events reagieren
+## Funktionen schreiben
 
-Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. In einer Funktion fasst du Code zusammen, den du später aufrufen kannst. Mit `ringBell()` rufst du die Funktion `ringBell` auf.
+Brauchst du denselben Code mehrmals, packst du ihn in eine **Funktion**. Der Code darin läuft erst, wenn du die Funktion mit ihrem Namen und runden Klammern aufrufst.
 
-<EventLab client:visible lang="de" />
+```js
+function begruessen(name) {
+  console.log('Hallo ' + name)
+}
 
-Mit `ringBell` übergibst du die Funktion, die beim Event laufen soll. Schreibst du `ringBell()` mit Klammern, läuft sie sofort.
+begruessen('Mia')
+```
 
-Legst du eine Variable mit `let` in einer Funktion an, entsteht sie bei jedem Aufruf neu. Soll ihr Wert zwischen zwei Klicks erhalten bleiben, legst du sie außerhalb der Funktion an.
+In den Klammern kannst du der Funktion einen Wert mitgeben. Hier heißt er in der Funktion `name`. Braucht sie keinen Wert, bleiben die Klammern leer.
 
-## Elemente im DOM verändern
+<CodeTrace client:visible lang="de" checkpoint="calls" />
 
-Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `document.querySelector()` suchst du darin nach einem Element. Dazu gibst du einen CSS-Selektor an. Das gefundene Element kannst du dann verändern.
+## Schreib eigenen Code
 
-- `element.textContent = '…'` ändert den Text.
-- `element.classList.add('…')` gibt ihm eine CSS-Klasse.
-- `element.remove()` löscht es.
+Die Aufgaben werden nach und nach schwieriger. Du musst sie nicht beim ersten Versuch lösen.
 
-<DomConsole client:visible lang="de" />
+<CodeStepper client:visible lang="de" lesson="js" checkpoint="write" />
 
-<FuchsiTip>**Du kannst auf jeder Webseite Texte ändern.** Mit F12 kommst du zur Konsole. Die Änderungen siehst nur du, und beim Neuladen verschwinden sie wieder. So lässt sich zum Beispiel ein Chat für einen Screenshot fälschen. Füg nie Code in die Konsole ein, den dir jemand schickt. Solange du eingeloggt bist, kann der Code in deinem Namen Aktionen ausführen.</FuchsiTip>
-
-## Eine Abstimmung für den Wandertag
-
-Um den Fehler in der Abstimmung zu beheben, brauchst du ein Event, eine Variable, eine Bedingung und das DOM. Diesmal steht die Funktion direkt in `addEventListener`. Bei jedem Klick läuft der Code zwischen `() => {` und `}`.
-
-<LessonPlayground client:visible lang="de" lesson="js" checkpoint="vote" plainHint />
+<FuchsiTip>**Fehlermeldungen helfen dir weiter.** Lies zuerst, in welcher Zeile etwas nicht stimmt. Manchmal liegt der Fehler auch eine Zeile weiter oben, zum Beispiel wenn dort eine Klammer fehlt.</FuchsiTip>
 
 <QuizCards client:visible lang="de" lesson="js" />

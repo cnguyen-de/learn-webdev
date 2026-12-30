@@ -11,7 +11,7 @@ import PreviewFrame from '~/components/playground/PreviewFrame.vue'
 
 /** A real console: every line runs in the sandboxed page next to it. */
 const props = defineProps<{ lang: Lang }>()
-const { done, complete } = useCheckpoint('js', 'dom')
+const { done, complete } = useCheckpoint('dom', 'dom')
 const t = {
   de: { title: 'Verändere eine fertige Seite', task: 'In der JavaScript-Konsole unten kannst du die Klassenseite ändern. Lös die vier Aufgaben mit jeweils einer Zeile Code.', label: 'JavaScript-Zeile', run: 'Ausführen', reset: 'Seite neu laden', page: 'Klassenseite', show: 'Lösung zeigen', name: 'Klasse 9b', intro: 'Willkommen auf unserer Seite', ad: 'WERBUNG: Rucksäcke, jetzt 70 % günstiger!', days: 'Tage bis zu den Ferien', html: 'Das HTML der Seite',
     goals: ['Ändere den Namen der Klasse im `h1`.', 'Entferne die Werbung. Sie hat die Klasse `ad`.', 'Gib dem `body` die Klasse `dark`.', 'Lass die Ferien heute anfangen. Ändere die Zahl der Tage von 87 auf 0. Die Zahl hat die ID `countdown`.'] },

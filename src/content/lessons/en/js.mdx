@@ -1,51 +1,65 @@
-import EventLab from '~/components/widgets/EventLab.vue'
-import DomConsole from '~/components/widgets/DomConsole.vue'
-import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import CodeTrace from '~/components/widgets/CodeTrace.vue'
+import CodeStepper from '~/components/widgets/CodeStepper.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-You’ve probably used variables, conditions and loops before, maybe in Scratch or Python. Here’s what some of them look like in **JavaScript**.
+You may know variables, conditions and functions from Scratch or Python. They look a little different in **JavaScript**. You’ll practise them here without a web page first. In part 2, you’ll use them to build buttons that do things.
+
+## Storing values
+
+A program remembers a value in a **variable**. Use `let` to create a variable that can change. With `const`, the value stays the same.
 
 ```js
-let points = 12          // variable, may change
-const name = 'Mia'       // constant, stays the same
+let seats = 30
+const place = 'Hamburg'
 
-if (points >= 10) {      // condition
-  console.log('You passed, ' + name)
+seats = seats - 1
+console.log(place)
+```
+
+The `=` sign stores a value. Text goes in quotes, but numbers don’t. The `+` sign adds numbers and joins pieces of text. `console.log()` writes something to the **console**, where you can check what your program is doing.
+
+## Making decisions
+
+With `if`, a piece of code only runs when a **condition** is true. Otherwise, the part after `else` runs.
+
+```js
+if (seats === 0) {
+  console.log('Fully booked')
+} else {
+  console.log('Seats available')
 }
 ```
 
-It’s easy to mix up `=` and `===`. Use `=` to store a value and `===` to check whether two values are equal. The `>=` sign means “at least”. The `+` sign adds numbers or joins pieces of text. A number in quotes counts as text.
+- `===` checks whether two values are equal.
+- `>=` means “at least” and `<=` means “at most”.
+- `>` means “greater than” and `<` means “less than”.
 
-Now you’ll use JavaScript to make the page respond to what you do.
+<CodeTrace client:visible lang="en" checkpoint="trace" />
 
-## Responding to events
+## Writing functions
 
-Even after the page loads, your code can wait for **events** like a click, a key press or a mouse movement. You choose which **function** runs when an event happens. A function is a block of code you can run by calling it. For example, `ringBell()` calls the function named `ringBell`.
+If you need the same code more than once, put it in a **function**. The code inside doesn’t run until you call the function by writing its name and parentheses.
 
-<EventLab client:visible lang="en" />
+```js
+function greet(name) {
+  console.log('Hello ' + name)
+}
 
-Notice that the function name has no parentheses after it. Writing `ringBell` passes the function to the event listener so it can run later. Writing `ringBell()` would run it straight away.
+greet('Mia')
+```
 
-If you declare a variable with `let` inside a function, you get a new variable each time the function runs. To keep its value between clicks, declare it outside the function.
+You can pass the function a value in the parentheses. Inside this function, that value is called `name`. If a function doesn’t need a value, leave the parentheses empty.
 
-## Changing the page with the DOM
+<CodeTrace client:visible lang="en" checkpoint="calls" />
 
-Your browser turns your HTML into a tree of objects called the **DOM**. Give `document.querySelector()` a CSS selector to find an element in the tree. Once you’ve found it, you can change it.
+## Write your own code
 
-- `element.textContent = '…'` changes the text.
-- `element.classList.add('…')` gives it a CSS class.
-- `element.remove()` deletes it.
+The tasks get harder as you go. You don’t have to solve them on the first try.
 
-<DomConsole client:visible lang="en" />
+<CodeStepper client:visible lang="en" lesson="js" checkpoint="write" />
 
-<FuchsiTip>**You can change text on any website.** Press F12 and open the console. Only you can see your changes, and they disappear when you reload the page. Someone could use this to fake a screenshot of a chat. Never paste code someone sends you into the console. If you’re logged in, that code can do things using your account.</FuchsiTip>
-
-## A vote for the class trip
-
-You’ll use an event, a variable, a condition and the DOM to fix a bug in this vote. This time, the function is written inside `addEventListener`. Everything between `() => {` and `}` runs each time you click.
-
-<LessonPlayground client:visible lang="en" lesson="js" checkpoint="vote" plainHint />
+<FuchsiTip>**Error messages can help you.** First check which line has the problem. Sometimes the mistake is a line higher up, for example if a bracket is missing there.</FuchsiTip>
 
 <QuizCards client:visible lang="en" lesson="js" />

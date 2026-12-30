@@ -1,0 +1,51 @@
+import EventLab from '~/components/widgets/EventLab.vue'
+import DomConsole from '~/components/widgets/DomConsole.vue'
+import CodeStepper from '~/components/widgets/CodeStepper.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+In Teil 1 lief dein Code sofort von oben nach unten. Auf einer Webseite soll er oft warten, bis jemand etwas tut. Dafür brauchst du die Variablen, Bedingungen und Funktionen aus Teil 1.
+
+## Auf Events reagieren
+
+Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. Damit das klappt, verbindest du ein Element mit einem Event und einer Funktion.
+
+<EventLab client:visible lang="de" />
+
+Mit `ringBell` übergibst du die Funktion, die beim Event laufen soll. Schreibst du `ringBell()` mit Klammern, läuft sie sofort.
+
+Legst du eine Variable mit `let` in einer Funktion an, entsteht sie bei jedem Aufruf neu. Soll ihr Wert zwischen zwei Klicks erhalten bleiben, legst du sie außerhalb der Funktion an.
+
+## Elemente im DOM verändern
+
+Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `document.querySelector()` suchst du darin nach einem Element. Dazu gibst du einen CSS-Selektor an. Passen mehrere, bekommst du das erste. Das gefundene Element kannst du dann verändern.
+
+- `element.textContent = '…'` ändert den Text.
+- `element.classList.add('…')` gibt ihm eine CSS-Klasse.
+- `element.remove()` löscht es.
+
+<DomConsole client:visible lang="de" />
+
+<FuchsiTip>**Du kannst auf jeder Webseite Texte ändern.** Mit F12 kommst du zur Konsole. Die Änderungen siehst nur du, und beim Neuladen verschwinden sie wieder. So lässt sich zum Beispiel ein Chat für einen Screenshot fälschen. Füg nie Code in die Konsole ein, den dir jemand schickt. Solange du eingeloggt bist, kann der Code in deinem Namen Aktionen ausführen.</FuchsiTip>
+
+## Einen Button programmieren
+
+Jetzt kommt beides zusammen: Ein Klick verändert die Seite. Die Funktion bekommt hier keinen eigenen Namen, sondern steht direkt in `addEventListener`. Bei jedem Klick läuft der Code zwischen `() => {` und `}`.
+
+```js
+button.addEventListener('click', () => {
+  text.textContent = 'Hallo'
+})
+```
+
+<CodeStepper client:visible lang="de" lesson="dom" checkpoint="clicks" />
+
+## Eine Abstimmung für den Wandertag
+
+Um den Fehler in der Abstimmung zu beheben, brauchst du ein Event, eine Variable, eine Bedingung und das DOM. Alles davon hast du schon einzeln benutzt.
+
+<LessonPlayground client:visible lang="de" lesson="dom" checkpoint="vote" plainHint />
+
+<QuizCards client:visible lang="de" lesson="dom" />

@@ -4,6 +4,7 @@
  * Usage: node tests/lessons.mjs [lesson-id]   (needs `pnpm build && pnpm preview`)
  */
 import { chromium } from 'playwright'
+import { codeSteps } from '../src/lib/codeSteps.ts'
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321'
 const only = process.argv[2]
@@ -37,6 +38,17 @@ const editor = async (page, find, replace) => {
 }
 
 const widget = (page, title) => page.locator(`section[aria-label="${title}"]`)
+
+/** Types the solution of every step and moves on. */
+const steps = async (page, title, id) => {
+  const box = widget(page, title)
+  for (const step of codeSteps[id].en.steps) {
+    await editor(box, null, () => step.solution)
+    await box.getByText('Correct.').waitFor()
+    await box.getByRole('button', { name: 'Next', exact: true }).click()
+  }
+  await box.getByText('You’ve solved all').waitFor()
+}
 
 const PLAY = {
   async journey(page) {
@@ -106,6 +118,22 @@ const PLAY = {
     await wait(2500)
   },
   async js(page) {
+    const trace = async (name) => {
+      const box = widget(page, name), go = box.getByRole('button', { name: /Run the first line|Next line|Next program/, disabled: false })
+      while (!(await box.getByRole('button', { name: 'Start over' }).count())) {
+        if (await go.count()) await go.click()
+        // No way on: a question is open. Try the options until one is right.
+        else for (const option of await box.locator('.flex-wrap > button').all()) {
+          await option.click()
+          if (await box.getByText('Correct.').count()) break
+        }
+      }
+    }
+    await trace('Code line by line')
+    await trace('When does a function run?')
+    await steps(page, 'Now you write the code', 'write')
+  },
+  async dom(page) {
     const lab = widget(page, 'Connect an event to a function')
     for (const trick of ['ringBell', 'turn', 'paint']) {
       await lab.locator('select').nth(1).selectOption(trick)
@@ -117,7 +145,8 @@ const PLAY = {
       await page.keyboard.press('Enter')
       await dom.getByText(line).waitFor()
     }
-    await editor(page, null, (code) => code.replace('votes = votes + 1', "voted = !voted\n  votes = voted ? votes + 1 : votes - 1\n  button.classList.toggle('voted', voted)\n  message.textContent = voted ? 'Thanks' : 'Do you want to go?'"))
+    await steps(page, 'Click by click', 'clicks')
+    await editor(widget(page, 'Where should the class go?'), null, (code) => code.replace('votes = votes + 1', "voted = !voted\n  votes = voted ? votes + 1 : votes - 1\n  button.classList.toggle('voted', voted)\n  message.textContent = voted ? 'Thanks' : 'Do you want to go?'"))
     await wait(2500)
   },
   async motion(page) {

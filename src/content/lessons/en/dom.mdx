@@ -1,0 +1,51 @@
+import EventLab from '~/components/widgets/EventLab.vue'
+import DomConsole from '~/components/widgets/DomConsole.vue'
+import CodeStepper from '~/components/widgets/CodeStepper.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+In part 1, your code ran straight away from top to bottom. On a web page, it often has to wait until someone does something. You’ll need the variables, conditions and functions from part 1 for this.
+
+## Responding to events
+
+Even after the page loads, your code can wait for **events** like a click, a key press or a mouse movement. You choose which **function** runs when an event happens. To do this, you connect an element with an event and a function.
+
+<EventLab client:visible lang="en" />
+
+Notice that the function name has no parentheses after it. Writing `ringBell` passes the function to the event listener so it can run later. Writing `ringBell()` would run it straight away.
+
+If you declare a variable with `let` inside a function, you get a new variable each time the function runs. To keep its value between clicks, declare it outside the function.
+
+## Changing the page with the DOM
+
+Your browser turns your HTML into a tree of objects called the **DOM**. Give `document.querySelector()` a CSS selector to find an element in the tree. If several match, you get the first one. Once you’ve found it, you can change it.
+
+- `element.textContent = '…'` changes the text.
+- `element.classList.add('…')` gives it a CSS class.
+- `element.remove()` deletes it.
+
+<DomConsole client:visible lang="en" />
+
+<FuchsiTip>**You can change text on any website.** Press F12 and open the console. Only you can see your changes, and they disappear when you reload the page. Someone could use this to fake a screenshot of a chat. Never paste code someone sends you into the console. If you’re logged in, that code can do things using your account.</FuchsiTip>
+
+## Programming a button
+
+Now the two come together: a click changes the page. Here, the function doesn’t get its own name. You write it directly inside `addEventListener`. Everything between `() => {` and `}` runs each time you click.
+
+```js
+button.addEventListener('click', () => {
+  text.textContent = 'Hello'
+})
+```
+
+<CodeStepper client:visible lang="en" lesson="dom" checkpoint="clicks" />
+
+## A vote for the class trip
+
+You’ll use an event, a variable, a condition and the DOM to fix a bug in this vote. You’ve already used each of them on their own.
+
+<LessonPlayground client:visible lang="en" lesson="dom" checkpoint="vote" plainHint />
+
+<QuizCards client:visible lang="en" lesson="dom" />

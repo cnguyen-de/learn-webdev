@@ -7,7 +7,7 @@ import { sound } from '~/lib/sound'
 import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 
 const props = defineProps<{ lang: Lang }>()
-const { done, complete } = useCheckpoint('js', 'events')
+const { done, complete } = useCheckpoint('dom', 'events')
 const t = {
   de: {
     title: 'Event und Funktion verbinden', task: 'Wähle ein Event und eine Funktion aus und löse das Event am Pad aus. Probier drei verschiedene Kombinationen.', when: 'Event', then: 'Funktion', count: (n: number) => (n < 3 ? `${n} von 3 Kombinationen ausprobiert` : 'Drei Kombinationen ausprobiert.'), pad: 'Pad zum Auslösen des Events',

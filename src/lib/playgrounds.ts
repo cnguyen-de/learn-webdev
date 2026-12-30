@@ -191,7 +191,7 @@ export const playgrounds: Record<string, L<Playground>> = {
       hint: 'In CSS, a class name starts with a dot. Write a new rule below the last closing brace, for example `.important { background: gold; }`. In the HTML, leave out the dot, as in the first item: `<li class="important">`.',
     },
   },
-  js: {
+  dom: {
     de: {
       title: 'Wohin geht der Wandertag?',
       task: 'Klick in der Vorschau mehrmals auf „Dafür“. Im Moment zählt jeder Klick als neue Stimme. Ändere den Code so, dass du nur einmal abstimmen und deine Stimme auch wieder zurücknehmen kannst.',
