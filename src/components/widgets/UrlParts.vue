@@ -12,20 +12,20 @@ const t = {
     title: 'Eine URL zerlegen', task: 'Tippe auf jeden Teil.', empty: 'Diese URL besteht aus fünf Teilen.',
     parts: [
       { id: 'https', text: 'https://', name: 'Protokoll', what: 'Das Protokoll legt fest, wie Browser und Server Daten austauschen. Bei https ist die Verbindung verschlüsselt, bei http nicht.' },
-      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'Über das DNS findet der Browser die IP-Adresse zu diesem Namen.' },
+      { id: 'domain', text: 'www.google.com', name: 'Domain', what: 'Über das DNS findet der Browser die IP-Adresse zu diesem Namen.' },
       { id: 'port', text: ':443', name: 'Port', what: 'Über den Port erreicht der Browser den passenden Dienst auf dem Server. Bei https ist Port 443 voreingestellt und wird meist nicht angezeigt.' },
-      { id: 'path', text: '/songs/night', name: 'Pfad', what: 'Der Pfad gibt an, welche Seite oder Datei du vom Server abrufen willst.' },
-      { id: 'query', text: '?speed=120', name: 'Parameter', what: 'Hier stehen zusätzliche Angaben für die Seite. Bei Suchmaschinen findest du hier oft deinen Suchbegriff.' },
+      { id: 'path', text: '/search', name: 'Pfad', what: 'Der Pfad gibt an, welche Seite oder Datei du vom Server abrufen willst.' },
+      { id: 'query', text: '?q=museum', name: 'Parameter', what: 'Hier stehen zusätzliche Angaben für die Seite. Bei der Google-Suche steht hinter q= dein Suchbegriff.' },
     ],
   },
   en: {
     title: 'Taking a URL apart', task: 'Tap each part.', empty: 'This URL has five parts to explore.',
     parts: [
       { id: 'https', text: 'https://', name: 'Protocol', what: 'The protocol sets the rules for how your browser and the server communicate. HTTPS encrypts the connection. HTTP doesn’t.' },
-      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'Your browser uses DNS to look up the IP address for this website’s name.' },
+      { id: 'domain', text: 'www.google.com', name: 'Domain', what: 'Your browser uses DNS to look up the IP address for this website’s name.' },
       { id: 'port', text: ':443', name: 'Port', what: 'The port tells the server which service you want. Your browser usually leaves out 443 because it’s the default for HTTPS.' },
-      { id: 'path', text: '/songs/night', name: 'Path', what: 'The path tells the server which page or file you want.' },
-      { id: 'query', text: '?speed=120', name: 'Parameters', what: 'Parameters give the page extra information. Next time you use a search engine, look for your search term in this part of the URL.' },
+      { id: 'path', text: '/search', name: 'Path', what: 'The path tells the server which page or file you want.' },
+      { id: 'query', text: '?q=museum', name: 'Parameters', what: 'Parameters give the page extra information. In a Google search, your search term comes after q=.' },
     ],
   },
 }[props.lang]

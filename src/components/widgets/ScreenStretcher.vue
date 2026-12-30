@@ -19,7 +19,7 @@ const device = computed(() => `${Math.round(width.value)} px (${width.value < 48
 const tight = computed(() => width.value < 470)
 const small = computed(() => size.value < 45)
 const seen = ref(new Set<string>())
-const CARDS = [{ name: 'Night Shift', bg: '#1f6466', fg: '#ffc53d' }, { name: 'Glass City', bg: '#3c2a63', fg: '#ff8fb6' }, { name: 'Backyard', bg: '#c94f33', fg: '#ffe3b8' }, { name: 'Slow Rain', bg: '#24508a', fg: '#a8d5ff' }]
+const CARDS = [{ name: { de: 'Strandtag', en: 'Beach day' }, bg: '#1f6466', fg: '#ffc53d' }, { name: { de: 'Bergtour', en: 'Hill walk' }, bg: '#3c2a63', fg: '#ff8fb6' }, { name: { de: 'Museum', en: 'Museum' }, bg: '#c94f33', fg: '#ffe3b8' }, { name: { de: 'Stadttour', en: 'City tour' }, bg: '#24508a', fg: '#a8d5ff' }]
 watch([size, wrap], () => {
   if (small.value) seen.value.add(wrap.value ? 'wrap' : 'nowrap')
   if (seen.value.size === 2) complete()
@@ -39,7 +39,7 @@ watch([size, wrap], () => {
       <div class="mx-auto h-full rounded-2xl bg-ink p-2.5 transition-[width] duration-150" :style="{ width: `${size}%` }">
         <div ref="screen" class="h-full overflow-x-hidden overflow-y-auto rounded-lg bg-white p-2.5">
           <div class="flex gap-2.5" :class="wrap ? 'flex-wrap' : 'flex-nowrap'">
-            <div v-for="(c, i) in CARDS" :key="c.name" class="h-36 min-w-0 overflow-hidden rounded-lg text-white" :class="wrap ? 'flex-[1_1_6.5rem]' : 'flex-1'" :style="{ background: c.bg }"><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" class="h-24 w-full" aria-hidden="true"><circle v-if="i === 0" cx="50" cy="60" r="34" :fill="c.fg" /><path v-else-if="i === 1" d="M10 60L40 8L58 60ZM50 60L76 20L96 60Z" :fill="c.fg" /><path v-else-if="i === 2" d="M12 14H88V24H12ZM12 32H66V42H12ZM12 50H80V60H12Z" :fill="c.fg" /><path v-else d="M20 6V34M40 18V54M60 4V30M80 22V56" :stroke="c.fg" stroke-width="7" stroke-linecap="round" /></svg><p class="px-3 py-2 font-semibold whitespace-nowrap">{{ c.name }}</p></div>
+            <div v-for="(c, i) in CARDS" :key="c.name.en" class="h-36 min-w-0 overflow-hidden rounded-lg text-white" :class="wrap ? 'flex-[1_1_6.5rem]' : 'flex-1'" :style="{ background: c.bg }"><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" class="h-24 w-full" aria-hidden="true"><circle v-if="i === 0" cx="50" cy="60" r="34" :fill="c.fg" /><path v-else-if="i === 1" d="M10 60L40 8L58 60ZM50 60L76 20L96 60Z" :fill="c.fg" /><path v-else-if="i === 2" d="M50 4L86 20V26H14V20ZM20 30H28V50H20ZM38 30H46V50H38ZM54 30H62V50H54ZM72 30H80V50H72ZM14 53H86V60H14Z" :fill="c.fg" /><path v-else d="M8 60V28H28V60ZM32 60V12H50V60ZM54 60V34H70V60ZM74 60V20H92V60Z" :fill="c.fg" /></svg><p class="px-3 py-2 font-semibold whitespace-nowrap">{{ c.name[lang] }}</p></div>
           </div>
         </div>
       </div>

@@ -8,23 +8,23 @@ import { buildPreview } from '../src/lib/runner.ts'
 import { checkHtml } from '../src/lib/htmlCheck.ts'
 import { readFile } from 'node:fs/promises'
 
-const like = (start, body) => `let likes = ${start}, liked = false
-const button = document.querySelector('#like'), count = document.querySelector('#count'), message = document.querySelector('#message')
+const vote = (start, body) => `let votes = ${start}, voted = false
+const button = document.querySelector('#vote'), count = document.querySelector('#count'), message = document.querySelector('#message')
 const before = message.textContent
-count.textContent = likes
-button.addEventListener('click', () => { liked = !liked; likes += liked ? 1 : -1; count.textContent = likes; ${body} })`
+count.textContent = votes
+button.addEventListener('click', () => { voted = !voted; votes += voted ? 1 : -1; count.textContent = votes; ${body} })`
 const item = (s) => `<li>${s}</li>`
 const CASES = {
   html: [
     ['starter', {}, '0000'],
-    ['right solution', { html: `<h1>Mia</h1><img src="/img/city.svg" alt="City"><ul>${['a', 'b', 'c'].map(item).join('')}</ul><a href="https://x.example">Go</a>` }, '1111'],
-    ['no alt text, same act three times, link without address', { html: `<h1>Mia</h1><img src="/img/city.svg"><ul>${item('a').repeat(3)}</ul><a>Go</a>` }, '1000'],
+    ['right solution', { html: `<h1>Hamburg</h1><img src="/img/city.svg" alt="City"><ul>${['a', 'b', 'c'].map(item).join('')}</ul><a href="https://www.google.com">Go</a>` }, '1111'],
+    ['no alt text, same item three times, link without address', { html: `<h1>Hamburg</h1><img src="/img/city.svg"><ul>${item('a').repeat(3)}</ul><a>Go</a>` }, '1000'],
   ],
   js: [
     ['starter', {}, '000'],
-    ['right solution', { js: like(128, "button.classList.toggle('liked', liked); message.textContent = liked ? 'Yes' : before") }, '111'],
-    ['starts at 0', { js: like(0, "button.classList.toggle('liked', liked)") }, '010'],
-    ['message keeps growing', { js: like(128, "message.textContent += '!'") }, '100'],
+    ['right solution', { js: vote(12, "button.classList.toggle('voted', voted); message.textContent = voted ? 'Yes' : before") }, '111'],
+    ['starts at 0', { js: vote(0, "button.classList.toggle('voted', voted)") }, '010'],
+    ['message keeps growing', { js: vote(12, "message.textContent += '!'") }, '100'],
   ],
 }
 const browser = await chromium.launch()

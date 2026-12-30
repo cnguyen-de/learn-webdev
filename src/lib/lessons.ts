@@ -33,12 +33,12 @@ export const lessons: Lesson[] = [
     title: { de: 'Der Aufbau einer HTML-Seite', en: 'Structuring a page with HTML' },
     promise: { de: 'Du schreibst das HTML für deine erste eigene Seite und lernst dabei, wie die Elemente zusammengehören.', en: 'Write the HTML for your first page and see how the elements fit together.' },
     minutes: 16, tone: '#f5bd41', glyph: '<h1>',
-    checkpoints: ['tags', 'write', 'nesting', 'concert', 'quiz'],
+    checkpoints: ['tags', 'write', 'nesting', 'trip', 'quiz'],
   },
   {
     id: 'css',
     title: { de: 'Webseiten mit CSS gestalten', en: 'Styling a page with CSS' },
-    promise: { de: 'Du gestaltest einen Musikplayer mit CSS-Regeln und probierst aus, wie Selektoren und das Box-Modell funktionieren.', en: 'Use CSS rules and selectors to style elements and explore the box model.' },
+    promise: { de: 'Du gestaltest eine Karte für die Klassenfahrt mit CSS-Regeln und probierst aus, wie Selektoren und das Box-Modell funktionieren.', en: 'Use CSS rules and selectors to style elements and explore the box model.' },
     minutes: 14, tone: '#ff8fb6', glyph: '{ }',
     checkpoints: ['style', 'select', 'box', 'quiz'],
   },
@@ -54,7 +54,7 @@ export const lessons: Lesson[] = [
     title: { de: 'Wie JavaScript auf Eingaben reagiert', en: 'Making a page interactive with JavaScript' },
     promise: { de: 'Du nutzt deine Programmierkenntnisse, um eine Webseite auf Klicks reagieren zu lassen.', en: 'Use what you already know about programming to make a page respond to clicks.' },
     minutes: 15, tone: '#b19cff', glyph: '() =>',
-    checkpoints: ['events', 'dom', 'like', 'quiz'],
+    checkpoints: ['events', 'dom', 'vote', 'quiz'],
   },
   {
     id: 'motion',

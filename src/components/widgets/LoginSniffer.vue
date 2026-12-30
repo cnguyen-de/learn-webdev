@@ -35,7 +35,7 @@ function send() {
   stop.value = 0
   later(60, () => (stop.value = 1))
   later(1200, () => {
-    captured.value = { secure: mode, lines: mode ? ['TLS 1.3  beats.example:443', `${t.data}:`, noise(14), noise(14), noise(9)] : ['POST /login HTTP/1.1', 'Host: beats.example', '', body] }
+    captured.value = { secure: mode, lines: mode ? ['TLS 1.3  may-solutions.io:443', `${t.data}:`, noise(14), noise(14), noise(9)] : ['POST /login HTTP/1.1', 'Host: may-solutions.io', '', body] }
     mode ? sound.tap() : sound.bad()
   })
   later(2400, () => (stop.value = 2))

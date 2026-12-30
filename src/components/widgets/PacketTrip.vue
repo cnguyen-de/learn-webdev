@@ -12,14 +12,14 @@ const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('secure', 'packets')
 const t = {
   de: {
-    title: 'Wozu haben Pakete Nummern?', task: 'Der Server schickt dir ein Foto in neun Paketen. Schick es erst ohne und dann mit Nummern. Was kommt bei dir an?',
+    title: 'Wozu haben Pakete Nummern?', task: 'Der Server schickt dir ein Foto vom Wandertag in neun Paketen. Schick es erst ohne und dann mit Nummern. Was kommt bei dir an?',
     server: 'Server', computer: 'Dein Computer', plain: 'Ohne Nummern schicken', numbered: 'Mit Nummern schicken', flying: 'Die Pakete sind unterwegs.', packet: 'Paket', again: 'Noch mal von vorn',
     mixed: 'Die Pakete sind in einer anderen Reihenfolge angekommen und eins fehlt. Ohne Nummern weiß dein Computer nicht, wohin die Teile gehören und welches Teil fehlt.',
     gap: 'Dank der Nummern liegt jedes Teil an der richtigen Stelle. Ein Paket ist aber wieder verloren gegangen.', question: 'Welches Paket muss der Server noch einmal schicken?', here: 'ist schon angekommen. Schau, welche Nummer im Bild fehlt.',
     end: 'Das Foto ist vollständig. In echt übernimmt das TCP. Es sortiert die Daten und sorgt dafür, dass fehlende noch einmal geschickt werden.',
   },
   en: {
-    title: 'Why do packets have numbers?', task: 'The server is sending you a photo in nine packets. Send it without numbers first, then with numbers. What arrives on your side?',
+    title: 'Why do packets have numbers?', task: 'The server is sending you a photo from your class trip in nine packets. Send it without numbers first, then with numbers. What arrives on your side?',
     server: 'Server', computer: 'Your computer', plain: 'Send without numbers', numbered: 'Send with numbers', flying: 'The packets are on their way.', packet: 'Packet', again: 'Start over',
     mixed: 'The packets arrived in a different order and one is missing. Without numbers, your computer can’t tell where the pieces go or which one is missing.',
     gap: 'Thanks to the numbers, every piece is in the right place. But one packet got lost again.', question: 'Which packet does the server need to send again?', here: 'has already arrived. Check which number is missing from the picture.',
@@ -110,7 +110,7 @@ function restart() {
   <WidgetFrame :title="t.title" :task="t.task" :done="done">
     <svg class="absolute size-0" aria-hidden="true">
       <defs><linearGradient id="packet-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2a63" /><stop offset="1" stop-color="#ff8a5c" /></linearGradient>
-        <g id="packet-photo" transform="scale(.75)"><rect width="400" height="300" fill="url(#packet-sky)" /><circle cx="270" cy="150" r="52" fill="#ffd57a" /><path d="M0 210L70 150L120 190L190 110L260 190L320 150L400 205V300H0Z" fill="#6b3a63" /><path d="M0 240L90 195L170 235L250 200L400 245V300H0Z" fill="#33203f" /><path d="M60 300V150M44 178V214Q44 222 60 222M76 190V230Q76 238 60 238" fill="none" stroke="#1b1020" stroke-width="11" stroke-linecap="round" /><path d="M0 285Q200 262 400 285V300H0Z" fill="#1b1020" /></g></defs>
+        <g id="packet-photo" transform="scale(.75)"><rect width="400" height="300" fill="url(#packet-sky)" /><circle cx="270" cy="150" r="52" fill="#ffd57a" /><path d="M0 210L70 150L120 190L190 110L260 190L320 150L400 205V300H0Z" fill="#6b3a63" /><path d="M0 240L90 195L170 235L250 200L400 245V300H0Z" fill="#33203f" /><path d="M60 130L92 190H78L104 240H66V300H54V240H16L42 190H28Z" fill="#1b1020" /><path d="M0 285Q200 262 400 285V300H0Z" fill="#1b1020" /></g></defs>
     </svg>
     <div ref="stage" class="relative grid grid-cols-2 gap-6 overflow-hidden rounded-2xl bg-night px-3 pt-4 pb-10 text-white sm:gap-24 sm:px-8 sm:pt-6 sm:pb-14">
       <figure v-for="side in ['from', 'to']" :key="side">

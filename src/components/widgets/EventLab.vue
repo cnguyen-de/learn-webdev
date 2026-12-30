@@ -11,11 +11,11 @@ const { done, complete } = useCheckpoint('js', 'events')
 const t = {
   de: {
     title: 'Event und Funktion verbinden', task: 'Wähle ein Event und eine Funktion aus und löse das Event am Pad aus. Probier drei verschiedene Kombinationen.', when: 'Event', then: 'Funktion', count: (n: number) => (n < 3 ? `${n} von 3 Kombinationen ausprobiert` : 'Drei Kombinationen ausprobiert.'), pad: 'Pad zum Auslösen des Events',
-    events: { click: 'click: Klick oder Tippen', dblclick: 'dblclick: Doppelklick', keydown: 'keydown: Taste gedrückt' }, tricks: { playKick: 'playKick: Bassdrum', playClap: 'playClap: Klatschen', turn: 'turn: drehen', paint: 'paint: Farbe wechseln' },
+    events: { click: 'click: Klick oder Tippen', dblclick: 'dblclick: Doppelklick', keydown: 'keydown: Taste gedrückt' }, tricks: { ringBell: 'ringBell: Schulgong', playClap: 'playClap: Klatschen', turn: 'turn: drehen', paint: 'paint: Farbe wechseln' },
   },
   en: {
     title: 'Connect an event to a function', task: 'Pick an event and a function, then trigger the event on the pad. Try three different combinations.', when: 'Event', then: 'Function', count: (n: number) => (n < 3 ? `${n} of 3 combinations tried` : 'You’ve tried three combinations.'), pad: 'Pad. Trigger your event here.',
-    events: { click: 'click: click or tap', dblclick: 'dblclick: double-click', keydown: 'keydown: key pressed' }, tricks: { playKick: 'playKick: bass drum', playClap: 'playClap: clap', turn: 'turn: rotate', paint: 'paint: change colour' },
+    events: { click: 'click: click or tap', dblclick: 'dblclick: double-click', keydown: 'keydown: key pressed' }, tricks: { ringBell: 'ringBell: school bell', playClap: 'playClap: clap', turn: 'turn: rotate', paint: 'paint: change colour' },
   },
 }[props.lang]
 type EventName = keyof typeof t.events
@@ -23,7 +23,7 @@ type Trick = keyof typeof t.tricks
 const COLORS = ['var(--color-tone)', '#ffc53d', '#5fd38d', '#ff8a5c', '#78b4ff']
 
 const event = ref<EventName>('click')
-const trick = ref<Trick>('playKick')
+const trick = ref<Trick>('ringBell')
 const color = ref(0)
 const tried = ref(new Set<string>())
 const pad = useTemplateRef<HTMLElement>('pad')
@@ -32,7 +32,7 @@ const target = computed(() => (event.value === 'keydown' ? 'document' : 'pad'))
 function perform(fired: EventName) {
   if (fired !== event.value) return
   pad.value?.animate([{ scale: 1 }, { scale: 0.92 }, { scale: 1 }], { duration: 220 })
-  if (trick.value === 'playKick') sound.kick()
+  if (trick.value === 'ringBell') sound.bell()
   if (trick.value === 'playClap') sound.clap()
   if (trick.value === 'turn') pad.value?.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(90deg)' }], { duration: 400, easing: 'cubic-bezier(.3,1.4,.5,1)' })
   if (trick.value === 'paint') color.value = (color.value + 1) % COLORS.length

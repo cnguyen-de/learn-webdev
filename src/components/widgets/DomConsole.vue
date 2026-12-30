@@ -13,22 +13,22 @@ import PreviewFrame from '~/components/playground/PreviewFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('js', 'dom')
 const t = {
-  de: { title: 'Verändere eine fertige Seite', task: 'In der JavaScript-Konsole unten kannst du die Profilseite ändern. Lös die vier Aufgaben mit jeweils einer Zeile Code.', label: 'JavaScript-Zeile', run: 'Ausführen', reset: 'Seite neu laden', page: 'Profilseite', show: 'Lösung zeigen', bio: 'Musik aus der Garage', ad: 'WERBUNG: Kopfhörer, jetzt 70 % günstiger!', followers: 'Follower', html: 'Das HTML der Seite',
-    goals: ['Ändere den Namen im `h1`.', 'Entferne die Werbung. Sie hat die Klasse `ad`.', 'Gib dem `body` die Klasse `dark`.', 'Erhöhe die Zahl der Follower von 87 auf mindestens eine Million. Die Zahl hat die ID `followers`.'] },
-  en: { title: 'Change a finished page', task: 'Use the JavaScript console below to edit the profile page. Write one line of code for each of the four tasks.', label: 'Line of JavaScript', run: 'Run', reset: 'Reload page', page: 'Profile page', show: 'Show solution', bio: 'Music from the garage', ad: 'AD: headphones, now 70% off!', followers: 'followers', html: 'Page HTML',
-    goals: ['Change the name in the `h1`.', 'Remove the ad. It has the class `ad`.', 'Add the class `dark` to the `body`.', 'Change the follower count from 87 to at least a million. The count has the ID `followers`.'] },
+  de: { title: 'Verändere eine fertige Seite', task: 'In der JavaScript-Konsole unten kannst du die Klassenseite ändern. Lös die vier Aufgaben mit jeweils einer Zeile Code.', label: 'JavaScript-Zeile', run: 'Ausführen', reset: 'Seite neu laden', page: 'Klassenseite', show: 'Lösung zeigen', name: 'Klasse 9b', intro: 'Willkommen auf unserer Seite', ad: 'WERBUNG: Rucksäcke, jetzt 70 % günstiger!', days: 'Tage bis zu den Ferien', html: 'Das HTML der Seite',
+    goals: ['Ändere den Namen der Klasse im `h1`.', 'Entferne die Werbung. Sie hat die Klasse `ad`.', 'Gib dem `body` die Klasse `dark`.', 'Lass die Ferien heute anfangen. Ändere die Zahl der Tage von 87 auf 0. Die Zahl hat die ID `countdown`.'] },
+  en: { title: 'Change a finished page', task: 'Use the JavaScript console below to edit the class page. Write one line of code for each of the four tasks.', label: 'Line of JavaScript', run: 'Run', reset: 'Reload page', page: 'Class page', show: 'Show solution', name: 'Class 9b', intro: 'Welcome to our page', ad: 'AD: backpacks, now 70% off!', days: 'days until the holidays', html: 'Page HTML',
+    goals: ['Change the class name in the `h1`.', 'Remove the ad. It has the class `ad`.', 'Add the class `dark` to the `body`.', 'Start the holidays today. Change the number of days from 87 to 0. The number has the ID `countdown`.'] },
 }[props.lang]
 
 const page: Code = {
-  html: `<h1>Night Shift</h1>\n<p>${t.bio}</p>\n<p><strong id="followers">87</strong> ${t.followers}</p>\n<p class="ad">${t.ad}</p>`,
-  css: 'body{padding:24px;font-size:17px;color:#1b1722;transition:background .4s,color .4s}h1{margin:0}#followers{font-size:30px}.ad{padding:14px;border-radius:10px;background:#ffc53d;color:#1b1722;font-weight:bold}.dark{background:#16131d;color:white}',
+  html: `<h1>${t.name}</h1>\n<p>${t.intro}</p>\n<p><strong id="countdown">87</strong> ${t.days}</p>\n<p class="ad">${t.ad}</p>`,
+  css: 'body{padding:24px;font-size:17px;color:#1b1722;transition:background .4s,color .4s}h1{margin:0}#countdown{font-size:30px}.ad{padding:14px;border-radius:10px;background:#ffc53d;color:#1b1722;font-weight:bold}.dark{background:#16131d;color:white}',
   js: '',
 }
 const GOALS = [
-  { check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Night Shift'", solution: "document.querySelector('h1').textContent = 'Mia'" },
+  { check: `const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== '${t.name}'`, solution: "document.querySelector('h1').textContent = '10a'" },
   { check: "return !document.querySelector('.ad')", solution: "document.querySelector('.ad').remove()" },
   { check: "return document.body.classList.contains('dark')", solution: "document.body.classList.add('dark')" },
-  { check: "const n = (document.querySelector('#followers')?.textContent ?? '').trim(); return /^(\\d+|\\d{1,3}([., ]\\d{3})+)$/.test(n) && Number(n.replace(/\\D/g, '')) >= 1e6", solution: "document.querySelector('#followers').textContent = 1000000" },
+  { check: "return document.querySelector('#countdown')?.textContent.trim() === '0'", solution: "document.querySelector('#countdown').textContent = 0" },
 ]
 const typed = ref("document.querySelector('h1').textContent = ''")
 const log = ref<{ id: number; code: string; out: string; ok: boolean }[]>([])

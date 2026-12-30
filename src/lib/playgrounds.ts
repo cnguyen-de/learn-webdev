@@ -14,47 +14,50 @@ export interface Playground {
 }
 
 /** Reacts to the tags: every element the student gets right visibly changes the page. */
-const CONCERT_CSS = `body{min-height:100vh;padding:24px;background:#16131d;color:#f4efff;font-size:17px;line-height:1.5}
-p{margin:0 0 10px;color:#c3b8d3}
-h1{margin:0 0 14px;font-size:clamp(46px,17vw,84px);line-height:.9;font-weight:900;text-transform:uppercase;overflow-wrap:anywhere;color:#f5bd41}
-img{display:block;width:100%;height:180px;margin:0 0 16px;object-fit:cover;border-radius:16px;background:#2a2436}
+const TRIP_CSS = `body{min-height:100vh;padding:24px;background:#e4f1f8;color:#14304a;font-size:17px;line-height:1.5}
+p{margin:0 0 10px}
+h1{margin:0 0 12px;font-size:clamp(40px,15vw,76px);line-height:1;font-weight:900;overflow-wrap:anywhere;color:#0b5c8a}
+img{display:block;width:100%;height:180px;margin:0 0 16px;object-fit:cover;border-radius:16px;background:#c4dfec}
 ul{display:grid;gap:8px;margin:18px 0;padding:0;list-style:none}
-li{padding:11px 16px;border-left:6px solid #ff8a5c;border-radius:10px;background:#2a2436;font-size:20px;font-weight:700}
-a{display:inline-block;padding:12px 26px;border-radius:99px;background:#f5bd41;color:#16131d;font-weight:800;text-decoration:none}`
-const concertHtml = (place: string, tickets: string) => `<p>Night Shift</p>
-<p>${place}</p>
+li{padding:11px 16px;border-left:6px solid #f2803a;border-radius:10px;background:white;font-size:20px;font-weight:700}
+a{display:inline-block;padding:12px 26px;border-radius:99px;background:#0b5c8a;color:white;font-weight:800;text-decoration:none}`
+const tripHtml = (about: string, plan: string[], more: string) => `<p>Hamburg</p>
+<p>${about}</p>
 
-<p>Mia</p>
-<p>Low Tide</p>
-<p>DJ Kilo</p>
+${plan.map((p) => `<p>${p}</p>`).join('\n')}
 
-<p>${tickets}</p>
+<p>${more}</p>
 `
-const CONCERT_CHECKS = [
+const TRIP_CHECKS = [
   "return !!document.querySelector('h1')?.textContent.trim()",
-  "return [...document.images].some((i) => /^(\\/img\\/(stage|city|desert)\\.svg|https?:\\/\\/.+)$/.test(i.getAttribute('src')) && i.alt.trim())",
+  "return [...document.images].some((i) => /^(\\/img\\/(harbour|city|mountains)\\.svg|https?:\\/\\/.+)$/.test(i.getAttribute('src')) && i.alt.trim())",
   "return [...document.querySelectorAll('ul')].some((ul) => new Set([...ul.children].filter((l) => l.tagName === 'LI').map((l) => l.textContent.trim()).filter(Boolean)).size >= 3)",
   "return [...document.querySelectorAll('a')].some((a) => /^(https?:\\/\\/|\\/|#)./.test(a.getAttribute('href')) && a.textContent.trim())",
 ]
 
-const LIKE_CSS = `body {
+const VOTE_CSS = `body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #16131d;
+  background: #e4f1f8;
 }
-.post {
+.card {
   width: 260px;
   padding: 14px;
   border-radius: 16px;
   background: white;
 }
-.photo {
-  height: 160px;
-  border-radius: 10px;
-  background: linear-gradient(#3c2a63, #ff8a5c);
+h2 {
+  margin: 12px 0 0;
 }
-#like {
+img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+#vote {
   margin-top: 12px;
   padding: 10px 16px;
   border: 0;
@@ -63,110 +66,98 @@ const LIKE_CSS = `body {
   cursor: pointer;
   background: #e9e6ee;
 }
-#like.liked {
-  background: #d6304a;
+#vote.voted {
+  background: #1d7a46;
   color: white;
 }
 `
-const likeHtml = (text: string) => `<div class="post">
-  <div class="photo"></div>
-  <button id="like">♥ <span id="count">128</span></button>
+const voteHtml = (place: string, alt: string, button: string, text: string) => `<div class="card">
+  <img src="/img/mountains.svg" alt="${alt}">
+  <h2>${place}</h2>
+  <button id="vote">${button} <span id="count">12</span></button>
   <p id="message">${text}</p>
 </div>
 `
+const VOTE_JS = `let votes = 12
+let voted = false
+
+const button = document.querySelector('#vote')
+const count = document.querySelector('#count')
+const message = document.querySelector('#message')
+
+button.addEventListener('click', () => {
+  votes = votes + 1
+  count.textContent = votes
+})
+`
 /** Clicks four times on a fresh page and remembers what was there before and after every click. */
-const LIKES = `const seen = (window.__likes ??= (() => {
-  const b = document.querySelector('#like'), text = (id) => document.querySelector(id).textContent.trim()
-  const look = () => ({ n: text('#count'), red: b.classList.contains('liked'), msg: text('#message') })
+const CLICKS = `const seen = (window.__clicks ??= (() => {
+  const b = document.querySelector('#vote'), text = (id) => document.querySelector(id).textContent.trim()
+  const look = () => ({ n: text('#count'), on: b.classList.contains('voted'), msg: text('#message') })
   const states = [look()]
   for (let i = 0; i < 4; i++) { b.click(); states.push(look()) }
   return states
 })());`
+const VOTE_CHECKS = [
+  `${CLICKS} return seen.map((s) => s.n).join() === '12,13,12,13,12'`,
+  `${CLICKS} return seen.map((s) => +s.on).join() === '0,1,0,1,0'`,
+  `${CLICKS} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]`,
+]
 
 /** Keyed by lesson id. Lives here and not in the MDX, because MDX strips indentation from code strings. */
 export const playgrounds: Record<string, L<Playground>> = {
   html: {
     de: {
-      title: 'Deine Konzertseite',
-      task: 'Das Design dieser Seite ist schon fertig. Es fehlen aber die passenden Tags, bisher ist alles ein Absatz. Probier aus, wie sich die Seite mit jedem Tag verändert. Band, Acts und Bild kannst du dir selbst aussuchen.',
+      title: 'Eure Klassenfahrt',
+      task: 'Das Design dieser Seite ist schon fertig. Es fehlen aber die passenden Tags, bisher ist alles ein Absatz. Probier aus, wie sich die Seite mit jedem Tag verändert. Reiseziel, Programm und Bild kannst du dir selbst aussuchen.',
       files: ['html'],
-      start: { html: concertHtml('Freitag, 19 Uhr, Jugendzentrum Nord', 'Tickets holen'), css: CONCERT_CSS },
+      start: { html: tripHtml('Klassenfahrt der 9b, 10. bis 14. Mai', ['Stadtrallye', 'Hafenrundfahrt', 'Planetarium'], 'Mehr über Hamburg'), css: TRIP_CSS },
       goals: [
-        { text: 'Mach aus dem Bandnamen eine Hauptüberschrift. Ersetz `<p>` durch `<h1>` und `</p>` durch `</h1>`.', check: CONCERT_CHECKS[0]! },
-        { text: 'Füg darunter ein Bild ein. Als `src` kannst du `/img/stage.svg`, `/img/city.svg` oder `/img/desert.svg` verwenden. In `alt` beschreibst du, was darauf zu sehen ist.', check: CONCERT_CHECKS[1]! },
-        { text: 'Mach aus den drei Acts eine Liste mit `<ul>` und `<li>`.', check: CONCERT_CHECKS[2]! },
-        { text: 'Mach aus „Tickets holen“ einen Link mit `<a>` und `href`.', check: CONCERT_CHECKS[3]! },
+        { text: 'Mach aus „Hamburg“ eine Hauptüberschrift. Ersetz `<p>` durch `<h1>` und `</p>` durch `</h1>`.', check: TRIP_CHECKS[0]! },
+        { text: 'Füg darunter ein Bild ein. Als `src` kannst du `/img/harbour.svg`, `/img/city.svg` oder `/img/mountains.svg` verwenden. In `alt` beschreibst du, was darauf zu sehen ist.', check: TRIP_CHECKS[1]! },
+        { text: 'Mach aus den drei Programmpunkten eine Liste mit `<ul>` und `<li>`.', check: TRIP_CHECKS[2]! },
+        { text: 'Mach aus „Mehr über Hamburg“ einen Link mit `<a>` und `href`.', check: TRIP_CHECKS[3]! },
       ],
-      hint: 'Ein Bild sieht so aus: `<img src="/img/city.svg" alt="Stadt bei Nacht">`. Bei der Liste schreibst du `<ul>` vor den ersten und `</ul>` hinter den letzten Act. Jeder Act steht dann zwischen `<li>` und `</li>`. Der Link beginnt mit `<a href="https://tickets.example">` und endet mit `</a>`.',
+      hint: 'Ein Bild sieht so aus: `<img src="/img/city.svg" alt="Stadt bei Nacht">`. Bei der Liste schreibst du `<ul>` vor den ersten und `</ul>` hinter den letzten Programmpunkt. Jeder Programmpunkt steht dann zwischen `<li>` und `</li>`. Der Link beginnt mit `<a href="https://de.wikipedia.org/wiki/Hamburg">` und endet mit `</a>`.',
     },
     en: {
-      title: 'Your concert page',
-      task: 'The design of this page is ready, but everything is still a paragraph. Add the right tags and watch how each one changes the page. You can choose your own band, acts and picture.',
+      title: 'Your class trip',
+      task: 'The design of this page is ready, but everything is still a paragraph. Add the right tags and watch how each one changes the page. You can choose your own destination, activities and picture.',
       files: ['html'],
-      start: { html: concertHtml('Friday, 7 pm, Youth Centre North', 'Get tickets'), css: CONCERT_CSS },
+      start: { html: tripHtml('Class 9b trip, 10 to 14 May', ['City tour', 'Boat tour', 'Planetarium'], 'More about Hamburg'), css: TRIP_CSS },
       goals: [
-        { text: 'Turn the band name into the main heading. Replace `<p>` with `<h1>` and `</p>` with `</h1>`.', check: CONCERT_CHECKS[0]! },
-        { text: 'Add a picture below it. For `src`, you can use `/img/stage.svg`, `/img/city.svg` or `/img/desert.svg`. In `alt`, describe what the picture shows.', check: CONCERT_CHECKS[1]! },
-        { text: 'Turn the three acts into a list with `<ul>` and `<li>`.', check: CONCERT_CHECKS[2]! },
-        { text: 'Turn “Get tickets” into a link with `<a>` and `href`.', check: CONCERT_CHECKS[3]! },
+        { text: 'Turn “Hamburg” into the main heading. Replace `<p>` with `<h1>` and `</p>` with `</h1>`.', check: TRIP_CHECKS[0]! },
+        { text: 'Add a picture below it. For `src`, you can use `/img/harbour.svg`, `/img/city.svg` or `/img/mountains.svg`. In `alt`, describe what the picture shows.', check: TRIP_CHECKS[1]! },
+        { text: 'Turn the three activities into a list with `<ul>` and `<li>`.', check: TRIP_CHECKS[2]! },
+        { text: 'Turn “More about Hamburg” into a link with `<a>` and `href`.', check: TRIP_CHECKS[3]! },
       ],
-      hint: 'A picture looks like this: `<img src="/img/city.svg" alt="City at night">`. For the list, write `<ul>` before the first act and `</ul>` after the last one. Each act goes between `<li>` and `</li>`. The link starts with `<a href="https://tickets.example">` and ends with `</a>`.',
+      hint: 'A picture looks like this: `<img src="/img/city.svg" alt="City at night">`. For the list, write `<ul>` before the first activity and `</ul>` after the last one. Each activity goes between `<li>` and `</li>`. The link starts with `<a href="https://en.wikipedia.org/wiki/Hamburg">` and ends with `</a>`.',
     },
   },
   js: {
     de: {
-      title: 'Der Like-Button',
-      task: 'Klick in der Vorschau mehrmals auf das Herz. Im Moment zählt jeder Klick als neues Like. Ändere den Code so, dass du dein Like auch wieder zurücknehmen kannst.',
+      title: 'Wohin geht der Wandertag?',
+      task: 'Klick in der Vorschau mehrmals auf „Dafür“. Im Moment zählt jeder Klick als neue Stimme. Ändere den Code so, dass du nur einmal abstimmen und deine Stimme auch wieder zurücknehmen kannst.',
       files: ['js', 'css', 'html'],
-      start: {
-        html: likeHtml('Gefällt dir das?'),
-        css: LIKE_CSS,
-        js: `let likes = 128
-let liked = false
-
-const button = document.querySelector('#like')
-const count = document.querySelector('#count')
-const message = document.querySelector('#message')
-
-button.addEventListener('click', () => {
-  likes = likes + 1
-  count.textContent = likes
-})
-`,
-      },
+      start: { html: voteHtml('Wandern in den Bergen', 'Berge und Wald', 'Dafür', 'Bist du dafür?'), css: VOTE_CSS, js: VOTE_JS },
       goals: [
-        { text: 'Beim ersten Klick steigt die Zahl von 128 auf 129, beim zweiten sinkt sie wieder auf 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
-        { text: 'Nach dem ersten Klick hat der Button die Klasse `liked`, nach dem zweiten nicht mehr.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
-        { text: 'Nach dem ersten Klick steht in `message` ein anderer Text, nach dem zweiten wieder der ursprüngliche.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
+        { text: 'Beim ersten Klick steigt die Zahl von 12 auf 13, beim zweiten sinkt sie wieder auf 12.', check: VOTE_CHECKS[0]! },
+        { text: 'Nach dem ersten Klick hat der Button die Klasse `voted`, nach dem zweiten nicht mehr.', check: VOTE_CHECKS[1]! },
+        { text: 'Nach dem ersten Klick steht in `message` ein anderer Text, nach dem zweiten wieder der ursprüngliche.', check: VOTE_CHECKS[2]! },
       ],
-      hint: 'In `liked` kannst du speichern, ob du schon ein Like gegeben hast. Die Variable wird bisher noch nicht benutzt. Prüfe ihren Wert bei jedem Klick mit `if (liked) { … } else { … }`. In beiden Fällen änderst du `likes` und `liked`. Für die CSS-Klasse verwendest du `button.classList.add(\'liked\')` oder `.remove(\'liked\')`.',
+      hint: 'In `voted` kannst du speichern, ob du schon abgestimmt hast. Die Variable wird bisher noch nicht benutzt. Prüfe ihren Wert bei jedem Klick mit `if (voted) { … } else { … }`. In beiden Fällen änderst du `votes` und `voted`. Für die CSS-Klasse verwendest du `button.classList.add(\'voted\')` oder `.remove(\'voted\')`.',
     },
     en: {
-      title: 'The like button',
-      task: 'Click the heart in the preview a few times. The count keeps going up. Change the button so a second click removes your like.',
+      title: 'Where should the class go?',
+      task: 'Click “Yes” in the preview a few times. Every click counts as a new vote. Change the code so you can only vote once, and a second click takes your vote back.',
       files: ['js', 'css', 'html'],
-      start: {
-        html: likeHtml('Do you like this?'),
-        css: LIKE_CSS,
-        js: `let likes = 128
-let liked = false
-
-const button = document.querySelector('#like')
-const count = document.querySelector('#count')
-const message = document.querySelector('#message')
-
-button.addEventListener('click', () => {
-  likes = likes + 1
-  count.textContent = likes
-})
-`,
-      },
+      start: { html: voteHtml('Hiking in the mountains', 'Mountains and forest', 'Yes', 'Do you want to go?'), css: VOTE_CSS, js: VOTE_JS },
       goals: [
-        { text: 'The first click raises the count from 128 to 129. The second brings it back to 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
-        { text: 'The first click adds the class `liked` to the button and the second removes it.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
-        { text: 'The first click changes the text in `message` and the second restores the original text.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
+        { text: 'The first click raises the count from 12 to 13. The second brings it back to 12.', check: VOTE_CHECKS[0]! },
+        { text: 'The first click adds the class `voted` to the button and the second removes it.', check: VOTE_CHECKS[1]! },
+        { text: 'The first click changes the text in `message` and the second restores the original text.', check: VOTE_CHECKS[2]! },
       ],
-      hint: 'The code already has a variable called `liked` to track whether you’ve liked the post, but it doesn’t use it yet. Inside the click handler, check it with `if (liked) { … } else { … }`. In each branch, update `likes` and `liked`, then use `button.classList.add(\'liked\')` or `.remove(\'liked\')`.',
+      hint: 'The code already has a variable called `voted` to track whether you’ve voted, but it doesn’t use it yet. Inside the click handler, check it with `if (voted) { … } else { … }`. In each branch, update `votes` and `voted`, then use `button.classList.add(\'voted\')` or `.remove(\'voted\')`.',
     },
   },
 }

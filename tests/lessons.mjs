@@ -36,11 +36,11 @@ const PLAY = {
     await trip.getByRole('button', { name: 'Press Enter' }).click()
     for (let i = 0; i < 7; i++) await trip.getByRole('button', { name: 'Next step' }).click()
     const dns = widget(page, 'Ask DNS yourself')
-    for (const name of ['beats.example', 'beats.example', 'nope.example']) {
+    for (const name of ['google.com', 'google.com', 'youtube.com', 'this-class-does-not-exist.com']) {
       await dns.getByLabel('Domain').fill(name)
       await page.keyboard.press('Enter')
     }
-    for (const part of ['https://', 'beats.example', ':443', '/songs/night', '?speed=120']) await widget(page, 'Taking a URL apart').getByRole('button', { name: part, exact: true }).click()
+    for (const part of ['https://', 'www.google.com', ':443', '/search', '?q=museum']) await widget(page, 'Taking a URL apart').getByRole('button', { name: part, exact: true }).click()
   },
   async secure(page) {
     for (const port of [443, 25565, 25, 80, 22]) await page.getByRole('button', { name: `Port ${port},` }).click()
@@ -55,7 +55,7 @@ const PLAY = {
   async html(page) {
     for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'The same text, five tags').getByRole('button', { name: tag, exact: true }).click()
     const writer = widget(page, 'Opening and closing')
-    for (const html of ['<p>Doors</p>', '<h1>Night Shift</h1>', '<img src="/img/stage.svg" alt="Stage">', '<p>Friday<br>Youth Centre</p>', '<button>Tickets</button>']) {
+    for (const html of ['<p>We meet at 8 am</p>', '<h1>Class trip</h1>', '<img src="/img/harbour.svg" alt="Ship">', '<p>Monday<br>Central Station</p>', '<button>Sign up</button>']) {
       await writer.getByLabel('Your HTML').fill(html)
       await writer.getByRole('button', { name: 'Next' }).click()
     }
@@ -64,16 +64,16 @@ const PLAY = {
       await tree.getByRole('button', { name: line }).click()
       await tree.getByRole('button', { name: 'Next', exact: true }).click()
     }
-    const concert = (list) => `<h1>Mia</h1>\n<img src="/img/city.svg" alt="City">\n<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n${list}\n<a href="https://tickets.example">Tickets</a>`
-    await editor(page, null, () => concert('<section></section>\n</ul>'))
+    const trip = (list) => `<h1>Hamburg</h1>\n<img src="/img/city.svg" alt="City">\n<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n${list}\n<a href="https://en.wikipedia.org/wiki/Hamburg">More</a>`
+    await editor(page, null, () => trip('<section></section>\n</ul>'))
     await page.getByText('Line 7: <section> can’t go directly inside <ul>').waitFor()
     await page.getByText('Almost there. Fix the mistake').waitFor()
-    await editor(page, null, () => concert('</ul>'))
+    await editor(page, null, () => trip('</ul>'))
     await wait(2500)
   },
   async css(page) {
-    for (const v of ['gold', '40px', '50%', 'black', '1.3']) await widget(page, 'Design a music player').getByRole('button', { name: v, exact: true }).click()
-    for (const s of ['li', '.new', '#hit', 'li.new', '.playlist li']) {
+    for (const v of ['gold', '40px', '50%', 'black', '1.3']) await widget(page, 'Design a card for the class trip').getByRole('button', { name: v, exact: true }).click()
+    for (const s of ['li', '.new', '#highlight', 'li.new', '.plan li']) {
       await page.getByLabel('Your selector').fill(s)
       await page.getByRole('button', { name: 'Next round' }).click()
     }
@@ -92,17 +92,17 @@ const PLAY = {
   },
   async js(page) {
     const lab = widget(page, 'Connect an event to a function')
-    for (const trick of ['playKick', 'turn', 'paint']) {
+    for (const trick of ['ringBell', 'turn', 'paint']) {
       await lab.locator('select').nth(1).selectOption(trick)
       await lab.getByRole('button').click({ force: true })
     }
     const dom = widget(page, 'Change a finished page')
-    for (const line of ["const title = document.querySelector('h1')", "title.textContent = 'Mia'", "document.querySelector('.ad').remove()", "document.body.classList.add('dark')", "document.querySelector('#followers').textContent = '1.000.000'"]) {
+    for (const line of ["const title = document.querySelector('h1')", "title.textContent = '10a'", "document.querySelector('.ad').remove()", "document.body.classList.add('dark')", "document.querySelector('#countdown').textContent = 0"]) {
       await dom.getByLabel('Line of JavaScript').fill(line)
       await page.keyboard.press('Enter')
       await dom.getByText(line).waitFor()
     }
-    await editor(page, null, (code) => code.replace('likes = likes + 1', "liked = !liked\n  likes = liked ? likes + 1 : likes - 1\n  button.classList.toggle('liked', liked)\n  message.textContent = liked ? 'Yes' : 'Do you like this?'"))
+    await editor(page, null, (code) => code.replace('votes = votes + 1', "voted = !voted\n  votes = voted ? votes + 1 : votes - 1\n  button.classList.toggle('voted', voted)\n  message.textContent = voted ? 'Thanks' : 'Do you want to go?'"))
     await wait(2500)
   },
   async motion(page) {

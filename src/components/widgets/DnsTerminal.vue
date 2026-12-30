@@ -9,16 +9,17 @@ import BaseButton from '~/components/ui/BaseButton.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('journey', 'dns')
 const t = {
-  de: { title: 'Frag das DNS selbst', task: 'Den Befehl nslookup kannst du auch auf deinem Computer ausführen. Hier wird er simuliert. Gib eine Domain ein oder wähle einen Vorschlag.', label: 'Domain', run: 'Ausführen', answer: 'Adresse', cache: 'aus dem Cache', missing: 'NXDOMAIN: Diesen Namen gibt es nicht.', goals: ['Finde die IP-Adresse einer Domain heraus.', 'Frag dieselbe Domain noch mal ab. Was hat sich geändert?', 'Frag nach einer Domain, die es nicht gibt.'] },
-  en: { title: 'Ask DNS yourself', task: 'This simulates nslookup, a command you can run on your computer. Type a domain name or pick one of the suggestions.', label: 'Domain', run: 'Run', answer: 'Address', cache: 'from cache', missing: 'NXDOMAIN: domain not found.', goals: ['Find a domain’s IP address.', 'Look up the same domain again. What’s different?', 'Look up a domain that doesn’t exist.'] },
+  de: { title: 'Frag das DNS selbst', task: 'Den Befehl nslookup kannst du auch auf deinem Computer ausführen. Hier wird er simuliert. Gib eine Domain ein oder wähle einen Vorschlag.', label: 'Domain', run: 'Ausführen', answer: 'Adresse', cache: 'aus dem Cache', missing: 'NXDOMAIN: Diesen Namen gibt es nicht.', unknown: 'Diese Domain kennt die Simulation nicht. Mit nslookup auf deinem Computer bekommst du die echte Antwort.', nowhere: 'diese-klasse-gibt-es-nicht.de', goals: ['Finde die IP-Adresse einer Domain heraus.', 'Frag dieselbe Domain noch mal ab. Was hat sich geändert?', 'Frag nach einer Domain, die es nicht gibt.'] },
+  en: { title: 'Ask DNS yourself', task: 'This simulates nslookup, a command you can run on your computer. Type a domain name or pick one of the suggestions.', label: 'Domain', run: 'Run', answer: 'Address', cache: 'from cache', missing: 'NXDOMAIN: domain not found.', unknown: 'This simulation doesn’t know that domain. Run nslookup on your computer to get the real answer.', nowhere: 'this-class-does-not-exist.com', goals: ['Find a domain’s IP address.', 'Look up the same domain again. What’s different?', 'Look up a domain that doesn’t exist.'] },
 }[props.lang]
 
+/** Real answers from December 2026. Large sites hand out different addresses depending on where you ask. */
 const RECORDS: Record<string, { ip: string; ms: number }> = {
-  'beats.example': { ip: '203.0.113.7', ms: 24 },
-  'skate.example': { ip: '198.51.100.23', ms: 31 },
-  'schule.example': { ip: '192.0.2.41', ms: 19 },
+  'google.com': { ip: '192.178.183.100', ms: 24 },
+  'wikipedia.org': { ip: '185.15.59.224', ms: 31 },
+  'may-solutions.io': { ip: '64.29.17.65', ms: 19 },
 }
-const typed = ref('beats.example')
+const typed = ref('google.com')
 const cache = new Set<string>()
 const log = ref<{ id: number; name: string; ip?: string; info: string }[]>([])
 const passed = ref([false, false, false])
@@ -30,9 +31,9 @@ async function run() {
   if (!name) return
   const record = RECORDS[name]
   const cached = cache.has(name)
-  passed.value[record ? (cached ? 1 : 0) : 2] = true
+  if (record || name === t.nowhere) passed.value[record ? (cached ? 1 : 0) : 2] = true
   if (record) cache.add(name)
-  log.value.push({ id: log.value.length, name, ip: record?.ip, info: !record ? t.missing : cached ? `0 ms, ${t.cache}` : `${record.ms} ms` })
+  log.value.push({ id: log.value.length, name, ip: record?.ip, info: !record ? (name === t.nowhere ? t.missing : t.unknown) : cached ? `0 ms, ${t.cache}` : `${record.ms} ms` })
   sound.tap()
   if (passed.value.every(Boolean)) complete()
   await nextTick()
@@ -57,7 +58,7 @@ function pick(name: string) {
         </form>
       </div>
       <div>
-        <div class="flex flex-wrap gap-2 font-mono text-sm"><button v-for="(_, name) in RECORDS" :key="name" type="button" class="min-h-10 rounded-lg bg-white px-3 ring-1 ring-ink/15 ring-inset hover:ring-2 hover:ring-ink" @click="pick(String(name))">{{ name }}</button></div>
+        <div class="flex flex-wrap gap-2 font-mono text-sm"><button v-for="name in [...Object.keys(RECORDS), t.nowhere]" :key="name" type="button" class="min-h-10 rounded-lg bg-white px-3 ring-1 ring-ink/15 ring-inset hover:ring-2 hover:ring-ink" @click="pick(name)">{{ name }}</button></div>
         <ul class="mt-5 grid gap-3"><li v-for="g in goals" :key="g.text" class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-md text-sm font-bold" :class="g.ok ? 'bg-leaf text-white' : 'bg-white ring-1 ring-ink/20 ring-inset'">{{ g.ok ? '✓' : '' }}</span>{{ g.text }}</li></ul>
       </div>
     </div>

@@ -22,7 +22,7 @@ You use **tags** to tell the browser which text is a heading, for example, and w
 You can add extra details called **attributes** to a tag. For example, a link needs an address to go to.
 
 ```html
-<a href="https://beats.example">Listen to this</a>
+<a href="https://www.google.com">Search with Google</a>
 ```
 
 ## Which tags you need to close
@@ -30,7 +30,7 @@ You can add extra details called **attributes** to a tag. For example, a link ne
 A closing tag tells the browser where an element’s content ends. It looks like the opening tag but has a slash before the name. Some elements have no content. For an image, you put everything in attributes, so there’s no `</img>`.
 
 ```html
-<img src="/img/stage.svg" alt="Concert stage">
+<img src="/img/harbour.svg" alt="Ship in the harbour">
 ```
 
 The `src` attribute holds the address of the image. Screen readers read out the text in `alt`, and it also appears if the image can’t be loaded.
@@ -50,16 +50,16 @@ In a list, each item goes in its own `<li>`, and `<ul>` goes around all of them.
 
 ```html
 <ul>
-  <li>Night Shift</li>
-  <li>Slow Rain</li>
+  <li>City tour</li>
+  <li>Boat tour</li>
 </ul>
 ```
 
-## Build a concert page
+## Build a page for the class trip
 
 The preview updates as you type. If there’s a mistake in your HTML, a message below the editor tells you which line it’s on.
 
-<LessonPlayground client:visible lang="en" lesson="html" checkpoint="concert" />
+<LessonPlayground client:visible lang="en" lesson="html" checkpoint="trip" />
 
 The CSS for this page was already written. In the next lesson, you’ll write your own.
 

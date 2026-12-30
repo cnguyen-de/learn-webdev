@@ -8,8 +8,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('css', 'style')
 const t = {
-  de: { title: 'Gestalte einen Musikplayer', task: 'Ändere mindestens fünf CSS-Werte und schau, wie sich das Aussehen des Players verändert.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `Noch zu ändern: ${n}`, end: 'Du hast fünf Werte geändert und kannst noch weitere ausprobieren.' },
-  en: { title: 'Design a music player', task: 'Try at least five different CSS settings to change how the player looks.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `Changes left: ${n}`, end: 'You’ve made five changes. You can keep experimenting.' },
+  de: { title: 'Gestalte eine Karte für die Klassenfahrt', task: 'Ändere mindestens fünf CSS-Werte und schau, wie sich das Aussehen der Karte verändert.', card: '.karte', button: '.pfeil', place: 'Hamburg', date: '10. bis 14. Mai', left: (n: number) => `Noch zu ändern: ${n}`, end: 'Du hast fünf Werte geändert und kannst noch weitere ausprobieren.' },
+  en: { title: 'Design a card for the class trip', task: 'Try at least five different CSS settings to change how the card looks.', card: '.card', button: '.arrow', place: 'Hamburg', date: '10 to 14 May', left: (n: number) => `Changes left: ${n}`, end: 'You’ve made five changes. You can keep experimenting.' },
 }[props.lang]
 const OPTIONS = {
   card: { background: ['white', '#16131d', 'gold', 'slateblue'], 'border-radius': ['0px', '16px', '40px'], 'box-shadow': ['none', '0 12px 30px #0005', '8px 8px 0 black'] },
@@ -36,8 +36,8 @@ const RULES = [{ item: 'card' as const, name: t.card }, { item: 'button' as cons
       <div class="grid min-h-80 place-items-center rounded-2xl bg-tone p-6">
         <div class="w-full max-w-64 p-4 transition-all duration-300" :class="dark ? 'text-white' : 'text-ink'" :style="styles.card">
           <svg viewBox="0 0 200 150" class="w-full" aria-hidden="true"><rect width="200" height="150" fill="#1f6466" /><circle cx="140" cy="55" r="30" fill="#ffc53d" /><path d="M0 105H30V70H62V95H84V50H120V88H150V66H176V105H200V150H0Z" fill="#12383a" /><g fill="#ffc53d"><path d="M94 62h7v7h-7zM106 74h7v7h-7zM40 82h7v7h-7zM158 78h7v7h-7z" /></g></svg>
-          <div class="mt-4 flex items-center justify-between gap-3"><div><p class="text-lg leading-tight font-bold">{{ t.song }}</p><p class="text-sm opacity-80">{{ t.artist }}</p></div>
-            <span class="grid size-12 shrink-0 place-items-center transition-all duration-300" :style="styles.button"><svg viewBox="0 0 20 20" class="size-5" aria-hidden="true"><path d="M5 3L17 10L5 17Z" :fill="styles.button.background === 'aquamarine' ? 'black' : 'white'" /></svg></span></div>
+          <div class="mt-4 flex items-center justify-between gap-3"><div><p class="text-lg leading-tight font-bold">{{ t.place }}</p><p class="text-sm opacity-80">{{ t.date }}</p></div>
+            <span class="grid size-12 shrink-0 place-items-center transition-all duration-300" :style="styles.button"><svg viewBox="0 0 20 20" class="size-5" aria-hidden="true"><path d="M3 10H16M10.5 4.5L16 10L10.5 15.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" :stroke="styles.button.background === 'aquamarine' ? 'black' : 'white'" /></svg></span></div>
         </div>
       </div>
       <div class="rounded-2xl bg-night p-4 font-mono text-[0.95rem] text-white sm:p-5">

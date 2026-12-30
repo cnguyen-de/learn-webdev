@@ -8,11 +8,11 @@ import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 Vielleicht kennst du Variablen, Bedingungen und Schleifen schon aus Scratch oder Python. In **JavaScript** schreibst du sie etwas anders.
 
 ```js
-let likes = 128          // Variable, darf sich ändern
+let punkte = 12          // Variable, darf sich ändern
 const name = 'Mia'       // Konstante, bleibt gleich
 
-if (likes >= 100) {      // Bedingung
-  console.log('Wow, ' + name)
+if (punkte >= 10) {      // Bedingung
+  console.log('Bestanden, ' + name)
 }
 ```
 
@@ -22,11 +22,11 @@ Hier probierst du aus, wie dein Code auf Eingaben reagiert und die Seite veränd
 
 ## Auf Events reagieren
 
-Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. In einer Funktion fasst du Code zusammen, den du später aufrufen kannst. Mit `playKick()` rufst du die Funktion `playKick` auf.
+Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. In einer Funktion fasst du Code zusammen, den du später aufrufen kannst. Mit `ringBell()` rufst du die Funktion `ringBell` auf.
 
 <EventLab client:visible lang="de" />
 
-Mit `playKick` übergibst du die Funktion, die beim Event laufen soll. Schreibst du `playKick()` mit Klammern, läuft sie sofort.
+Mit `ringBell` übergibst du die Funktion, die beim Event laufen soll. Schreibst du `ringBell()` mit Klammern, läuft sie sofort.
 
 Legst du eine Variable mit `let` in einer Funktion an, entsteht sie bei jedem Aufruf neu. Soll ihr Wert zwischen zwei Klicks erhalten bleiben, legst du sie außerhalb der Funktion an.
 
@@ -42,10 +42,10 @@ Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `docu
 
 <FuchsiTip>**Du kannst auf jeder Webseite Texte ändern.** Mit F12 kommst du zur Konsole. Die Änderungen siehst nur du, und beim Neuladen verschwinden sie wieder. So lässt sich zum Beispiel ein Chat für einen Screenshot fälschen. Füg nie Code in die Konsole ein, den dir jemand schickt. Solange du eingeloggt bist, kann der Code in deinem Namen Aktionen ausführen.</FuchsiTip>
 
-## Ein Like-Button
+## Eine Abstimmung für den Wandertag
 
-Um den Fehler im Like-Button zu beheben, brauchst du ein Event, eine Variable, eine Bedingung und das DOM. Diesmal steht die Funktion direkt in `addEventListener`. Bei jedem Klick läuft der Code zwischen `() => {` und `}`.
+Um den Fehler in der Abstimmung zu beheben, brauchst du ein Event, eine Variable, eine Bedingung und das DOM. Diesmal steht die Funktion direkt in `addEventListener`. Bei jedem Klick läuft der Code zwischen `() => {` und `}`.
 
-<LessonPlayground client:visible lang="de" lesson="js" checkpoint="like" plainHint />
+<LessonPlayground client:visible lang="de" lesson="js" checkpoint="vote" plainHint />
 
 <QuizCards client:visible lang="de" lesson="js" />

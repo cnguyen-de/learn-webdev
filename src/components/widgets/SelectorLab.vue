@@ -10,20 +10,20 @@ import RichText from '~/components/ui/RichText.vue'
 
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('css', 'select')
-const n = { de: { fresh: 'neu', old: 'archiv' }, en: { fresh: 'new', old: 'archive' } }[props.lang]
+const n = { de: { fresh: 'neu', plan: 'programm', pack: 'packliste', title: 'Klassenfahrt', items: ['Stadtrallye', 'Hafenrundfahrt', 'Planetarium', 'Kletterpark', 'Regenjacke', 'Taschenlampe'] }, en: { fresh: 'new', plan: 'plan', pack: 'packing', title: 'Class trip', items: ['City tour', 'Boat tour', 'Planetarium', 'Climbing park', 'Rain jacket', 'Torch'] } }[props.lang]
 const t = {
   de: { title: 'Triff die richtigen Elemente', task: 'Gib einen Selektor ein. Die ausgewählten Zeilen leuchten auf. Wähle alle Zeilen mit einem Punkt links aus und nur diese.', label: 'Dein Selektor', next: 'Nächste Runde', end: 'Alle fünf Runden geschafft.', bad: 'Das ist kein gültiger Selektor.', again: 'Nochmal', hits: (h: number) => `${h} ausgewählt`,
-    rounds: [['Alle Songs, also alle `li`.', 'Vor dem Tag-Namen steht kein zusätzliches Zeichen.', 'li'], ['Alles, was neu ist.', 'Setz vor den Klassennamen einen Punkt.', '.neu'], ['Nur den Hit.', 'Schreib vor die ID ein `#`.', '#hit'], ['Nur die neuen Songs, nicht die Überschrift.', 'Schreib Tag und Klasse ohne Leerzeichen hintereinander.', 'li.neu'], ['Alle Songs in der Playlist, aber nicht die im Archiv.', 'In `.playlist …` bedeutet das Leerzeichen „innerhalb von“.', '.playlist li']] },
+    rounds: [['Alle Listeneinträge, also alle `li`.', 'Vor dem Tag-Namen steht kein zusätzliches Zeichen.', 'li'], ['Alles, was neu ist.', 'Setz vor den Klassennamen einen Punkt.', '.neu'], ['Nur das Highlight.', 'Schreib vor die ID ein `#`.', '#highlight'], ['Nur die neuen Listeneinträge, nicht die Überschrift.', 'Schreib Tag und Klasse ohne Leerzeichen hintereinander.', 'li.neu'], ['Alle Einträge im Programm, aber nicht die auf der Packliste.', 'In `.programm …` bedeutet das Leerzeichen „innerhalb von“.', '.programm li']] },
   en: { title: 'Match the right elements', task: 'Type a selector to highlight the lines it matches. Aim for the lines with a dot on the left.', label: 'Your selector', next: 'Next round', end: 'All five rounds done.', bad: 'That’s not a valid selector.', again: 'Again', hits: (h: number) => `${h} matched`,
-    rounds: [['Select every song (every `li`).', 'Use the tag name on its own.', 'li'], ['Select everything marked as new.', 'Start a class selector with a dot.', '.new'], ['Select just the hit song.', 'Start an ID selector with `#`.', '#hit'], ['Select the new songs without selecting the heading.', 'Put the tag name and class selector together without a space.', 'li.new'], ['Select all the songs in the playlist. Leave out the archive.', 'The space in `.playlist …` means “inside”.', '.playlist li']] },
+    rounds: [['Select every list item (every `li`).', 'Use the tag name on its own.', 'li'], ['Select everything marked as new.', 'Start a class selector with a dot.', '.new'], ['Select just the highlight.', 'Start an ID selector with `#`.', '#highlight'], ['Select the new list items without selecting the heading.', 'Put the tag name and class selector together without a space.', 'li.new'], ['Select everything in the plan. Leave out the packing list.', 'The space in `.plan …` means “inside”.', '.plan li']] },
 }[props.lang]
 
 const LINES = [
-  { tag: 'h2', attrs: ` class="${n.fresh}"`, text: 'Playlist' },
-  { open: '<ul class="playlist">' },
-  { tag: 'li', attrs: '', text: 'Night Shift' }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: 'Glass City' }, { tag: 'li', attrs: ' id="hit"', text: 'Backyard' }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: 'Slow Rain' },
-  { open: '</ul>' }, { open: `<ul class="${n.old}">` },
-  { tag: 'li', attrs: '', text: 'First Demo' }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: 'Lost Tape' },
+  { tag: 'h2', attrs: ` class="${n.fresh}"`, text: n.title },
+  { open: `<ul class="${n.plan}">` },
+  { tag: 'li', attrs: '', text: n.items[0] }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: n.items[1] }, { tag: 'li', attrs: ' id="highlight"', text: n.items[2] }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: n.items[3] },
+  { open: '</ul>' }, { open: `<ul class="${n.pack}">` },
+  { tag: 'li', attrs: '', text: n.items[4] }, { tag: 'li', attrs: ` class="${n.fresh}"`, text: n.items[5] },
   { open: '</ul>' },
 ].map((l, id) => ({ ...l, id }))
 const HTML = LINES.map((l) => l.open?.replace('<ul', `<ul data-line="${l.id}"`) ?? `<${l.tag}${l.attrs} data-line="${l.id}">${l.text}</${l.tag}>`).join('')

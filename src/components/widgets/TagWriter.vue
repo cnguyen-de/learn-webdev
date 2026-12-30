@@ -20,21 +20,21 @@ const t = {
   de: {
     title: 'Öffnen und schließen', task: 'Verbessere oder ergänze das HTML im dunklen Feld. Das Ergebnis siehst du sofort in der Vorschau.', count: 'Aufgabe', label: 'Dein HTML', preview: 'Vorschau', next: 'Weiter', again: 'Noch mal von vorn', end: 'Du hast alle fünf Aufgaben gelöst.',
     rounds: [
-      { ask: 'Der Absatz ist noch offen. Schließ ihn.', start: '<p>Einlass ab 18 Uhr', hint: 'Das schließende Tag hat einen Schrägstrich vor dem Namen.', why: 'Mit `</p>` weiß der Browser, wo der Absatz endet.' },
-      { ask: 'Hier stimmt das Ende der Überschrift nicht. Verbessere es.', start: '<h1>Night Shift<h1>', hint: 'Vergleich das erste und das letzte Tag. Eins davon soll schließen.', why: 'Ohne den Schrägstrich hätte eine zweite Überschrift begonnen.' },
-      { ask: 'Ein Tag ist hier zu viel. Lösch es.', start: '<img src="/img/stage.svg" alt="Konzertbühne"></img>', hint: 'In einem Bild steht kein Text. Braucht es ein schließendes Tag?', why: 'Das Bild steht komplett im Tag `<img>`. Ein `</img>` gibt es nicht.' },
-      { ask: 'Setz mit `<br>` einen Zeilenumbruch vor „Jugendzentrum“.', start: '<p>Freitag, 19 Uhr Jugendzentrum Nord</p>', hint: 'Schreib `<br>` mitten in den Text des Absatzes.', why: 'Auch `<br>` hat keinen Inhalt und wird nicht geschlossen.' },
-      { ask: 'Schreib einen Button mit dem Text „Tickets“.', start: '', hint: 'Du brauchst ein öffnendes Tag, den Text und ein schließendes Tag.', why: 'Der Text steht zwischen `<button>` und `</button>`.' },
+      { ask: 'Der Absatz ist noch offen. Schließ ihn.', start: '<p>Treffpunkt um 8 Uhr', hint: 'Das schließende Tag hat einen Schrägstrich vor dem Namen.', why: 'Mit `</p>` weiß der Browser, wo der Absatz endet.' },
+      { ask: 'Hier stimmt das Ende der Überschrift nicht. Verbessere es.', start: '<h1>Klassenfahrt<h1>', hint: 'Vergleich das erste und das letzte Tag. Eins davon soll schließen.', why: 'Ohne den Schrägstrich hätte eine zweite Überschrift begonnen.' },
+      { ask: 'Ein Tag ist hier zu viel. Lösch es.', start: '<img src="/img/harbour.svg" alt="Schiff im Hafen"></img>', hint: 'In einem Bild steht kein Text. Braucht es ein schließendes Tag?', why: 'Das Bild steht komplett im Tag `<img>`. Ein `</img>` gibt es nicht.' },
+      { ask: 'Setz mit `<br>` einen Zeilenumbruch vor „Hauptbahnhof“.', start: '<p>Montag, 8 Uhr Hauptbahnhof</p>', hint: 'Schreib `<br>` mitten in den Text des Absatzes.', why: 'Auch `<br>` hat keinen Inhalt und wird nicht geschlossen.' },
+      { ask: 'Schreib einen Button mit dem Text „Anmelden“.', start: '', hint: 'Du brauchst ein öffnendes Tag, den Text und ein schließendes Tag.', why: 'Der Text steht zwischen `<button>` und `</button>`.' },
     ],
   },
   en: {
     title: 'Opening and closing', task: 'Fix or complete the HTML in the dark box. The preview shows the result right away.', count: 'Task', label: 'Your HTML', preview: 'Preview', next: 'Next', again: 'Start over', end: 'You’ve solved all five tasks.',
     rounds: [
-      { ask: 'This paragraph is still open. Close it.', start: '<p>Doors open at 6 pm', hint: 'A closing tag has a slash before its name.', why: 'The `</p>` tells the browser where the paragraph ends.' },
-      { ask: 'The end of this heading is wrong. Fix it.', start: '<h1>Night Shift<h1>', hint: 'Compare the first and the last tag. One of them should be a closing tag.', why: 'Without the slash, a second heading would have started.' },
-      { ask: 'There’s one tag too many here. Delete it.', start: '<img src="/img/stage.svg" alt="Concert stage"></img>', hint: 'There’s no text inside an image. Does it need a closing tag?', why: 'Everything about the image is in the `<img>` tag. There’s no `</img>`.' },
-      { ask: 'Use `<br>` to start a new line before “Youth Centre”.', start: '<p>Friday, 7 pm Youth Centre North</p>', hint: 'Write `<br>` in the middle of the paragraph text.', why: 'Like `<img>`, `<br>` has no content, so you don’t close it.' },
-      { ask: 'Write a button with the text “Tickets”.', start: '', hint: 'You need an opening tag, the text and a closing tag.', why: 'The text goes between `<button>` and `</button>`.' },
+      { ask: 'This paragraph is still open. Close it.', start: '<p>We meet at 8 am', hint: 'A closing tag has a slash before its name.', why: 'The `</p>` tells the browser where the paragraph ends.' },
+      { ask: 'The end of this heading is wrong. Fix it.', start: '<h1>Class trip<h1>', hint: 'Compare the first and the last tag. One of them should be a closing tag.', why: 'Without the slash, a second heading would have started.' },
+      { ask: 'There’s one tag too many here. Delete it.', start: '<img src="/img/harbour.svg" alt="Ship in the harbour"></img>', hint: 'There’s no text inside an image. Does it need a closing tag?', why: 'Everything about the image is in the `<img>` tag. There’s no `</img>`.' },
+      { ask: 'Use `<br>` to start a new line before “Central Station”.', start: '<p>Monday, 8 am Central Station</p>', hint: 'Write `<br>` in the middle of the paragraph text.', why: 'Like `<img>`, `<br>` has no content, so you don’t close it.' },
+      { ask: 'Write a button with the text “Sign up”.', start: '', hint: 'You need an opening tag, the text and a closing tag.', why: 'The text goes between `<button>` and `</button>`.' },
     ],
   },
 }[props.lang]

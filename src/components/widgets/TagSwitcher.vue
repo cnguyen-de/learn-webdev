@@ -8,9 +8,9 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('html', 'tags')
 const t = {
-  de: { title: 'Ein Text, fünf Tags', task: 'Probier alle fünf Tags aus und schau, wie der Browser denselben Text jeweils darstellt.', text: 'Konzert am Freitag', browser: 'Browser', code: 'HTML',
+  de: { title: 'Ein Text, fünf Tags', task: 'Probier alle fünf Tags aus und schau, wie der Browser denselben Text jeweils darstellt.', text: 'Wandertag am Freitag', browser: 'Browser', code: 'HTML',
     tags: { h1: 'An der Hauptüberschrift erkennen Suchmaschinen, worum es auf der Seite geht.', p: 'Ein Absatz (paragraph) mit normalem Text.', button: 'Einen Button kannst du auch mit der Tastatur bedienen.', li: 'Ein Listeneintrag (list item) gehört in eine Liste, zum Beispiel ul oder ol.', strong: 'Der Browser zeigt wichtigen Text meist fett an. Vorleseprogramme können ihn betonen.' } },
-  en: { title: 'The same text, five tags', task: 'Try all five tags to see how the browser displays the same text each time.', text: 'Concert on Friday', browser: 'Browser', code: 'HTML',
+  en: { title: 'The same text, five tags', task: 'Try all five tags to see how the browser displays the same text each time.', text: 'Class trip on Friday', browser: 'Browser', code: 'HTML',
     tags: { h1: 'The main heading. Search engines read it to understand what the page is about.', p: 'A paragraph of normal text.', button: 'A button you can click or press with the keyboard.', li: 'A list item goes inside a ul or an ol.', strong: 'The browser usually shows important text in bold. Screen readers can emphasise it too.' } },
 }[props.lang]
 type Tag = keyof typeof t.tags
