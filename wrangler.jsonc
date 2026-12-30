@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "learn-webdev",
+  "compatibility_date": "2026-12-01",
+  // Static files only, no server code.
+  "assets": { "directory": "./dist" },
+  "workers_dev": false,
+  "routes": [{ "pattern": "learn.may-solutions.io", "custom_domain": true }]
+}
