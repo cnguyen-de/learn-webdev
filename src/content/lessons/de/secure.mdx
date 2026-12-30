@@ -1,0 +1,30 @@
+import PortMatch from '~/components/widgets/PortMatch.vue'
+import LoginSniffer from '~/components/widgets/LoginSniffer.vue'
+import PacketOrder from '~/components/widgets/PacketOrder.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Mit der IP-Adresse findet dein Browser den richtigen Computer. Darauf laufen aber oft mehrere Programme gleichzeitig: ein Webserver, ein Mailserver, vielleicht ein Minecraft-Server. Welches davon ist gemeint?
+
+Das regelt der **Port**, eine Nummer zwischen 1 und 65535. Jedes Programm wartet an seinem eigenen Port auf Anfragen.
+
+<PortMatch client:visible lang="de" />
+
+Eintippen musst du den Port fast nie. Bei `http` nimmt der Browser automatisch 80, bei `https` 443.
+
+## HTTP und HTTPS
+
+Auf dem Weg zum Server läuft deine Nachricht über viele fremde Geräte, angefangen beim WLAN-Router. **HTTP** überträgt alles als lesbaren Text. **HTTPS** verschlüsselt es vorher, sodass nur der Server es wieder lesen kann.
+
+<LoginSniffer client:visible lang="de" />
+
+<FuchsiTip>**HTTPS heißt nicht „vertrauenswürdig“.** Es schützt nur den Transport. Auch Phishing-Seiten benutzen HTTPS. Prüf deshalb immer die Domain, bevor du ein Passwort eingibst.</FuchsiTip>
+
+## Daten reisen in Paketen
+
+Ein Foto wird nicht am Stück verschickt, sondern in **Paketen** von etwa 1500 Byte. Jedes ist nummeriert und kann einen anderen Weg nehmen. Das Protokoll **TCP** sorgt dafür, dass am Ende alles vollständig und in der richtigen Reihenfolge ankommt.
+
+<PacketOrder client:visible lang="de" />
+
+<QuizCards client:visible lang="de" lesson="secure" />
