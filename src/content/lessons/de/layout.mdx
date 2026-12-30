@@ -1,0 +1,31 @@
+import FlexPuzzle from '~/components/widgets/FlexPuzzle.vue'
+import ScreenStretcher from '~/components/widgets/ScreenStretcher.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Normalerweise stapelt der Browser Blöcke einfach untereinander. Kopfzeilen, Menüs und Kartenreihen brauchen mehr. Das am häufigsten benutzte Werkzeug dafür heißt **Flexbox**.
+
+Du gibst die Anweisung nicht den einzelnen Elementen, sondern dem Element um sie herum, dem **Container**:
+
+```css
+.container {
+  display: flex;
+}
+```
+
+Damit stehen alle direkten Kinder nebeneinander. Drei weitere Eigenschaften bestimmen, wo genau.
+
+<FlexPuzzle client:visible lang="de" />
+
+<FuchsiTip>**Zum Merken:** `justify-content` wirkt in Richtung der Reihe, `align-items` quer dazu. Drehst du die Reihe mit `flex-direction: column`, drehen sich beide mit.</FuchsiTip>
+
+## Eine Seite für alle Bildschirme
+
+Mehr als die Hälfte aller Webseiten-Aufrufe kommt vom Handy. Deine Seite muss also auf 360 Pixeln genauso funktionieren wie auf 1920. Das nennt man **responsive**. Mit `flex-wrap: wrap` dürfen Elemente in die nächste Zeile rutschen, wenn der Platz nicht reicht.
+
+<ScreenStretcher client:visible lang="de" />
+
+Teste das auch hier: Mach das Browserfenster schmal und beobachte, wie sich diese Seite anpasst.
+
+<QuizCards client:visible lang="de" lesson="layout" />

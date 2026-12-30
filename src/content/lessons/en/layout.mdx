@@ -1,0 +1,31 @@
+import FlexPuzzle from '~/components/widgets/FlexPuzzle.vue'
+import ScreenStretcher from '~/components/widgets/ScreenStretcher.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Normally the browser just stacks blocks on top of each other. Page headers, menus and rows of cards need more. The most commonly used tool for that is called **flexbox**.
+
+You do not give the instruction to the single elements but to the element around them, the **container**:
+
+```css
+.container {
+  display: flex;
+}
+```
+
+Now all direct children sit side by side. Three more properties decide where exactly.
+
+<FlexPuzzle client:visible lang="en" />
+
+<FuchsiTip>**To remember:** `justify-content` works along the row, `align-items` across it. If you turn the row with `flex-direction: column`, both turn with it.</FuchsiTip>
+
+## One page for every screen
+
+More than half of all website visits come from phones. So your page has to work at 360 pixels just as well as at 1920. This is called **responsive**. With `flex-wrap: wrap`, elements may move to the next line when there is not enough room.
+
+<ScreenStretcher client:visible lang="en" />
+
+Try it here too: make the browser window narrow and watch how this page adapts.
+
+<QuizCards client:visible lang="en" lesson="layout" />
