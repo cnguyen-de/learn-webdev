@@ -10,11 +10,11 @@ In part 1, your code ran straight away from top to bottom. On a web page, it oft
 
 ## Responding to events
 
-Even after the page loads, your code can wait for **events** like a click, a key press or a mouse movement. You choose which **function** runs when an event happens. To do this, you connect an element with an event and a function.
+Even after the page loads, your code can wait for **events** like a click, a key press or a mouse movement. You choose which **function** runs when an event happens. Use `addEventListener` to connect an element with an event and a function.
 
 <EventLab client:visible lang="en" />
 
-Notice that the function name has no parentheses after it. Writing `ringBell` passes the function to the event listener so it can run later. Writing `ringBell()` would run it straight away.
+Notice that the function name has no parentheses after it. Writing `ringBell` hands over the function so it can run when the event happens. Writing `ringBell()` would run it straight away.
 
 If you declare a variable with `let` inside a function, you get a new variable each time the function runs. To keep its value between clicks, declare it outside the function.
 
@@ -24,7 +24,8 @@ Your browser turns your HTML into a tree of objects called the **DOM**. Give `do
 
 - `element.textContent = '…'` changes the text.
 - `element.classList.add('…')` gives it a CSS class.
-- `element.remove()` deletes it.
+- `element.classList.remove('…')` takes the class away again.
+- `element.remove()` deletes the whole element.
 
 <DomConsole client:visible lang="en" />
 
@@ -36,9 +37,26 @@ Now the two come together: a click changes the page. Here, the function doesn’
 
 ```js
 button.addEventListener('click', () => {
+  // This line runs on every click
   text.textContent = 'Hello'
 })
 ```
+
+Anything after `//` is a **comment**. It’s only there for people to read, and the browser skips it.
+
+Sometimes a page only needs to remember whether something is the case or not. The values `true` and `false` are made for this. You write them without quotes. In a condition, the name of the variable is enough:
+
+```js
+let signedUp = true
+
+if (signedUp) {
+  console.log('You’re on the list')
+} else {
+  console.log('You’re not on the list yet')
+}
+```
+
+Here, the first part runs. With `signedUp = false`, the part after `else` would run.
 
 <CodeStepper client:visible lang="en" lesson="dom" checkpoint="clicks" />
 

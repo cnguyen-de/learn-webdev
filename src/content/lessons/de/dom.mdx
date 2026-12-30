@@ -10,7 +10,7 @@ In Teil 1 lief dein Code sofort von oben nach unten. Auf einer Webseite soll er 
 
 ## Auf Events reagieren
 
-Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. Damit das klappt, verbindest du ein Element mit einem Event und einer Funktion.
+Auch wenn der Browser deinen Code schon einmal von oben nach unten ausgeführt hat, kann die Seite noch auf **Events** reagieren. Das sind zum Beispiel Klicks, Tastendrücke oder Mausbewegungen. Du legst fest, welche **Funktion** bei einem Event läuft. Mit `addEventListener` verbindest du dafür ein Element mit einem Event und einer Funktion.
 
 <EventLab client:visible lang="de" />
 
@@ -24,7 +24,8 @@ Aus deinem HTML baut der Browser einen Baum aus Objekten, das **DOM**. Mit `docu
 
 - `element.textContent = '…'` ändert den Text.
 - `element.classList.add('…')` gibt ihm eine CSS-Klasse.
-- `element.remove()` löscht es.
+- `element.classList.remove('…')` nimmt ihm die Klasse wieder weg.
+- `element.remove()` löscht das ganze Element.
 
 <DomConsole client:visible lang="de" />
 
@@ -36,9 +37,26 @@ Jetzt kommt beides zusammen: Ein Klick verändert die Seite. Die Funktion bekomm
 
 ```js
 button.addEventListener('click', () => {
+  // Diese Zeile läuft bei jedem Klick
   text.textContent = 'Hallo'
 })
 ```
+
+Hinter `//` steht ein **Kommentar**. Er ist nur für Menschen gedacht, der Browser überspringt ihn.
+
+Manchmal soll sich eine Seite nur merken, ob etwas stimmt oder nicht. Dafür gibt es die Werte `true` (wahr) und `false` (falsch). Sie stehen ohne Anführungszeichen. In einer Bedingung reicht dann der Name der Variablen:
+
+```js
+let angemeldet = true
+
+if (angemeldet) {
+  console.log('Du stehst auf der Liste')
+} else {
+  console.log('Du fehlst noch')
+}
+```
+
+Hier läuft der erste Teil. Mit `angemeldet = false` würde der Teil hinter `else` laufen.
 
 <CodeStepper client:visible lang="de" lesson="dom" checkpoint="clicks" />
 

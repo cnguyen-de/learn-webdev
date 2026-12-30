@@ -18,7 +18,16 @@ plaetze = plaetze - 1
 console.log(ziel)
 ```
 
-Mit `=` speicherst du einen Wert. Texte stehen in Anführungszeichen, Zahlen nicht. Das `+` addiert Zahlen und hängt Texte aneinander. `console.log()` schreibt etwas in die **Konsole**. Dort kannst du nachsehen, was dein Programm gerade macht.
+Mit `=` speicherst du einen Wert. Steht rechts davon eine Rechnung, rechnet der Computer sie zuerst aus. Das Ergebnis ersetzt dann den alten Wert. Im Beispiel wird `plaetze` so von 30 auf 29 geändert.
+
+`console.log()` schreibt etwas in die **Konsole**. Dort kannst du nachsehen, was dein Programm gerade macht. Schreibst du den Namen einer Variablen in die Klammern, erscheint ihr Wert, hier also Hamburg.
+
+Texte stehen in Anführungszeichen, Zahlen nicht. Das `+` hat deshalb zwei Aufgaben:
+
+- Zwei Zahlen werden addiert: `3 + 4` ergibt `7`.
+- Ist mindestens ein Text dabei, werden die Werte aneinandergehängt: `'Platz ' + 7` ergibt `'Platz 7'`.
+
+Auch eine Zahl in Anführungszeichen ist ein Text. Deshalb ergibt `'3' + 4` nicht 7, sondern `'34'`.
 
 ## Entscheidungen treffen
 
@@ -32,7 +41,7 @@ if (plaetze === 0) {
 }
 ```
 
-- `===` prüft, ob zwei Werte gleich sind.
+- `===` prüft, ob zwei Werte gleich sind. Ein einzelnes `=` vergleicht nicht, sondern speichert einen neuen Wert.
 - `>=` bedeutet „mindestens“, `<=` bedeutet „höchstens“.
 - `>` bedeutet „größer als“, `<` bedeutet „kleiner als“.
 
@@ -40,7 +49,7 @@ if (plaetze === 0) {
 
 ## Funktionen schreiben
 
-Brauchst du denselben Code mehrmals, packst du ihn in eine **Funktion**. Der Code darin läuft erst, wenn du die Funktion mit ihrem Namen und runden Klammern aufrufst.
+Brauchst du denselben Code mehrmals, packst du ihn in eine **Funktion**. Der Code darin läuft erst, wenn du die Funktion mit ihrem Namen und runden Klammern aufrufst. Danach geht es in der Zeile hinter dem Aufruf weiter.
 
 ```js
 function begruessen(name) {
@@ -51,6 +60,8 @@ begruessen('Mia')
 ```
 
 In den Klammern kannst du der Funktion einen Wert mitgeben. Hier heißt er in der Funktion `name`. Braucht sie keinen Wert, bleiben die Klammern leer.
+
+Eine Funktion kann auch Variablen ändern, die du außerhalb von ihr angelegt hast. Der neue Wert bleibt erhalten, wenn die Funktion fertig ist.
 
 <CodeTrace client:visible lang="de" checkpoint="calls" />
 

@@ -214,7 +214,7 @@ export const playgrounds: Record<string, L<Playground>> = {
         { text: 'The first click adds the class `voted` to the button and the second removes it.', check: VOTE_CHECKS[1]! },
         { text: 'The first click changes the text in `message` and the second restores the original text.', check: VOTE_CHECKS[2]! },
       ],
-      hint: 'The code already has a variable called `voted` to track whether you’ve voted, but it doesn’t use it yet. Inside the click handler, check it with `if (voted) { … } else { … }`. In each branch, update `votes` and `voted`, then use `button.classList.add(\'voted\')` or `.remove(\'voted\')`.',
+      hint: 'The code already has a variable called `voted` to track whether you’ve voted, but it doesn’t use it yet. On each click, check it with `if (voted) { … } else { … }`. In both cases, update `votes` and `voted`, then use `button.classList.add(\'voted\')` or `.remove(\'voted\')`.',
     },
   },
 }

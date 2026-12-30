@@ -18,7 +18,16 @@ seats = seats - 1
 console.log(place)
 ```
 
-The `=` sign stores a value. Text goes in quotes, but numbers don’t. The `+` sign adds numbers and joins pieces of text. `console.log()` writes something to the **console**, where you can check what your program is doing.
+The `=` sign stores a value. If there’s a calculation on the right, the computer works it out first. The result then replaces the old value. In the example, this changes `seats` from 30 to 29.
+
+`console.log()` writes something to the **console**, where you can check what your program is doing. If you put the name of a variable in the parentheses, you’ll see its value, which is Hamburg here.
+
+Text goes in quotes, but numbers don’t. That’s why the `+` sign has two jobs:
+
+- It adds two numbers: `3 + 4` gives you `7`.
+- If at least one of the values is text, it joins them: `'Seat ' + 7` gives you `'Seat 7'`.
+
+A number in quotes is text too. That’s why `'3' + 4` gives you `'34'` and not 7.
 
 ## Making decisions
 
@@ -32,7 +41,7 @@ if (seats === 0) {
 }
 ```
 
-- `===` checks whether two values are equal.
+- `===` checks whether two values are equal. A single `=` doesn’t compare anything. It stores a new value.
 - `>=` means “at least” and `<=` means “at most”.
 - `>` means “greater than” and `<` means “less than”.
 
@@ -40,7 +49,7 @@ if (seats === 0) {
 
 ## Writing functions
 
-If you need the same code more than once, put it in a **function**. The code inside doesn’t run until you call the function by writing its name and parentheses.
+If you need the same code more than once, put it in a **function**. The code inside doesn’t run until you call the function by writing its name and parentheses. After that, the program carries on with the line after the call.
 
 ```js
 function greet(name) {
@@ -51,6 +60,8 @@ greet('Mia')
 ```
 
 You can pass the function a value in the parentheses. Inside this function, that value is called `name`. If a function doesn’t need a value, leave the parentheses empty.
+
+A function can also change variables you created outside it. They keep the new value after the function has finished.
 
 <CodeTrace client:visible lang="en" checkpoint="calls" />
 
