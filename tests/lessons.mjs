@@ -86,7 +86,12 @@ const PLAY = {
       await page.getByLabel('Your selector').fill(s)
       await page.getByRole('button', { name: 'Next round' }).click()
     }
-    const box = widget(page, 'The box model').locator('input')
+    const model = widget(page, 'The box model')
+    for (const [part, says] of [['content', '100px wide'], ['padding', 'between the content and the border'], ['margin', 'doesn’t count']]) {
+      await model.locator(`[data-layer=${part}]`).hover({ position: { x: 3, y: 3 } })
+      await model.getByText(says).waitFor()
+    }
+    const box = model.locator('input')
     await slide(box.nth(0), 30)
     await slide(box.nth(1), 4)
     const css = (last) => `body { padding: 24px; background: lightblue; }\nli { margin: 10px; padding: 12px; background: white; }\nimportant { background: gold; }\n${last}`
