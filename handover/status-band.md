@@ -11,9 +11,6 @@ German title "Die Tonnentrommler", English "Bin Street Band". An animal band on 
 ## Left
 - Nothing required. Have someone listen to the mix on laptop and phone speakers.
 
-## Helper scripts (handover/band)
-- `node handover/band/build.mjs` writes starter/ and finished/ (de, en) from `tpl/` plus the mission solutions in project.ts. Edit the templates or project.ts, not the generated files.
-
 ## Known problems
 - The sound was only measured (levels, no clipping), nobody has listened to it yet.
 - On phones a grid step is about 17 px wide. Dragging helps.
