@@ -4,6 +4,7 @@ import { useDebounceFn } from '@vueuse/core'
 import type { Lang } from '~/lib/i18n'
 import { playgrounds } from '~/lib/playgrounds'
 import { friendlyError, type Code, type FileKey } from '~/lib/runner'
+import { checkHtml, type HtmlProblem } from '~/lib/htmlCheck'
 import { progress } from '~/lib/progress'
 import { useCheckpoint } from '~/lib/checkpoint'
 import { sound } from '~/lib/sound'
@@ -18,8 +19,8 @@ import PreviewFrame from './PreviewFrame.vue'
 const props = defineProps<{ lang: Lang; lesson: string; checkpoint: string; plainHint?: boolean }>()
 const { title, task, files, start, goals, hint } = playgrounds[props.lesson][props.lang]
 const t = {
-  de: { reset: 'Von vorn', done: 'Alle Aufgaben erledigt', goals: 'Aufgaben', hint: 'Tipp anzeigen', line: 'Zeile', preview: 'Vorschau' },
-  en: { reset: 'Start over', done: 'All tasks done', goals: 'Tasks', hint: 'Show a hint', line: 'Line', preview: 'Preview' },
+  de: { reset: 'Von vorn', done: 'Alle Aufgaben erledigt', fix: 'Fast geschafft. Behebe noch den Fehler im Code.', goals: 'Aufgaben', hint: 'Tipp anzeigen', line: 'Zeile', preview: 'Vorschau' },
+  en: { reset: 'Start over', done: 'All tasks done', fix: 'Almost there. Fix the mistake in your code.', goals: 'Tasks', hint: 'Show a hint', line: 'Line', preview: 'Preview' },
 }[props.lang]
 const NAMES = { html: 'index.html', css: 'style.css', js: 'script.js' }
 
@@ -33,6 +34,8 @@ if (saved) for (const f of files) code[f] = saved[f]
 const tab = ref<FileKey>(files[0])
 const passed = ref<boolean[]>(goals.map(() => false))
 const problem = ref('')
+const htmlProblem = ref<HtmlProblem | null>(null)
+const message = computed(() => problem.value || (htmlProblem.value ? `${t.line} ${htmlProblem.value.line}: ${htmlProblem.value.text}` : ''))
 const allPassed = computed(() => passed.value.every(Boolean))
 const preview = useTemplateRef('preview')
 /** Checks click buttons and change the page, so they run in a hidden copy and not in the student's preview. */
@@ -53,7 +56,11 @@ async function verify() {
   const results = await Promise.all(goals.map((g, i) => tester.value!.check(String(i), g.check)))
   if (results.filter(Boolean).length > passed.value.filter(Boolean).length) sound.good()
   passed.value = results
-  if (allPassed.value) complete()
+  if (allPassed.value && !htmlProblem.value) complete()
+}
+function onRun() {
+  problem.value = ''
+  htmlProblem.value = files.includes('html') ? checkHtml(code.html, props.lang) : null
 }
 function onProblem(text: string, line: number | null) {
   problem.value ||= (line ? `${t.line} ${line}: ` : '') + friendlyError(text, props.lang)
@@ -67,17 +74,17 @@ function onProblem(text: string, line: number | null) {
         <div class="flex gap-1 px-3 pt-2">
           <button v-for="f in files" :key="f" type="button" class="min-h-10 rounded-t-lg px-2 font-mono sm:px-3 text-sm text-white" :class="tab === f ? 'bg-white/15' : 'opacity-70'" :aria-pressed="tab === f" @click="tab = f">{{ NAMES[f] }}</button>
         </div>
-        <div class="h-80">
+        <div class="h-80 md:h-[28rem]">
           <template v-for="f in files" :key="f"><CodeEditor v-if="tab === f" v-model="code[f]" :lang="f" :label="NAMES[f]" @run="run" /></template>
         </div>
-        <p v-if="problem" class="bg-coral px-4 py-2.5" role="alert">{{ problem }}</p>
+        <p v-if="message" class="bg-coral px-4 py-2.5" role="alert">{{ message }}</p>
       </div>
-      <div class="relative min-h-72 overflow-hidden rounded-2xl bg-white">
-        <PreviewFrame ref="preview" class="h-full" :code="code" :lang="lang" :title="t.preview" @run="problem = ''" @problem="onProblem" />
+      <div class="relative min-h-96 overflow-hidden rounded-2xl bg-white">
+        <PreviewFrame ref="preview" class="absolute inset-0" :code="code" :lang="lang" :title="t.preview" @run="onRun" @problem="onProblem" />
         <div class="pointer-events-none absolute size-px overflow-hidden opacity-0" aria-hidden="true" inert><PreviewFrame ref="tester" :code="code" :lang="lang" title="" @ready="verify" /></div>
       </div>
     </div>
-    <h4 class="mt-5 font-display text-lg font-bold">{{ allPassed ? t.done : t.goals }}</h4>
+    <h4 class="mt-5 font-display text-lg font-bold">{{ !allPassed ? t.goals : htmlProblem ? t.fix : t.done }}</h4>
     <ul class="mt-2 grid gap-2">
       <li v-for="(g, i) in goals" :key="g.text" class="flex items-start gap-3">
         <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-sm font-bold transition-colors" :class="passed[i] ? 'animate-pop bg-leaf text-white' : 'bg-white'">{{ passed[i] ? '✓' : '' }}</span>
