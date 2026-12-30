@@ -89,6 +89,13 @@ const PLAY = {
     const box = widget(page, 'The box model').locator('input')
     await slide(box.nth(0), 30)
     await slide(box.nth(1), 4)
+    const css = (last) => `body { padding: 24px; background: lightblue; }\nli { margin: 10px; padding: 12px; background: white; }\nimportant { background: gold; }\n${last}`
+    await editor(page, null, () => css(''))
+    await page.getByText('style.css, Line 3: HTML has no element called “important”').waitFor()
+    await editor(page, null, () => css('button { border-radius: 20px; }').replace('important {', '.important {'))
+    await page.getByRole('button', { name: 'index.html' }).click()
+    await editor(page, null, (code) => code.replace('<li>', '<li class="important">'))
+    await wait(2500)
   },
   async layout(page) {
     const puzzle = widget(page, 'Flexbox puzzle')

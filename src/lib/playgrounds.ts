@@ -104,6 +104,33 @@ const VOTE_CHECKS = [
   `${CLICKS} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]`,
 ]
 
+const PACK_CSS = `body {
+  padding: 24px;
+  background: white;
+}
+
+li {
+  margin: 10px;
+}
+`
+const packHtml = (title: string, important: string, items: string[], button: string) => `<h1>${title}</h1>
+<ul>
+${items.map((s, i) => `  <li${i ? '' : ` class="${important}"`}>${s}</li>`).join('\n')}
+</ul>
+<button>${button}</button>
+`
+/** Checks what the page looks like, so any CSS that leads there counts. */
+const packChecks = (important: string) => {
+  const bg = "const bg = (e) => getComputedStyle(e).backgroundColor, clear = 'rgba(0, 0, 0, 0)';"
+  return [
+    `${bg} return ![clear, 'rgb(255, 255, 255)'].includes(bg(document.body))`,
+    `${bg} const all = [...document.querySelectorAll('li')]; return all.length > 0 && all.every((li) => { const s = getComputedStyle(li); return ['Top', 'Right', 'Bottom', 'Left'].every((d) => parseFloat(s['padding' + d]) >= 10) && ![clear, bg(document.body)].includes(bg(li)) })`,
+    `${bg} const list = document.querySelector('ul'); const [a, b] = ['${important}', ''].map((c) => { const li = document.createElement('li'); li.className = c; list.append(li); return li }); const ok = bg(a) !== bg(b) && bg(a) !== clear; a.remove(); b.remove(); return ok`,
+    `return document.querySelectorAll('li.${important}').length >= 2`,
+    `return parseFloat(getComputedStyle(document.querySelector('button')).borderTopLeftRadius) >= 8`,
+  ]
+}
+
 /** Keyed by lesson id. Lives here and not in the MDX, because MDX strips indentation from code strings. */
 export const playgrounds: Record<string, L<Playground>> = {
   html: {
@@ -132,6 +159,36 @@ export const playgrounds: Record<string, L<Playground>> = {
         { text: 'Turn “More about Hamburg” into a link with `<a>` and `href`.', check: TRIP_CHECKS[3]! },
       ],
       hint: 'A picture looks like this: `<img src="/img/city.svg" alt="City at night">`. For the list, write `<ul>` before the first activity and `</ul>` after the last one. Each activity goes between `<li>` and `</li>`. The link starts with `<a href="https://en.wikipedia.org/wiki/Hamburg">` and ends with `</a>`.',
+    },
+  },
+  css: {
+    de: {
+      title: 'Packliste für Hamburg',
+      task: 'Bisher sieht die Packliste noch ziemlich langweilig aus. Ändere die beiden vorhandenen Regeln und schreib danach eigene. Farben und Größen suchst du dir selbst aus.',
+      files: ['css', 'html'],
+      start: { html: packHtml('Packliste', 'wichtig', ['Gesundheitskarte', 'Regenjacke', 'Zahnbürste', 'Kopfhörer'], 'Alles eingepackt'), css: PACK_CSS },
+      goals: [
+        'Gib der Seite eine andere Hintergrundfarbe. Ändere dafür den Wert von `background` beim `body`.',
+        'Ergänze in der Regel für `li` eine Hintergrundfarbe und mindestens `10px` Innenabstand (`padding`).',
+        'Schreib eine Regel für die Klasse `wichtig`, damit wichtige Sachen eine andere Hintergrundfarbe haben.',
+        'Gib im HTML einem zweiten Eintrag die Klasse `wichtig`.',
+        'Schreib eine Regel für den `button` und runde seine Ecken mit mindestens `8px` ab (`border-radius`).',
+      ].map((text, i) => ({ text, check: packChecks('wichtig')[i]! })),
+      hint: 'Vor einen Klassennamen gehört im CSS ein Punkt. Eine neue Regel schreibst du unter die letzte schließende Klammer, zum Beispiel `.wichtig { background: gold; }`. Im HTML gibst du die Klasse ohne Punkt an, wie beim ersten Eintrag: `<li class="wichtig">`.',
+    },
+    en: {
+      title: 'Packing list for Hamburg',
+      task: 'The packing list looks pretty plain so far. Change the two rules that are already there, then write some of your own. You choose the colours and sizes.',
+      files: ['css', 'html'],
+      start: { html: packHtml('Packing list', 'important', ['Health insurance card', 'Rain jacket', 'Toothbrush', 'Headphones'], 'All packed'), css: PACK_CSS },
+      goals: [
+        'Give the page a different background colour. Change the value of `background` in the `body` rule.',
+        'Add a background colour and at least `10px` of `padding` to the `li` rule.',
+        'Write a rule for the class `important` to give important things a different background colour.',
+        'In the HTML, give a second item the class `important`.',
+        'Write a rule for the `button` and round its corners by at least `8px` (`border-radius`).',
+      ].map((text, i) => ({ text, check: packChecks('important')[i]! })),
+      hint: 'In CSS, a class name starts with a dot. Write a new rule below the last closing brace, for example `.important { background: gold; }`. In the HTML, leave out the dot, as in the first item: `<li class="important">`.',
     },
   },
   js: {

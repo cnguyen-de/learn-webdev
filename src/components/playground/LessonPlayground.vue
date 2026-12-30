@@ -4,7 +4,8 @@ import { useDebounceFn } from '@vueuse/core'
 import type { Lang } from '~/lib/i18n'
 import { playgrounds } from '~/lib/playgrounds'
 import { friendlyError, type Code, type FileKey } from '~/lib/runner'
-import { checkHtml, type HtmlProblem } from '~/lib/htmlCheck'
+import { checkHtml } from '~/lib/htmlCheck'
+import { checkCss } from '~/lib/cssCheck'
 import { progress } from '~/lib/progress'
 import { useCheckpoint } from '~/lib/checkpoint'
 import { sound } from '~/lib/sound'
@@ -34,8 +35,9 @@ if (saved) for (const f of files) code[f] = saved[f]
 const tab = ref<FileKey>(files[0])
 const passed = ref<boolean[]>(goals.map(() => false))
 const problem = ref('')
-const htmlProblem = ref<HtmlProblem | null>(null)
-const message = computed(() => problem.value || (htmlProblem.value ? `${t.line} ${htmlProblem.value.line}: ${htmlProblem.value.text}` : ''))
+/** The first mistake in the HTML or CSS. The browser would not report it. */
+const mistake = ref('')
+const message = computed(() => problem.value || mistake.value)
 const allPassed = computed(() => passed.value.every(Boolean))
 const preview = useTemplateRef('preview')
 /** Checks click buttons and change the page, so they run in a hidden copy and not in the student's preview. */
@@ -56,11 +58,18 @@ async function verify() {
   const results = await Promise.all(goals.map((g, i) => tester.value!.check(String(i), g.check)))
   if (results.filter(Boolean).length > passed.value.filter(Boolean).length) sound.good()
   passed.value = results
-  if (allPassed.value && !htmlProblem.value) complete()
+  if (allPassed.value && !mistake.value) complete()
+}
+function findMistake() {
+  for (const f of files) {
+    const found = f === 'html' ? checkHtml(code.html, props.lang) : f === 'css' ? checkCss(code.css, props.lang) : null
+    if (found) return `${files.length > 1 ? `${NAMES[f]}, ` : ''}${t.line} ${found.line}: ${found.text}`
+  }
+  return ''
 }
 function onRun() {
   problem.value = ''
-  htmlProblem.value = files.includes('html') ? checkHtml(code.html, props.lang) : null
+  mistake.value = findMistake()
 }
 function onProblem(text: string, line: number | null) {
   problem.value ||= (line ? `${t.line} ${line}: ` : '') + friendlyError(text, props.lang)
@@ -84,7 +93,7 @@ function onProblem(text: string, line: number | null) {
         <div class="pointer-events-none absolute size-px overflow-hidden opacity-0" aria-hidden="true" inert><PreviewFrame ref="tester" :code="code" :lang="lang" title="" @ready="verify" /></div>
       </div>
     </div>
-    <h4 class="mt-5 font-display text-lg font-bold">{{ !allPassed ? t.goals : htmlProblem ? t.fix : t.done }}</h4>
+    <h4 class="mt-5 font-display text-lg font-bold">{{ !allPassed ? t.goals : mistake ? t.fix : t.done }}</h4>
     <ul class="mt-2 grid gap-2">
       <li v-for="(g, i) in goals" :key="g.text" class="flex items-start gap-3">
         <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-sm font-bold transition-colors" :class="passed[i] ? 'animate-pop bg-leaf text-white' : 'bg-white'">{{ passed[i] ? '✓' : '' }}</span>
