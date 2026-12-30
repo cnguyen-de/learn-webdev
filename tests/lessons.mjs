@@ -12,13 +12,21 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const quiz = async (page) => {
   const box = page.locator('section[aria-label="Test yourself"]')
   await box.scrollIntoViewIfNeeded()
+  const go = { name: /Next question|Show result/ }
+  // Skip question 1 at first: the quiz has to come back to it.
+  await box.getByRole('button', { name: 'Question 2' }).click()
   for (let q = 0; q < 5; q++) {
     for (const option of await box.locator('.grid button').all()) {
       await option.click()
-      if (await box.getByRole('button', { name: /Next question|OK/ }).count()) break
+      if (await box.getByRole('button', go).count()) break
     }
-    await box.getByRole('button', { name: /Next question|OK/ }).click()
+    await box.getByRole('button', go).click()
   }
+  // Going back shows the answers given before.
+  await box.getByRole('button', { name: 'Question 3, solved' }).click()
+  await box.getByText('Correct.').waitFor()
+  await box.getByRole('button', go).click()
+  await box.getByText('right on the first try').waitFor()
 }
 const slide = (range, value) => range.fill(String(value))
 const editor = async (page, find, replace) => {
