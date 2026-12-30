@@ -1,0 +1,41 @@
+import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import NestingTree from '~/components/widgets/NestingTree.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+
+Der Server hat drei Arten von Dateien geschickt. Jede hat ihre eigene Aufgabe:
+
+- **HTML** legt fest, was auf der Seite steht und was es bedeutet.
+- **CSS** legt fest, wie es aussieht.
+- **JavaScript** legt fest, was passiert, wenn jemand etwas tut.
+
+HTML ist keine Programmiersprache. Es gibt keine Variablen und keine Schleifen, du beschreibst nur den Aufbau.
+
+## Tags geben Text eine Bedeutung
+
+Für den Browser ist Text zunächst nur Text. Mit **Tags** sagst du ihm, was eine Überschrift ist und was ein Button. Die meisten Tags bestehen aus einem öffnenden und einem schließenden Teil: `<p>` und `</p>`. Beide zusammen mit dem Inhalt nennt man **Element**.
+
+<TagSwitcher client:visible lang="de" />
+
+Manche Tags brauchen zusätzliche Angaben, die **Attribute**. Ein Link muss zum Beispiel wissen, wohin er führt:
+
+```html
+<a href="https://beats.example">Hör dir das an</a>
+```
+
+## Elemente liegen ineinander
+
+Elemente können andere Elemente enthalten. So entsteht ein Baum aus Eltern und Kindern. Die Einrückung ist dem Browser egal, aber du siehst damit sofort, was wo hineingehört. Was du zuletzt geöffnet hast, schließt du zuerst: `<p><strong>…</strong></p>`.
+
+<NestingTree client:visible lang="de" />
+
+## Bau deine eigene Seite
+
+Du schreibst echten Code, und die Vorschau aktualisiert sich, während du tippst.
+
+<LessonPlayground client:visible lang="de" lesson="html" checkpoint="page" />
+
+Hübsch ist das noch nicht. Darum kümmert sich CSS in der nächsten Lektion.
+
+<QuizCards client:visible lang="de" lesson="html" />

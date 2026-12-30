@@ -1,0 +1,41 @@
+import TagSwitcher from '~/components/widgets/TagSwitcher.vue'
+import NestingTree from '~/components/widgets/NestingTree.vue'
+import LessonPlayground from '~/components/playground/LessonPlayground.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+
+
+The server sent three kinds of files. Each has its own job:
+
+- **HTML** defines what is on the page and what it means.
+- **CSS** defines how it looks.
+- **JavaScript** defines what happens when someone does something.
+
+HTML is not a programming language. There are no variables and no loops, you only describe the structure.
+
+## Tags give text a meaning
+
+To the browser, text is just text at first. With **tags** you tell it what is a heading and what is a button. Most tags have an opening and a closing part: `<p>` and `</p>`. Both together with the content are called an **element**.
+
+<TagSwitcher client:visible lang="en" />
+
+Some tags need extra details, called **attributes**. A link, for example, has to know where it leads:
+
+```html
+<a href="https://beats.example">Listen to this</a>
+```
+
+## Elements go inside each other
+
+Elements can contain other elements. This creates a tree of parents and children. The browser does not care about indentation, but it lets you see at once what belongs where. Whatever you opened last, you close first: `<p><strong>…</strong></p>`.
+
+<NestingTree client:visible lang="en" />
+
+## Build your own page
+
+You write real code, and the preview updates while you type.
+
+<LessonPlayground client:visible lang="en" lesson="html" checkpoint="page" />
+
+It is not pretty yet. CSS takes care of that in the next lesson.
+
+<QuizCards client:visible lang="en" lesson="html" />
