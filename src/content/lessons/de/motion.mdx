@@ -1,0 +1,55 @@
+import FrameLab from '~/components/widgets/FrameLab.vue'
+import JumpLab from '~/components/widgets/JumpLab.vue'
+import HitboxLab from '~/components/widgets/HitboxLab.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+Kein Bildschirm zeigt echte Bewegung. Er zeigt viele Einzelbilder, sogenannte **Frames**, und in jedem ist die Figur ein kleines Stück weiter. Ab etwa 24 Bildern pro Sekunde setzt dein Gehirn daraus eine Bewegung zusammen.
+
+<FrameLab client:visible lang="de" />
+
+Spiele wiederholen dafür ständig dieselben Schritte: Eingaben lesen, Positionen berechnen, neu zeichnen. Das ist der **Game Loop**. In JavaScript sieht er so aus:
+
+```js
+function loop() {
+  x = x + tempo
+  figur.style.left = x + 'px'
+  requestAnimationFrame(loop)
+}
+loop()
+```
+
+`requestAnimationFrame` ruft die Funktion auf, sobald der Bildschirm für das nächste Bild bereit ist.
+
+## Springen: zwei Zeilen Physik
+
+Beim Absprung bekommt die Figur eine Geschwindigkeit nach oben. Die Schwerkraft zieht in jedem Frame einen festen Betrag davon ab. Irgendwann ist die Geschwindigkeit negativ, und die Figur fällt. Das Ergebnis ist eine Parabel, die du vielleicht aus Mathe kennst.
+
+<JumpLab client:visible lang="de" />
+
+## Kollisionen
+
+Ein Spiel „sieht“ nicht, ob sich zwei Figuren berühren. Es vergleicht nur Zahlen. Um jede Figur liegt ein unsichtbares Rechteck, die **Hitbox**. Überlappen sich zwei davon, ist es ein Treffer.
+
+<HitboxLab client:visible lang="de" />
+
+<FuchsiTip>**„Der hat mich nie im Leben getroffen!“** Dann war die Hitbox wahrscheinlich größer als die Figur. Viele Spiele machen gefährliche Hitboxen absichtlich etwas kleiner, damit es sich fair anfühlt.</FuchsiTip>
+
+## Ohne Game Loop: Animation mit CSS
+
+Für einfache, sich wiederholende Bewegungen brauchst du kein JavaScript. Mit `@keyframes` beschreibst du eine Bewegung, mit `animation` startest du sie:
+
+```css
+@keyframes huepfen {
+  50% { transform: translateY(-14px); }
+}
+
+.playing .player {
+  animation: huepfen 0.5s infinite;
+}
+```
+
+Bei 50 % der Zeit ist das Element 14 Pixel weiter oben, am Ende wieder unten. Und das nur, solange ein Element außen herum die Klasse `playing` hat. Genau das brauchst du gleich im Projekt.
+
+<QuizCards client:visible lang="de" lesson="motion" />

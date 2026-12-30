@@ -1,0 +1,55 @@
+import FrameLab from '~/components/widgets/FrameLab.vue'
+import JumpLab from '~/components/widgets/JumpLab.vue'
+import HitboxLab from '~/components/widgets/HitboxLab.vue'
+import QuizCards from '~/components/widgets/QuizCards.vue'
+import FuchsiTip from '~/components/ui/FuchsiTip.vue'
+
+
+No screen shows real movement. It shows many single pictures, called **frames**, and in each one the character is a little further along. From about 24 frames per second, your brain turns them into movement.
+
+<FrameLab client:visible lang="en" />
+
+To do this, games keep repeating the same steps: read input, calculate positions, draw again. This is the **game loop**. In JavaScript it looks like this:
+
+```js
+function loop() {
+  x = x + speed
+  player.style.left = x + 'px'
+  requestAnimationFrame(loop)
+}
+loop()
+```
+
+`requestAnimationFrame` calls the function as soon as the screen is ready for the next frame.
+
+## Jumping: two lines of physics
+
+At take-off the character gets an upward speed. In every frame, gravity subtracts a fixed amount from it. At some point the speed is negative and the character falls. The result is a parabola, which you may know from maths.
+
+<JumpLab client:visible lang="en" />
+
+## Collisions
+
+A game does not “see” whether two characters touch. It only compares numbers. Around every character lies an invisible rectangle, the **hitbox**. If two of them overlap, it is a hit.
+
+<HitboxLab client:visible lang="en" />
+
+<FuchsiTip>**“That never hit me!”** Then the hitbox was probably bigger than the character. Many games make dangerous hitboxes a bit smaller on purpose, so that it feels fair.</FuchsiTip>
+
+## Without a game loop: animation with CSS
+
+For simple, repeating movements you do not need JavaScript. With `@keyframes` you describe a movement, with `animation` you start it:
+
+```css
+@keyframes hop {
+  50% { transform: translateY(-14px); }
+}
+
+.playing .player {
+  animation: hop 0.5s infinite;
+}
+```
+
+At 50% of the time the element is 14 pixels higher, at the end it is back down. And only while an element around it has the class `playing`. You will need exactly this in the project.
+
+<QuizCards client:visible lang="en" lesson="motion" />
