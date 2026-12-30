@@ -8,10 +8,10 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('html', 'tags')
 const t = {
-  de: { title: 'Ein Text, fünf Tags', task: 'Wähle ein Tag. Der Text bleibt gleich, aber der Browser behandelt ihn anders. Probier alle fünf.', text: 'Konzert am Freitag', browser: 'Browser', code: 'HTML',
-    tags: { h1: 'Die Hauptüberschrift. Suchmaschinen lesen sie, um zu verstehen, worum es auf der Seite geht.', p: 'Ein Absatz (paragraph) mit normalem Text.', button: 'Etwas zum Drücken. Funktioniert automatisch auch mit der Tastatur.', li: 'Ein Eintrag in einer Liste (list item). Er gehört immer in ein ul oder ol.', strong: 'Wichtiger Text. Der Browser zeigt ihn fett, Vorleseprogramme können ihn betonen.' } },
-  en: { title: 'One text, five tags', task: 'Pick a tag. The text stays the same, but the browser treats it differently. Try all five.', text: 'Concert on Friday', browser: 'Browser', code: 'HTML',
-    tags: { h1: 'The main heading. Search engines read it to understand what the page is about.', p: 'A paragraph of normal text.', button: 'Something to press. It works with the keyboard automatically, too.', li: 'An entry in a list (list item). It always belongs inside a ul or ol.', strong: 'Important text. The browser shows it in bold, screen readers can stress it.' } },
+  de: { title: 'Ein Text, fünf Tags', task: 'Probier alle fünf Tags aus und schau, wie der Browser denselben Text jeweils darstellt.', text: 'Konzert am Freitag', browser: 'Browser', code: 'HTML',
+    tags: { h1: 'An der Hauptüberschrift erkennen Suchmaschinen, worum es auf der Seite geht.', p: 'Ein Absatz (paragraph) mit normalem Text.', button: 'Einen Button kannst du auch mit der Tastatur bedienen.', li: 'Ein Listeneintrag (list item) gehört in eine Liste, zum Beispiel ul oder ol.', strong: 'Der Browser zeigt wichtigen Text meist fett an. Vorleseprogramme können ihn betonen.' } },
+  en: { title: 'The same text, five tags', task: 'Try all five tags to see how the browser displays the same text each time.', text: 'Concert on Friday', browser: 'Browser', code: 'HTML',
+    tags: { h1: 'The main heading. Search engines read it to understand what the page is about.', p: 'A paragraph of normal text.', button: 'A button you can click or press with the keyboard.', li: 'A list item goes inside a ul or an ol.', strong: 'The browser usually shows important text in bold. Screen readers can emphasise it too.' } },
 }[props.lang]
 type Tag = keyof typeof t.tags
 const TAGS = Object.keys(t.tags) as Tag[]

@@ -5,7 +5,7 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Ohne CSS sieht jede Webseite aus wie ein Textdokument von 1995. Farben, Abstände, Schriften und Animationen kommen alle aus **CSS**.
+Mit **CSS** legst du fest, welche Farben und Schriften deine Seite hat und wie viel Platz zwischen den Elementen bleibt. Auch Animationen kannst du mit CSS machen.
 
 ## So ist eine Regel aufgebaut
 
@@ -16,9 +16,9 @@ Ohne CSS sieht jede Webseite aus wie ein Textdokument von 1995. Farben, Abständ
 }
 ```
 
-Vor der Klammer steht der **Selektor**: Für welche Elemente gilt die Regel? In der Klammer stehen Paare aus **Eigenschaft** und **Wert**, getrennt durch einen Doppelpunkt und beendet mit einem Strichpunkt.
+Der **Selektor** vor der ersten geschweiften Klammer bestimmt, für welche Elemente die Regel gilt. Zwischen den Klammern schreibst du jeweils eine **Eigenschaft** und ihren **Wert**. Dazwischen steht ein Doppelpunkt, am Ende ein Semikolon.
 
-Farben schreibst du als Name (`tomato`) oder als Hex-Code (`#ff6347`), mit je zwei Stellen für Rot, Grün und Blau.
+Für Farben kannst du einen Namen (`tomato`) oder einen Hex-Code (`#ff6347`) angeben. Im Hex-Code stehen jeweils zwei Stellen für Rot, Grün und Blau.
 
 <StyleLab client:visible lang="de" />
 
@@ -26,20 +26,20 @@ Farben schreibst du als Name (`tomato`) oder als Hex-Code (`#ff6347`), mit je zw
 
 Mit Selektoren wählst du genau die Elemente aus, die du verändern willst. In JavaScript benutzt du später dieselbe Schreibweise.
 
-- `li` trifft alle Elemente mit diesem Tag.
-- `.neu` trifft alle Elemente mit `class="neu"`.
-- `#hit` trifft das eine Element mit `id="hit"`.
+- `li` wählt alle Elemente mit diesem Tag aus.
+- `.neu` wählt alle Elemente mit `class="neu"` aus.
+- `#hit` wählt das Element mit `id="hit"` aus.
 
-Eine Klasse darfst du beliebig oft vergeben, eine ID nur einmal pro Seite. Ein Element kann auch mehrere Klassen haben, getrennt durch Leerzeichen: `class="song neu"`.
+Eine Klasse darfst du beliebig oft vergeben, eine ID nur einmal pro Seite. Hat ein Element mehrere Klassen, trennst du sie mit Leerzeichen, wie in `class="song neu"`.
 
 <SelectorLab client:visible lang="de" />
 
 ## Das Box-Modell
 
-Für den Browser ist jedes Element ein Rechteck, auch ein runder Button. Von innen nach außen besteht es aus Inhalt, `padding`, `border` und `margin`. Die Hintergrundfarbe füllt Inhalt und `padding`, der `margin` bleibt immer durchsichtig.
+Für den Browser ist jedes Element ein Rechteck, auch ein runder Button. Von innen nach außen besteht es aus Inhalt, `padding`, `border` und `margin`. Die Hintergrundfarbe ist auch im Bereich des `padding` zu sehen. Der Außenabstand (`margin`) bleibt durchsichtig.
 
 <BoxModel client:visible lang="de" />
 
-<FuchsiTip>**Profis rechnen das selten aus.** Mit `box-sizing: border-box` zählen `padding` und `border` zur angegebenen Breite dazu. Fast jede moderne Seite stellt das als Erstes ein.</FuchsiTip>
+<FuchsiTip>**Du kannst die Breite auch von Rand zu Rand angeben.** Mit `box-sizing: border-box` sind `padding` und `border` in der angegebenen Breite schon enthalten. Auf vielen Webseiten gilt diese Einstellung für alle Elemente.</FuchsiTip>
 
 <QuizCards client:visible lang="de" lesson="css" />

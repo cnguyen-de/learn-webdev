@@ -33,7 +33,7 @@ for (const bad of ['hello', code.slice(0, 40)]) {
 assert.deepEqual((await saved(b))?.lessons ?? {}, {}, 'a broken code must not change anything')
 await b.getByRole('textbox').fill(`  ${code.slice(0, 30)}\n${code.slice(30)} `)
 await b.getByRole('button', { name: 'Check code' }).click()
-await b.getByText('Steps: 2, missions: 1').waitFor()
+await b.getByText('Completed steps: 2. Completed missions: 1.').waitFor()
 await b.getByRole('button', { name: 'Yes, replace it' }).click()
 await b.waitForTimeout(1200)
 assert.deepEqual(await saved(b), state)

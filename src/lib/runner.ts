@@ -108,22 +108,22 @@ ${safeJs(code.js)}
 
 const ERRORS = {
   de: {
-    endless: 'Diese Schleife hört nie auf! Prüfe, ob sich darin etwas ändert, damit sie enden kann.',
-    unknown: (name: string) => `Ich kenne „${name}“ nicht. Ist es genau so geschrieben wie dort, wo du es erstellt hast?`,
-    missing: 'Du benutzt etwas, das es nicht gibt. Oft hat querySelector nichts gefunden. Prüfe den Namen und das # oder den Punkt.',
-    notFunction: (name: string) => `„${name}“ ist keine Funktion. Prüfe die Schreibweise: Groß und klein ist wichtig!`,
-    constant: 'Ein const darf sich nicht ändern. Nimm let, wenn sich der Wert ändern soll.',
-    quote: 'Hier fehlt wahrscheinlich ein Anführungszeichen. Text braucht vorne und hinten eins.',
-    bracket: 'Hier stimmt etwas nicht. Fehlt eine Klammer ) oder } oder ein Anführungszeichen, in dieser Zeile oder kurz davor?',
+    endless: 'Die Schleife läuft zu lange. Prüfe, ob sich in der Schleife etwas ändert, sodass sie irgendwann endet.',
+    unknown: (name: string) => `Der Name „${name}“ ist hier unbekannt. Prüfe, ob du ihn überall gleich geschrieben hast.`,
+    missing: 'Hier fehlt ein Wert. Das passiert oft, wenn querySelector kein Element findet. Prüfe den Namen und ob davor ein # oder ein Punkt stehen muss.',
+    notFunction: (name: string) => `„${name}“ ist keine Funktion. Achte auf die Groß- und Kleinschreibung.`,
+    constant: 'Einer mit const angelegten Variablen kannst du keinen neuen Wert zuweisen. Verwende dafür let.',
+    quote: 'Hier fehlt wahrscheinlich ein Anführungszeichen am Anfang oder Ende eines Textes.',
+    bracket: 'Prüfe diese Zeile und die Zeilen davor. Vielleicht fehlt eine Klammer, also ) oder }, oder ein Anführungszeichen.',
   },
   en: {
-    endless: 'This loop never stops! Check that something inside it changes, so it can end.',
-    unknown: (name: string) => `I don't know what “${name}” is. Is it spelled exactly like where you created it?`,
-    missing: 'You used something that does not exist. Often this means querySelector found nothing. Check the name, and the # or the dot.',
-    notFunction: (name: string) => `“${name}” is not a function. Check the spelling: capital letters count!`,
-    constant: 'You tried to change a const. Use let if the value should change.',
-    quote: 'A quote mark is probably missing. Text needs one at both ends.',
-    bracket: 'Something is off here. Is a bracket ) or } or a quote mark missing, on this line or just above?',
+    endless: 'This loop is taking too long. Check that something changes inside it so the loop can end.',
+    unknown: (name: string) => `“${name}” isn’t defined. Check that you’ve spelt it the same way everywhere.`,
+    missing: 'Your code tried to use something it couldn’t find. If you used querySelector, check the name and whether you need a # or a dot.',
+    notFunction: (name: string) => `“${name}” isn’t a function. Check the spelling, including capital letters.`,
+    constant: 'You tried to give a const a new value. Use let if the value needs to change.',
+    quote: 'You might be missing a quotation mark. Check both ends of the text.',
+    bracket: 'Check this line and the one above for a missing closing parenthesis ), brace } or quotation mark.',
   },
 }
 

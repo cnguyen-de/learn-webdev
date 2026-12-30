@@ -12,8 +12,8 @@ const props = defineProps<{ lang: Lang; lesson: string }>()
 const questions = quizzes[props.lesson][props.lang]
 
 const t = {
-  de: { title: 'Teste dich', next: 'Nächste Frage', again: 'Nochmal', right: 'Richtig.', wrong: 'Das stimmt nicht. Versuch eine andere Antwort.', score: (n: number, all: number) => (n === all ? `Alle ${all} beim ersten Versuch richtig.` : `${n} von ${all} beim ersten Versuch richtig.`), count: 'Frage' },
-  en: { title: 'Test yourself', next: 'Next question', again: 'Again', right: 'Correct.', wrong: 'Not correct. Try another answer.', score: (n: number, all: number) => (n === all ? `All ${all} right on the first try.` : `${n} of ${all} right on the first try.`), count: 'Question' },
+  de: { title: 'Teste dich', next: 'Nächste Frage', again: 'Nochmal', right: 'Richtig.', wrong: 'Das stimmt leider nicht. Probier eine andere Antwort.', score: (n: number, all: number) => (n === all ? `Alle ${all} beim ersten Versuch richtig.` : `${n} von ${all} beim ersten Versuch richtig.`), count: 'Frage' },
+  en: { title: 'Test yourself', next: 'Next question', again: 'Again', right: 'Correct.', wrong: 'That’s not right. Try another answer.', score: (n: number, all: number) => (n === all ? `All ${all} right on the first try.` : `${n} of ${all} right on the first try.`), count: 'Question' },
 }[props.lang]
 
 const { done, complete } = useCheckpoint(props.lesson, 'quiz')

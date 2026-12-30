@@ -4,38 +4,38 @@ import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 
 
-The server sent three kinds of files. Each has its own job:
+The server sent three kinds of files to your browser.
 
-- **HTML** defines what is on the page and what it means.
-- **CSS** defines how it looks.
-- **JavaScript** defines what happens when someone does something.
+- **HTML** describes what’s on the page and what it means.
+- **CSS** controls how the page looks.
+- **JavaScript** lets the page respond to what you do.
 
-HTML is not a programming language. There are no variables and no loops, you only describe the structure.
+HTML is a markup language. You use it to describe the structure of a page, so you won’t be writing loops or using variables like you would in a programming language.
 
-## Tags give text a meaning
+## What tags tell the browser
 
-To the browser, text is just text at first. With **tags** you tell it what is a heading and what is a button. Usually you need two of them, an opening `<p>` and a closing `</p>`. Both tags together with the content are called an **element**.
+You use **tags** to tell the browser which text is a heading, for example, and which text goes on a button. Most tags come in pairs. A paragraph starts with `<p>` and ends with `</p>`. The two tags and everything between them make up an **element**.
 
 <TagSwitcher client:visible lang="en" />
 
-Some tags need extra details, called **attributes**. A link, for example, has to know where it leads:
+You can add extra details called **attributes** to a tag. For example, a link needs an address to go to.
 
 ```html
 <a href="https://beats.example">Listen to this</a>
 ```
 
-## Elements go inside each other
+## Nesting elements
 
-Elements can contain other elements. This creates a tree of parents and children. The browser does not care about indentation, but it lets you see at once what belongs where. Whatever you opened last, you close first: `<p><strong>…</strong></p>`.
+When you put one element inside another, the outer element is the parent and the inner one is its child. Together, the elements form a tree. The browser doesn’t need indentation to work out the structure, but it helps you see what goes where. Close the tag you opened last first, as in `<p><strong>…</strong></p>`.
 
 <NestingTree client:visible lang="en" />
 
 ## Build your own page
 
-You write real code, and the preview updates while you type.
+The preview updates as you type your HTML.
 
 <LessonPlayground client:visible lang="en" lesson="html" checkpoint="page" />
 
-It is not pretty yet. CSS takes care of that in the next lesson.
+In the next lesson, you’ll use CSS to change how your page looks.
 
 <QuizCards client:visible lang="en" lesson="html" />

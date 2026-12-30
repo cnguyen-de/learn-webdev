@@ -4,39 +4,39 @@ import UrlParts from '~/components/widgets/UrlParts.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 
 
-You type an address, press Enter, and the page is there. In between lies about a tenth of a second in which a surprising amount happens.
+When you type an address and press Enter, your browser has a few things to do before it can show you the page.
 
-A website is made of files. They are stored on another computer, the **server**. It runs around the clock and waits for requests. Your browser has to find it, open a connection and fetch the files.
+The files that make up a website are stored on another computer called a **server**. It runs around the clock, waiting for requests. Your browser needs to find the server and connect to it to get the files.
 
 <SiteJourney client:visible lang="en" />
 
-This timeline really exists: on a computer, press F12, open the “Network” tab and reload a page. You will see every single file and how long it took.
+You can see a timeline like this in your browser. On a computer, press F12, open the “Network” tab and reload the page. You’ll see which files the browser requested and how long each one took to load.
 
-## DNS: from name to number
+## How DNS finds an IP address
 
-Every server can be reached through an **IP address**, for example `203.0.113.7`. Nobody wants to memorise that, so there are domains like `beats.example`. **DNS** (Domain Name System) translates between the two.
+Your browser uses an **IP address** like `203.0.113.7` to reach a server. A domain name like `beats.example` is easier to remember. Your browser uses **DNS** (Domain Name System) to look up the IP address for that name.
 
-Answers are stored for a while in a so-called **cache**. That is why the second visit is faster.
+Your browser keeps the answer in a **cache** for a while. If you visit the site again while the answer is still there, the browser can skip the DNS lookup.
 
 <DnsTerminal client:visible lang="en" />
 
-## What is inside a URL
+## The parts of a URL
 
 The full address of a page is called a **URL**. Each part tells the browser something different.
 
 <UrlParts client:visible lang="en" />
 
-## Status codes: what the server answers
+## What status codes mean
 
-Every response starts with a three-digit number, the **status code**. The first digit already tells you what it is about:
+Every HTTP response has a three-digit **status code**. The first digit tells you which kind of response you got.
 
-- <a href="https://http.cat/200" target="_blank" rel="noreferrer">`200`</a>: All good, here is the page.
-- <a href="https://http.cat/301" target="_blank" rel="noreferrer">`301`</a>: The page has moved, the browser goes to the new address automatically.
-- <a href="https://http.cat/404" target="_blank" rel="noreferrer">`404`</a>: The server is there, but there is nothing at this path.
-- <a href="https://http.cat/500" target="_blank" rel="noreferrer">`500`</a>: Something went wrong in the program on the server.
+- <a href="https://http.cat/200" target="_blank" rel="noreferrer">`200`</a>: The request worked. Here’s the page.
+- <a href="https://http.cat/301" target="_blank" rel="noreferrer">`301`</a>: The page has moved. Your browser goes to the new address automatically.
+- <a href="https://http.cat/404" target="_blank" rel="noreferrer">`404`</a>: The server couldn’t find the page at this address.
+- <a href="https://http.cat/500" target="_blank" rel="noreferrer">`500`</a>: Something went wrong while the server was handling the request.
 
-So codes starting with 4 mean that something is wrong with the request. Codes starting with 5 mean that the server has a problem. But if the browser finds no server at all, you do not get a status code, only an error message from the browser itself.
+Codes starting with 4 point to a problem with the request, while codes starting with 5 point to a problem on the server. If your browser can’t reach a server at all, there’s no response to get a status code from. You’ll see an error message from the browser instead.
 
-Try it: open this page in a new tab and add `/nothing-here` to the address. You can find all the other codes on <a href="https://http.cat/" target="_blank" rel="noreferrer">http.cat</a>, each with a matching cat photo. Tap a code above to see its cat.
+Open this page in a new tab and add `/nothing-here` to the address. You can look up more status codes on <a href="https://http.cat/" target="_blank" rel="noreferrer">http.cat</a>. Tap any of the codes above to see the matching cat photo.
 
 <QuizCards client:visible lang="en" lesson="journey" />

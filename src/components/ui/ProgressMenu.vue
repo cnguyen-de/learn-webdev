@@ -9,16 +9,16 @@ import BaseButton from './BaseButton.vue'
 const props = defineProps<{ lang: Lang }>()
 const t = {
   de: {
-    open: 'Spielstand', title: 'Dein Spielstand', auto: 'Alles wird automatisch in diesem Browser gespeichert. Nur hier, nirgendwo sonst.',
-    out: 'Mitnehmen', outText: 'Kopiere deinen Spielstand als Code. Schick ihn dir selbst und füge ihn auf einem anderen Gerät ein.', copy: 'Code kopieren', copied: 'Kopiert!', manual: 'Kopieren hat nicht geklappt. Markiere den Code und kopiere ihn selbst:',
-    in: 'Einfügen', inText: 'Füge hier den Code von einem anderen Gerät ein.', load: 'Code prüfen', bad: 'Das ist kein vollständiger Code. Hast du alles kopiert, von WWW1 bis zum Ende?',
-    found: (n: number, m: number) => `Gefunden! Schritte: ${n}, Missionen: ${m}. Dein Spielstand hier wird damit ersetzt.`, replace: 'Ja, ersetzen', cancel: 'Abbrechen', close: 'Schließen', soundOn: 'Ton ist an', soundOff: 'Ton ist aus',
+    open: 'Spielstand', title: 'Dein Spielstand', auto: 'Dein Spielstand wird automatisch gespeichert und bleibt in diesem Browser.',
+    out: 'Mitnehmen', outText: 'Kopier den Code für deinen Spielstand und schick ihn dir selbst. Auf einem anderen Gerät kannst du ihn dann einfügen.', copy: 'Code kopieren', copied: 'Kopiert!', manual: 'Das automatische Kopieren hat nicht geklappt. Markier den Code und kopier ihn selbst.',
+    in: 'Einfügen', inText: 'Füge hier den Code von einem anderen Gerät ein.', load: 'Code prüfen', bad: 'Der Code ist unvollständig. Kopier alles von WWW1 bis zum Ende.',
+    found: (n: number, m: number) => `Erledigte Schritte: ${n}, abgeschlossene Missionen: ${m}. Möchtest du deinen bisherigen Spielstand durch diesen ersetzen?`, replace: 'Ja, ersetzen', cancel: 'Abbrechen', close: 'Schließen', soundOn: 'Ton ist an', soundOff: 'Ton ist aus',
   },
   en: {
-    open: 'Progress', title: 'Your progress', auto: 'Everything is saved in this browser automatically. Only here, nowhere else.',
-    out: 'Take it with you', outText: 'Copy your progress as a code. Send it to yourself and paste it on another device.', copy: 'Copy code', copied: 'Copied!', manual: 'Copying did not work. Select the code and copy it yourself:',
-    in: 'Paste it here', inText: 'Paste the code from another device.', load: 'Check code', bad: 'That is not a complete code. Did you copy everything, from WWW1 to the end?',
-    found: (n: number, m: number) => `Found it! Steps: ${n}, missions: ${m}. This replaces your progress here.`, replace: 'Yes, replace it', cancel: 'Cancel', close: 'Close', soundOn: 'Sound is on', soundOff: 'Sound is off',
+    open: 'Progress', title: 'Your progress', auto: 'Your progress is saved automatically in this browser only.',
+    out: 'Use another device', outText: 'Copy the code for your progress, send it to yourself and paste it on your other device.', copy: 'Copy code', copied: 'Copied!', manual: 'Couldn’t copy the code automatically. Select it below and copy it.',
+    in: 'Load progress', inText: 'Paste the code from another device.', load: 'Check code', bad: 'The code looks incomplete. Check that you copied everything from WWW1 to the end.',
+    found: (n: number, m: number) => `Completed steps: ${n}. Completed missions: ${m}. Loading this code will replace your progress in this browser.`, replace: 'Yes, replace it', cancel: 'Cancel', close: 'Close', soundOn: 'Sound is on', soundOff: 'Sound is off',
   },
 }[props.lang]
 

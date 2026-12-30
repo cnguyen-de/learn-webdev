@@ -10,12 +10,12 @@ const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('js', 'events')
 const t = {
   de: {
-    title: 'Event und Funktion verbinden', task: 'Wähle ein Event und eine Funktion. Löse das Event dann am Pad aus. Probier drei Kombinationen.', when: 'Event', then: 'Funktion', count: (n: number) => (n < 3 ? `${n} von 3 Kombinationen ausprobiert` : 'Drei Kombinationen ausprobiert.'), pad: 'Pad. Löse hier dein Event aus.',
+    title: 'Event und Funktion verbinden', task: 'Wähle ein Event und eine Funktion aus und löse das Event am Pad aus. Probier drei verschiedene Kombinationen.', when: 'Event', then: 'Funktion', count: (n: number) => (n < 3 ? `${n} von 3 Kombinationen ausprobiert` : 'Drei Kombinationen ausprobiert.'), pad: 'Pad zum Auslösen des Events',
     events: { click: 'click: Klick oder Tippen', dblclick: 'dblclick: Doppelklick', keydown: 'keydown: Taste gedrückt' }, tricks: { playKick: 'playKick: Bassdrum', playClap: 'playClap: Klatschen', turn: 'turn: drehen', paint: 'paint: Farbe wechseln' },
   },
   en: {
-    title: 'Connect an event to a function', task: 'Pick an event and a function. Then trigger the event on the pad. Try three combinations.', when: 'Event', then: 'Function', count: (n: number) => (n < 3 ? `${n} of 3 combinations tried` : 'Three combinations tried.'), pad: 'Pad. Trigger your event here.',
-    events: { click: 'click: click or tap', dblclick: 'dblclick: double click', keydown: 'keydown: key pressed' }, tricks: { playKick: 'playKick: bass drum', playClap: 'playClap: clap', turn: 'turn: rotate', paint: 'paint: change colour' },
+    title: 'Connect an event to a function', task: 'Pick an event and a function, then trigger the event on the pad. Try three different combinations.', when: 'Event', then: 'Function', count: (n: number) => (n < 3 ? `${n} of 3 combinations tried` : 'You’ve tried three combinations.'), pad: 'Pad. Trigger your event here.',
+    events: { click: 'click: click or tap', dblclick: 'dblclick: double-click', keydown: 'keydown: key pressed' }, tricks: { playKick: 'playKick: bass drum', playClap: 'playClap: clap', turn: 'turn: rotate', paint: 'paint: change colour' },
   },
 }[props.lang]
 type EventName = keyof typeof t.events

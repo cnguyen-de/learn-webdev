@@ -15,12 +15,12 @@ const props = defineProps<{ project: Project }>()
 const { lang } = props.project
 const t = {
   de: {
-    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Noch nicht ganz! Lies die Schritte nochmal oder hol dir einen Tipp.', yes: 'Mission geschafft!', next: 'Nächste Mission', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
-    page: 'Deine Seite', run: 'Änderungen starten', restart: 'Neu starten', stale: 'Du hast etwas geändert. Drück auf Start!', editor: 'Code-Editor', line: 'Zeile', show: 'Zeig mir', copied: 'Kopiert! Speichere es als index.html', copy: 'Mein Projekt als Datei kopieren', sure: 'Sicher? Nochmal drücken', reset: 'Von vorn anfangen', ideas: 'Jetzt mach es zu deinem', yours: 'deine Version', where: 'Hier arbeitest du:',
+    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Lies die Schritte noch mal durch oder lass dir einen Tipp anzeigen.', yes: 'Mission geschafft!', next: 'Nächste Mission', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
+    page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Von vorn anfangen', ideas: 'Ideen für deine Version', yours: 'deine Version', where: 'Hier arbeitest du:',
   },
   en: {
-    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Not quite! Read the steps again, or take a hint.', yes: 'Mission complete!', next: 'Next mission', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
-    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'You changed something. Press run!', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Sure? Press again', reset: 'Start over', ideas: 'Now make it yours', yours: 'your version', where: 'You work in:',
+    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Check the steps again or try a hint.', yes: 'Mission complete!', next: 'Next mission', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
+    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Start over', ideas: 'Ideas to try next', yours: 'your version', where: 'Edit',
   },
 }[lang]
 // German and English starters differ in their texts, so each keeps its own code.

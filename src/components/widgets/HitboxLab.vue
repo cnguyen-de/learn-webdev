@@ -7,8 +7,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('motion', 'hitbox')
 const t = {
-  de: { title: 'Kollision prüfen', task: 'Zieh den Spieler (Finger, Maus oder Pfeiltasten) zur Kiste. Dabei laufen vier Vergleiche mit. Die meisten 2D-Spiele prüfen Treffer genau so.', yes: 'true', no: 'false', hit: 'Kollision', miss: 'Keine Kollision', drag: 'Spieler, verschiebbar mit Pfeiltasten', names: ['spieler', 'kiste', 'links', 'rechts', 'oben', 'unten'] },
-  en: { title: 'Checking for collisions', task: 'Drag the player (finger, mouse or arrow keys) to the crate. Four comparisons run along. Most 2D games check for hits exactly like this.', yes: 'true', no: 'false', hit: 'Collision', miss: 'No collision', drag: 'Player, move it with the arrow keys', names: ['player', 'crate', 'left', 'right', 'top', 'bottom'] },
+  de: { title: 'Kollision prüfen', task: 'Beweg die Figur mit dem Finger, der Maus oder den Pfeiltasten zur Kiste. Beobachte die vier Vergleiche, mit denen auch viele 2D-Spiele Treffer erkennen.', yes: 'true', no: 'false', hit: 'Kollision', miss: 'Keine Kollision', drag: 'Spielfigur, mit Pfeiltasten verschiebbar', names: ['spieler', 'kiste', 'links', 'rechts', 'oben', 'unten'] },
+  en: { title: 'Checking for collisions', task: 'Move the player to the crate with your finger, mouse or arrow keys. Watch the four comparisons change as you move. Many 2D games check for collisions this way.', yes: 'true', no: 'false', hit: 'Collision', miss: 'No collision', drag: 'Move the player with the arrow keys', names: ['player', 'crate', 'left', 'right', 'top', 'bottom'] },
 }[props.lang]
 
 const W = 72 // player box, px

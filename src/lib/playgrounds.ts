@@ -66,7 +66,7 @@ export const playgrounds: Record<string, L<Playground>> = {
   html: {
     de: {
       title: 'Deine eigene Link-Seite',
-      task: 'So eine Seite steht oft im Profil bei Instagram oder TikTok. Hier baust du sie selbst.',
+      task: 'In Instagram- oder TikTok-Profilen findest du oft einen Link zu so einer Seite. Hier erstellst du deine eigene.',
       files: ['html'],
       start: {
         html: `<h1>Dein Name</h1>
@@ -80,14 +80,14 @@ export const playgrounds: Record<string, L<Playground>> = {
       },
       goals: [
         { text: 'Ersetze den Text im `h1` durch deinen Namen oder einen Nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Dein Name'" },
-        { text: 'Bring die Liste auf mindestens drei Links. Jeder steckt in einem eigenen `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
-        { text: 'Ergänze unter der Liste eine `<section>` mit einer `<h2>` und einem `<p>` darin.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
+        { text: 'Ergänze die Liste, bis sie mindestens drei Links enthält. Setz jeden Link in ein eigenes `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
+        { text: 'Füg unter der Liste eine `<section>` mit einer Überschrift `<h2>` und einem Absatz `<p>` ein.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
       ],
-      hint: 'Kopiere die ganze Zeile von `<li>` bis `</li>` und ändere dann `href` und Text. Bei der `<section>` kommen `<h2>…</h2>` und `<p>…</p>` zwischen `<section>` und `</section>`.',
+      hint: 'Kopier die ganze Zeile von `<li>` bis `</li>` und ändere den Wert von `href` und den Linktext. Für die `<section>` schreibst du `<h2>…</h2>` und `<p>…</p>` zwischen `<section>` und `</section>`.',
     },
     en: {
       title: 'Your own link page',
-      task: 'Pages like this are often linked in Instagram or TikTok profiles. Here you build one yourself.',
+      task: 'Build a page of links like the ones you often see in Instagram or TikTok bios.',
       files: ['html'],
       start: {
         html: `<h1>Your name</h1>
@@ -101,16 +101,16 @@ export const playgrounds: Record<string, L<Playground>> = {
       },
       goals: [
         { text: 'Replace the text in the `h1` with your name or a nickname.', check: "const h = document.querySelector('h1')?.textContent.trim(); return !!h && h !== 'Your name'" },
-        { text: 'Extend the list to at least three links. Each one sits in its own `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
+        { text: 'Add links until you have at least three in the list. Put each one in its own `<li>`.', check: "return [...document.querySelectorAll('ul')].some((ul) => [...ul.children].filter((l) => l.tagName === 'LI' && l.querySelector('a[href]')?.textContent.trim()).length >= 3)" },
         { text: 'Add a `<section>` below the list with an `<h2>` and a `<p>` inside.', check: "const ul = document.querySelector('ul'); return [...document.querySelectorAll('section')].some((s) => s.querySelector('h2')?.textContent.trim() && s.querySelector('p')?.textContent.trim() && !!ul && !!(ul.compareDocumentPosition(s) & 4) && !ul.contains(s))" },
       ],
-      hint: 'Copy the whole line from `<li>` to `</li>`, then change `href` and the text. For the `<section>`, put `<h2>…</h2>` and `<p>…</p>` between `<section>` and `</section>`.',
+      hint: 'Copy the whole line from `<li>` to `</li>`, then change `href` and the text. In your new `<section>`, put `<h2>…</h2>` and `<p>…</p>` between the opening `<section>` and closing `</section>` tags.',
     },
   },
   js: {
     de: {
       title: 'Der Like-Button',
-      task: 'Klick in der Vorschau mehrmals auf das Herz. Man kann unendlich oft liken. Reparier das.',
+      task: 'Klick in der Vorschau mehrmals auf das Herz. Im Moment zählt jeder Klick als neues Like. Ändere den Code so, dass du dein Like auch wieder zurücknehmen kannst.',
       files: ['js', 'css', 'html'],
       start: {
         html: likeHtml('Gefällt dir das?'),
@@ -129,15 +129,15 @@ button.addEventListener('click', () => {
 `,
       },
       goals: [
-        { text: 'Der erste Klick macht aus 128 eine 129, der zweite wieder eine 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
+        { text: 'Beim ersten Klick steigt die Zahl von 128 auf 129, beim zweiten sinkt sie wieder auf 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
         { text: 'Nach dem ersten Klick hat der Button die Klasse `liked`, nach dem zweiten nicht mehr.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
         { text: 'Nach dem ersten Klick steht in `message` ein anderer Text, nach dem zweiten wieder der ursprüngliche.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
       ],
-      hint: 'Die Variable `liked` merkt sich den Zustand, wird aber noch nirgends benutzt. Prüfe sie im Klick mit `if (liked) { … } else { … }`. In jedem Zweig änderst du `likes`, setzt `liked` neu und benutzt `button.classList.add(\'liked\')` oder `.remove(\'liked\')`.',
+      hint: 'In `liked` kannst du speichern, ob du schon ein Like gegeben hast. Die Variable wird bisher noch nicht benutzt. Prüfe ihren Wert bei jedem Klick mit `if (liked) { … } else { … }`. In beiden Fällen änderst du `likes` und `liked`. Für die CSS-Klasse verwendest du `button.classList.add(\'liked\')` oder `.remove(\'liked\')`.',
     },
     en: {
       title: 'The like button',
-      task: 'Click the heart in the preview a few times. You can like without end. Fix that.',
+      task: 'Click the heart in the preview a few times. The count keeps going up. Change the button so a second click removes your like.',
       files: ['js', 'css', 'html'],
       start: {
         html: likeHtml('Do you like this?'),
@@ -156,11 +156,11 @@ button.addEventListener('click', () => {
 `,
       },
       goals: [
-        { text: 'The first click turns 128 into 129, the second one back into 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
-        { text: 'After the first click the button has the class `liked`, after the second it does not.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
-        { text: 'After the first click `message` shows a different text, after the second the original one again.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
+        { text: 'The first click raises the count from 128 to 129. The second brings it back to 128.', check: `${LIKES} return seen.map((s) => s.n).join() === '128,129,128,129,128'` },
+        { text: 'The first click adds the class `liked` to the button and the second removes it.', check: `${LIKES} return seen.map((s) => +s.red).join() === '0,1,0,1,0'` },
+        { text: 'The first click changes the text in `message` and the second restores the original text.', check: `${LIKES} const m = seen.map((s) => s.msg); return !!m[1] && m[1] !== m[0] && m[1] === m[3] && m[0] === m[2] && m[2] === m[4]` },
       ],
-      hint: 'The variable `liked` is meant to remember the state, but nothing uses it yet. Check it inside the click with `if (liked) { … } else { … }`. In each branch, change `likes`, set `liked` again and use `button.classList.add(\'liked\')` or `.remove(\'liked\')`.',
+      hint: 'The code already has a variable called `liked` to track whether you’ve liked the post, but it doesn’t use it yet. Inside the click handler, check it with `if (liked) { … } else { … }`. In each branch, update `likes` and `liked`, then use `button.classList.add(\'liked\')` or `.remove(\'liked\')`.',
     },
   },
 }

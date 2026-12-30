@@ -10,14 +10,14 @@ const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('secure', 'ports')
 const t = {
   de: {
-    title: 'Ein Server, fünf Programme', task: 'Anfragen kommen rein. Schick jede an den richtigen Port.', incoming: 'Eingehend', wrong: 'Verbindung abgelehnt. Dieses Programm versteht die Anfrage nicht.', end: 'Alle Anfragen sind angekommen. Eine IP-Adresse, viele Ports.', open: 'verbunden',
-    asks: ['Browser öffnet `https://beats.example`', 'Minecraft möchte dem Server beitreten', 'Ein anderer Mailserver liefert eine E-Mail ab', 'Browser öffnet `http://beats.example`', 'Die Admin möchte den Server per Kommandozeile steuern'],
+    title: 'Ein Server, fünf Programme', task: 'Ordne jede Anfrage dem passenden Port zu.', incoming: 'Anfrage', wrong: 'An diesem Port wartet ein anderer Dienst auf Anfragen.', end: 'Alle Anfragen haben den passenden Dienst unter derselben IP-Adresse erreicht.', open: 'verbunden',
+    asks: ['Browser öffnet `https://beats.example`', 'Du willst in Minecraft dem Server beitreten', 'Ein anderer Mailserver liefert eine E-Mail ab', 'Browser öffnet `http://beats.example`', 'Die Administratorin will den Server über die Kommandozeile steuern'],
     names: { 22: 'SSH, Fernsteuerung', 25: 'SMTP, E-Mail', 80: 'HTTP, Web unverschlüsselt', 443: 'HTTPS, Web verschlüsselt', 25565: 'Minecraft-Server' } as Record<number, string>,
   },
   en: {
-    title: 'One server, five programs', task: 'Requests are coming in. Send each one to the right port.', incoming: 'Incoming', wrong: 'Connection refused. This program does not understand the request.', end: 'All requests arrived. One IP address, many ports.', open: 'connected',
-    asks: ['A browser opens `https://beats.example`', 'Minecraft wants to join the server', 'Another mail server delivers an email', 'A browser opens `http://beats.example`', 'The admin wants to control the server from the command line'],
-    names: { 22: 'SSH, remote control', 25: 'SMTP, email', 80: 'HTTP, unencrypted web', 443: 'HTTPS, encrypted web', 25565: 'Minecraft server' } as Record<number, string>,
+    title: 'One server, five services', task: 'Choose the right port for each request.', incoming: 'Incoming', wrong: 'A different service is listening on that port.', end: 'Every request reached the right service on the same IP address.', open: 'connected',
+    asks: ['A browser opens `https://beats.example`', 'A player joins the Minecraft server', 'Another mail server delivers an email', 'A browser opens `http://beats.example`', 'The admin connects to the server from the command line'],
+    names: { 22: 'SSH, remote access', 25: 'SMTP, email', 80: 'HTTP, unencrypted web', 443: 'HTTPS, encrypted web', 25565: 'Minecraft server' } as Record<number, string>,
   },
 }[props.lang]
 const ORDER = [443, 25565, 25, 80, 22]

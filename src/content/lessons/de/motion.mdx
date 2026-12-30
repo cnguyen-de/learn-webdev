@@ -5,13 +5,13 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Kein Bildschirm zeigt echte Bewegung. Er zeigt viele Einzelbilder, sogenannte **Frames**, und in jedem ist die Figur ein kleines Stück weiter. Ab etwa 24 Bildern pro Sekunde setzt dein Gehirn daraus eine Bewegung zusammen.
+Wenn sich eine Figur auf dem Bildschirm bewegt, siehst du viele Einzelbilder kurz hintereinander. Diese Einzelbilder heißen **Frames**. In jedem Frame ist die Figur ein Stück weiter. Je mehr Frames du pro Sekunde siehst, desto flüssiger wirkt die Bewegung meistens.
 
 <FrameLab client:visible lang="de" />
 
-Der Ball bewegt sich in jedem Frame um dieselbe Strecke. Bei doppelter Bildrate ist er deshalb doppelt so schnell. Spiele verhindern das, indem sie mitrechnen, wie viel Zeit seit dem letzten Frame vergangen ist.
+Hier legt der Ball in jedem Frame dieselbe Strecke zurück. Bei doppelt so vielen Frames pro Sekunde bewegt er sich also doppelt so schnell. Damit das Tempo gleich bleibt, berücksichtigen Spiele bei jedem Schritt, wie viel Zeit seit dem letzten Frame vergangen ist.
 
-Spiele wiederholen dafür ständig dieselben Schritte: Eingaben lesen, Positionen berechnen, neu zeichnen. Das ist der **Game Loop**. In JavaScript sieht er so aus:
+In einer Schleife liest das Spiel die Eingaben, berechnet die neuen Positionen und zeichnet den nächsten Frame. Diese Schleife heißt **Game Loop**. Hier siehst du ein einfaches Beispiel in JavaScript.
 
 ```js
 function loop() {
@@ -22,25 +22,25 @@ function loop() {
 loop()
 ```
 
-`requestAnimationFrame` ruft die Funktion auf, sobald der Bildschirm für das nächste Bild bereit ist.
+Mit `requestAnimationFrame` lässt du den Browser die Funktion vor dem nächsten Frame wieder aufrufen.
 
-## Springen: zwei Zeilen Physik
+## Wie die Figur springt
 
-Beim Absprung bekommt die Figur eine Geschwindigkeit nach oben. Die Schwerkraft zieht in jedem Frame einen festen Betrag davon ab. Irgendwann ist die Geschwindigkeit negativ, und die Figur fällt. Das Ergebnis ist eine Parabel, die du vielleicht aus Mathe kennst.
+Beim Absprung bewegt sich die Figur nach oben. In jedem Frame ziehst du vom Tempo einen festen Wert für die Schwerkraft ab. Sobald das Tempo negativ wird, fällt die Figur. Die Kurve des Sprungs ist eine Parabel, die du vielleicht aus Mathe kennst.
 
 <JumpLab client:visible lang="de" />
 
 ## Kollisionen
 
-Ein Spiel „sieht“ nicht, ob sich zwei Figuren berühren. Es vergleicht nur Zahlen. Um jede Figur liegt ein unsichtbares Rechteck, die **Hitbox**. Überlappen sich zwei davon, ist es ein Treffer.
+Um zu prüfen, ob sich zwei Figuren berühren, vergleicht das Spiel die Positionen ihrer **Hitboxen**. Das sind hier unsichtbare Rechtecke um die Figuren. Überlappen sich die Rechtecke, zählt das als Treffer.
 
 <HitboxLab client:visible lang="de" />
 
-<FuchsiTip>**„Der hat mich nie im Leben getroffen!“** Dann war die Hitbox wahrscheinlich größer als die Figur. Viele Spiele machen gefährliche Hitboxen absichtlich etwas kleiner, damit es sich fair anfühlt.</FuchsiTip>
+<FuchsiTip>**Die Hitbox kann größer oder kleiner sein als die Figur.** Ist sie zu groß, kann ein Treffer zählen, obwohl die Figuren noch ein Stück voneinander entfernt sind. In vielen Spielen sind die Hitboxen von Hindernissen oder Gegnern absichtlich etwas kleiner, damit sich das Spiel fairer anfühlt.</FuchsiTip>
 
-## Ohne Game Loop: Animation mit CSS
+## Animationen mit CSS
 
-Für einfache, sich wiederholende Bewegungen brauchst du kein JavaScript. Mit `@keyframes` beschreibst du eine Bewegung, mit `animation` startest du sie:
+Einfache Bewegungen kannst du auch ohne JavaScript in einer Schleife wiederholen. Mit `@keyframes` beschreibst du die Bewegung und mit `animation` startest du sie.
 
 ```css
 @keyframes huepfen {
@@ -52,6 +52,6 @@ Für einfache, sich wiederholende Bewegungen brauchst du kein JavaScript. Mit `@
 }
 ```
 
-Bei 50 % der Zeit ist das Element 14 Pixel weiter oben, am Ende wieder unten. Und das nur, solange ein Element außen herum die Klasse `playing` hat. Genau das brauchst du gleich im Projekt.
+Nach der Hälfte der Zeit ist das Element 14 Pixel weiter oben. Am Ende ist es wieder an seiner Ausgangsposition. Die Animation wiederholt sich, solange ein Element weiter außen die Klasse `playing` hat. Im Projekt verwendest du diese Animation.
 
 <QuizCards client:visible lang="de" lesson="motion" />

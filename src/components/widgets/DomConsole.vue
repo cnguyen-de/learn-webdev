@@ -13,10 +13,10 @@ import PreviewFrame from '~/components/playground/PreviewFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('js', 'dom')
 const t = {
-  de: { title: 'Verändere eine fertige Seite', task: 'Unten ist eine echte JavaScript-Konsole für die Seite daneben. Lös die vier Aufgaben mit je einer Zeile Code.', label: 'JavaScript-Zeile', run: 'Ausführen', reset: 'Seite neu laden', page: 'Profilseite', show: 'Lösung zeigen', bio: 'Musik aus der Garage', ad: 'WERBUNG: Kopfhörer, jetzt 70 % günstiger!', followers: 'Follower', html: 'Das HTML der Seite',
-    goals: ['Ändere den Namen im `h1`.', 'Entferne die Werbung. Sie hat die Klasse `ad`.', 'Gib dem `body` die Klasse `dark`.', 'Mach aus den 87 Followern mindestens eine Million. Die Zahl hat die ID `followers`.'] },
-  en: { title: 'Change a finished page', task: 'Below is a real JavaScript console for the page next to it. Solve the four tasks with one line of code each.', label: 'Line of JavaScript', run: 'Run', reset: 'Reload page', page: 'Profile page', show: 'Show solution', bio: 'Music from the garage', ad: 'AD: headphones, now 70% off!', followers: 'followers', html: 'The HTML of the page',
-    goals: ['Change the name in the `h1`.', 'Remove the ad. It has the class `ad`.', 'Give the `body` the class `dark`.', 'Turn the 87 followers into at least one million. The number has the ID `followers`.'] },
+  de: { title: 'Verändere eine fertige Seite', task: 'In der JavaScript-Konsole unten kannst du die Profilseite ändern. Lös die vier Aufgaben mit jeweils einer Zeile Code.', label: 'JavaScript-Zeile', run: 'Ausführen', reset: 'Seite neu laden', page: 'Profilseite', show: 'Lösung zeigen', bio: 'Musik aus der Garage', ad: 'WERBUNG: Kopfhörer, jetzt 70 % günstiger!', followers: 'Follower', html: 'Das HTML der Seite',
+    goals: ['Ändere den Namen im `h1`.', 'Entferne die Werbung. Sie hat die Klasse `ad`.', 'Gib dem `body` die Klasse `dark`.', 'Erhöhe die Zahl der Follower von 87 auf mindestens eine Million. Die Zahl hat die ID `followers`.'] },
+  en: { title: 'Change a finished page', task: 'Use the JavaScript console below to edit the profile page. Write one line of code for each of the four tasks.', label: 'Line of JavaScript', run: 'Run', reset: 'Reload page', page: 'Profile page', show: 'Show solution', bio: 'Music from the garage', ad: 'AD: headphones, now 70% off!', followers: 'followers', html: 'Page HTML',
+    goals: ['Change the name in the `h1`.', 'Remove the ad. It has the class `ad`.', 'Add the class `dark` to the `body`.', 'Change the follower count from 87 to at least a million. The count has the ID `followers`.'] },
 }[props.lang]
 
 const page: Code = {

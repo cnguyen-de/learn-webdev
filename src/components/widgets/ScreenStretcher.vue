@@ -8,8 +8,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('layout', 'resize')
 const t = {
-  de: { title: 'Handy oder Laptop?', task: 'Mach den Bildschirm so schmal wie ein Handy und schau dir die Karten an. Schalte dann flex-wrap ein. Was ändert sich?', width: 'Breite vom Bildschirm', phone: 'Handy', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Zu eng. Die Karten werden gequetscht und die Texte abgeschnitten.', fits: 'Was keinen Platz hat, rutscht in die nächste Zeile.', roomy: 'Genug Platz für eine Reihe.' },
-  en: { title: 'Phone or laptop?', task: 'Make the screen as narrow as a phone and look at the cards. Then switch flex-wrap on. What changes?', width: 'Width of the screen', phone: 'Phone', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Too tight. The cards are squeezed and the texts cut off.', fits: 'Whatever has no room moves to the next line.', roomy: 'Enough room for one row.' },
+  de: { title: 'Handy oder Laptop?', task: 'Stell die Breite auf Handyformat ein und schau dir die Karten an. Was ändert sich, wenn du flex-wrap einschaltest?', width: 'Bildschirmbreite', phone: 'Handy', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'Die Karten sind zu schmal für den Text. Ein Teil davon fehlt.', fits: 'Karten, die nicht mehr in die Zeile passen, stehen in der nächsten.', roomy: 'Alle Karten passen in eine Reihe.' },
+  en: { title: 'Phone or laptop?', task: 'Narrow the screen to the width of a phone. Watch the cards as you switch on flex-wrap. What changes?', width: 'Screen width', phone: 'Phone', tablet: 'Tablet', laptop: 'Laptop', squeezed: 'The cards are too narrow to show all the text.', fits: 'Cards that don’t fit move to the next row.', roomy: 'All the cards fit in one row.' },
 }[props.lang]
 const size = ref(90)
 const wrap = ref(false)

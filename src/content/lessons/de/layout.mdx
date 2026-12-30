@@ -4,9 +4,9 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Normalerweise stapelt der Browser Blöcke einfach untereinander. Kopfzeilen, Menüs und Kartenreihen brauchen mehr. Das am häufigsten benutzte Werkzeug dafür heißt **Flexbox**.
+Normalerweise zeigt der Browser Blöcke untereinander an. In einer Kopfzeile oder einem Menü sollen die Elemente oft nebeneinanderstehen. Dafür und für ganze Reihen von Karten kannst du **Flexbox** verwenden.
 
-Du gibst die Anweisung nicht den einzelnen Elementen, sondern dem Element um sie herum, dem **Container**:
+Die CSS-Regel schreibst du für das Element, das die anderen enthält. Es heißt **Container**.
 
 ```css
 .container {
@@ -14,18 +14,18 @@ Du gibst die Anweisung nicht den einzelnen Elementen, sondern dem Element um sie
 }
 ```
 
-Damit stehen alle direkten Kinder nebeneinander. Drei weitere Eigenschaften bestimmen, wo genau.
+Jetzt stehen alle direkten Kinder nebeneinander. Mit drei weiteren Eigenschaften kannst du sie genauer ausrichten.
 
 <FlexPuzzle client:visible lang="de" />
 
-<FuchsiTip>**Zum Merken:** `justify-content` wirkt in Richtung der Reihe, `align-items` quer dazu. Drehst du die Reihe mit `flex-direction: column`, drehen sich beide mit.</FuchsiTip>
+<FuchsiTip>**Es kommt auf die Richtung an.** `justify-content` verteilt die Elemente entlang der Reihe, `align-items` richtet sie quer dazu aus. Mit `flex-direction: column` verläuft die Reihe von oben nach unten. Dann wirkt `justify-content` senkrecht und `align-items` waagerecht.</FuchsiTip>
 
 ## Eine Seite für alle Bildschirme
 
-Mehr als die Hälfte aller Webseiten-Aufrufe kommt vom Handy. Deine Seite muss also auf 360 Pixeln genauso funktionieren wie auf 1920. Das nennt man **responsive**. Mit `flex-wrap: wrap` dürfen Elemente in die nächste Zeile rutschen, wenn der Platz nicht reicht.
+Mehr als die Hälfte aller Webseitenaufrufe kommt von Handys. Deine Seite soll bei einer Breite von 360 Pixeln genauso gut funktionieren wie bei 1920 Pixeln. Ein Layout, das sich an die Bildschirmbreite anpasst, nennt man **responsive**. Mit `flex-wrap: wrap` können Elemente in die nächste Zeile wechseln, wenn der Platz knapp wird.
 
 <ScreenStretcher client:visible lang="de" />
 
-Teste das auch hier: Mach das Browserfenster schmal und beobachte, wie sich diese Seite anpasst.
+Mach dein Browserfenster schmaler und schau, wie sich diese Seite anpasst.
 
 <QuizCards client:visible lang="de" lesson="layout" />

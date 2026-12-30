@@ -9,23 +9,23 @@ const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('journey', 'address')
 const t = {
   de: {
-    title: 'Eine URL zerlegen', task: 'Tippe auf jeden Teil.', empty: 'Fünf Teile, jeder hat eine eigene Aufgabe.',
+    title: 'Eine URL zerlegen', task: 'Tippe auf jeden Teil.', empty: 'Diese URL besteht aus fünf Teilen.',
     parts: [
-      { id: 'https', text: 'https://', name: 'Protokoll', what: 'Legt fest, wie Browser und Server miteinander reden. Mit https ist die Verbindung verschlüsselt, mit http nicht.' },
-      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'Der Name der Webseite. Das DNS übersetzt ihn in eine IP-Adresse.' },
-      { id: 'port', text: ':443', name: 'Port', what: 'Welches Programm auf dem Server gemeint ist. Bei https ist 443 der Standard, deshalb zeigt der Browser ihn nicht an.' },
-      { id: 'path', text: '/songs/night', name: 'Pfad', what: 'Welche Seite oder Datei du von diesem Server haben willst.' },
-      { id: 'query', text: '?speed=120', name: 'Parameter', what: 'Zusätzliche Angaben für die Seite. Achte bei einer Suchmaschine mal darauf: Dein Suchbegriff steht genau hier.' },
+      { id: 'https', text: 'https://', name: 'Protokoll', what: 'Das Protokoll legt fest, wie Browser und Server Daten austauschen. Bei https ist die Verbindung verschlüsselt, bei http nicht.' },
+      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'Über das DNS findet der Browser die IP-Adresse zu diesem Namen.' },
+      { id: 'port', text: ':443', name: 'Port', what: 'Über den Port erreicht der Browser den passenden Dienst auf dem Server. Bei https ist Port 443 voreingestellt und wird meist nicht angezeigt.' },
+      { id: 'path', text: '/songs/night', name: 'Pfad', what: 'Der Pfad gibt an, welche Seite oder Datei du vom Server abrufen willst.' },
+      { id: 'query', text: '?speed=120', name: 'Parameter', what: 'Hier stehen zusätzliche Angaben für die Seite. Bei Suchmaschinen findest du hier oft deinen Suchbegriff.' },
     ],
   },
   en: {
-    title: 'Taking a URL apart', task: 'Tap each part.', empty: 'Five parts, each with its own job.',
+    title: 'Taking a URL apart', task: 'Tap each part.', empty: 'This URL has five parts to explore.',
     parts: [
-      { id: 'https', text: 'https://', name: 'Protocol', what: 'Defines how browser and server talk to each other. With https the connection is encrypted, with http it is not.' },
-      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'The name of the website. DNS translates it into an IP address.' },
-      { id: 'port', text: ':443', name: 'Port', what: 'Which program on the server you mean. 443 is the standard for https, so the browser does not show it.' },
-      { id: 'path', text: '/songs/night', name: 'Path', what: 'Which page or file you want from that server.' },
-      { id: 'query', text: '?speed=120', name: 'Parameters', what: 'Extra details for the page. Look at this part when you use a search engine: your search term is right there.' },
+      { id: 'https', text: 'https://', name: 'Protocol', what: 'The protocol sets the rules for how your browser and the server communicate. HTTPS encrypts the connection. HTTP doesn’t.' },
+      { id: 'domain', text: 'beats.example', name: 'Domain', what: 'Your browser uses DNS to look up the IP address for this website’s name.' },
+      { id: 'port', text: ':443', name: 'Port', what: 'The port tells the server which service you want. Your browser usually leaves out 443 because it’s the default for HTTPS.' },
+      { id: 'path', text: '/songs/night', name: 'Path', what: 'The path tells the server which page or file you want.' },
+      { id: 'query', text: '?speed=120', name: 'Parameters', what: 'Parameters give the page extra information. Next time you use a search engine, look for your search term in this part of the URL.' },
     ],
   },
 }[props.lang]

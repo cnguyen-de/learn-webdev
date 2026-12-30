@@ -5,9 +5,9 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Without CSS every website looks like a text document from 1995. Colours, spacing, fonts and animations all come from **CSS**.
+With **CSS**, you can change the colours, spacing and fonts on your page. You can also use it to animate elements.
 
-## How a rule is built
+## The parts of a CSS rule
 
 ```css
 .play {
@@ -16,30 +16,30 @@ Without CSS every website looks like a text document from 1995. Colours, spacing
 }
 ```
 
-Before the bracket is the **selector**: which elements does the rule apply to? Inside the brackets are pairs of **property** and **value**, separated by a colon and ended with a semicolon.
+The **selector** before the opening brace tells the browser which elements the rule applies to. Inside the braces, write a **property** followed by a colon and a **value**. End each pair with a semicolon.
 
-You write colours as a name (`tomato`) or as a hex code (`#ff6347`), with two digits each for red, green and blue.
+You can use a colour name like `tomato` or a hex code like `#ff6347`. The hex code uses two digits each for red, green and blue.
 
 <StyleLab client:visible lang="en" />
 
 ## Selectors
 
-With selectors you pick exactly the elements you want to change. Later, in JavaScript, you will use the same notation.
+Here are a few ways to select the elements you want to change. You’ll use the same selectors in JavaScript later.
 
-- `li` hits all elements with this tag.
-- `.new` hits all elements with `class="new"`.
-- `#hit` hits the one element with `id="hit"`.
+- `li` matches every list item.
+- `.new` matches every element with the class `new`, as in `class="new"`.
+- `#hit` matches the element with `id="hit"`.
 
-You can use a class as often as you like, but an ID only once per page. An element can also have several classes, separated by spaces: `class="song new"`.
+You can reuse a class as often as you like, but each ID must be unique on the page. To give an element several classes, separate them with spaces, as in `class="song new"`.
 
 <SelectorLab client:visible lang="en" />
 
 ## The box model
 
-To the browser every element is a rectangle, even a round button. From the inside out it consists of content, `padding`, `border` and `margin`. The background colour fills the content and the `padding`, while the `margin` always stays transparent.
+The browser gives each element a rectangular box, even if it’s a round button. Around the content, you’ll find the `padding`, then the `border` and finally the `margin`. The background colour covers the content and the `padding`. The `margin` is always transparent.
 
 <BoxModel client:visible lang="en" />
 
-<FuchsiTip>**Professionals rarely calculate this.** With `box-sizing: border-box`, `padding` and `border` are included in the width you set. Almost every modern site switches this on first.</FuchsiTip>
+<FuchsiTip>**You can choose what counts towards the width.** With `box-sizing: border-box`, the width you set includes the `padding` and `border`. Many sites use this setting by default.</FuchsiTip>
 
 <QuizCards client:visible lang="en" lesson="css" />

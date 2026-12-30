@@ -5,25 +5,25 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-Mit der IP-Adresse findet dein Browser den richtigen Computer. Darauf laufen aber oft mehrere Programme gleichzeitig: ein Webserver, ein Mailserver, vielleicht ein Minecraft-Server. Welches davon ist gemeint?
+Mit der IP-Adresse findet dein Browser den richtigen Computer. Auf demselben Computer können mehrere Dienste gleichzeitig laufen, zum Beispiel ein Webserver, ein Mailserver und ein Minecraft-Server.
 
-Das regelt der **Port**, eine Nummer zwischen 1 und 65535. Jedes Programm wartet an seinem eigenen Port auf Anfragen.
+Über den **Port** erreicht dein Browser den passenden Dienst auf diesem Computer. Ein Port hat eine Nummer zwischen 1 und 65535.
 
 <PortMatch client:visible lang="de" />
 
-Eintippen musst du den Port fast nie. Bei `http` nimmt der Browser automatisch 80, bei `https` 443.
+Die Portnummer musst du fast nie eingeben. Bei `http` verwendet der Browser automatisch Port 80, bei `https` Port 443.
 
 ## HTTP und HTTPS
 
-Auf dem Weg zum Server läuft deine Nachricht über viele fremde Geräte, angefangen beim WLAN-Router. **HTTP** überträgt alles als lesbaren Text. **HTTPS** macht drei Dinge besser: Der Browser prüft per Zertifikat, ob er wirklich mit dieser Domain verbunden ist. Alles wird verschlüsselt. Und wenn unterwegs jemand etwas verändert, fällt es auf.
+Deine Nachricht gelangt über den WLAN-Router und weitere Geräte zum Server. Bei **HTTP** können andere unterwegs mitlesen. Bei **HTTPS** prüft der Browser anhand eines Zertifikats, ob er mit dem richtigen Server für diese Domain verbunden ist. Die Daten werden verschlüsselt übertragen. Versucht jemand, sie unterwegs zu ändern, wird das erkannt.
 
 <LoginSniffer client:visible lang="de" />
 
-<FuchsiTip>**HTTPS heißt nicht „vertrauenswürdig“.** Eine Phishing-Seite kann ein gültiges Zertifikat für ihre eigene Domain haben. Prüf deshalb immer die Domain, bevor du ein Passwort eingibst.</FuchsiTip>
+<FuchsiTip>**Auch Phishing-Seiten können HTTPS nutzen.** Für ihre eigene Domain können sie ein gültiges Zertifikat haben. Prüf immer die Domain, bevor du ein Passwort eingibst.</FuchsiTip>
 
-## Daten reisen in Paketen
+## Wie Daten in Paketen ankommen
 
-Ein Foto wird nicht am Stück verschickt, sondern in **Paketen** von etwa 1500 Byte. Jedes ist nummeriert und kann einen anderen Weg nehmen. Das Protokoll **TCP** sorgt dafür, dass am Ende alles vollständig und in der richtigen Reihenfolge ankommt.
+Beim Verschicken wird ein Foto in **Pakete** von etwa 1500 Byte aufgeteilt. Die Pakete können unterschiedliche Wege nehmen und in einer anderen Reihenfolge ankommen. Das Protokoll **TCP** sorgt dafür, dass die Daten wieder in der richtigen Reihenfolge zusammengesetzt werden. Fehlen Daten, werden sie noch einmal gesendet.
 
 <PacketOrder client:visible lang="de" />
 

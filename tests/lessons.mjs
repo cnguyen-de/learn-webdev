@@ -55,7 +55,7 @@ const PLAY = {
     }
   },
   async html(page) {
-    for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'One text, five tags').getByRole('button', { name: tag, exact: true }).click()
+    for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'The same text, five tags').getByRole('button', { name: tag, exact: true }).click()
     const tree = widget(page, 'Code and elements')
     for (const line of ['<section>', '<button>', '<main>']) {
       await tree.getByRole('button', { name: line }).click()
@@ -111,7 +111,7 @@ const PLAY = {
     }
     await jump(13, 0.5)
     await jump(9, 0.2)
-    await page.getByRole('button', { name: /Player, move it/ }).focus()
+    await page.getByRole('button', { name: /Move the player/ }).focus()
     for (let i = 0; i < 26; i++) await page.keyboard.press('ArrowRight')
     for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown')
   },

@@ -12,12 +12,12 @@ type Style = Record<string, string>
 
 const t = {
   de: {
-    title: 'Flexbox-Puzzle', task: 'Bring die Kacheln auf die gestrichelten Plätze. Du änderst nur den Container, nicht die einzelnen Kacheln.', next: 'Nächstes Level', level: 'Level', end: 'Alle Level gelöst. Mit diesen drei Eigenschaften baust du die meisten Layouts.', again: 'Nochmal von vorn', back: 'Voriges Level',
-    tips: ['`justify-content` verteilt entlang der Reihe.', 'Drei Kacheln, diesmal ganz ans Ende.', 'So sehen viele Kopfzeilen aus: etwas links, etwas rechts, der Rest dazwischen.', '`align-items` arbeitet quer zur Reihe.', 'Genau in die Mitte. Dafür brauchst du beide.', 'Mit `column` läuft die Reihe von oben nach unten. Wofür ist `align-items` jetzt zuständig?'],
+    title: 'Flexbox-Puzzle', task: 'Ändere die Einstellungen des Containers, bis die Kacheln in den gestrichelten Feldern liegen.', next: 'Nächstes Level', level: 'Level', end: 'Du hast alle Level gelöst. Für viele Layouts reichen diese drei Eigenschaften aus.', again: 'Nochmal von vorn', back: 'Voriges Level',
+    tips: ['`justify-content` verteilt die Kacheln entlang der Reihe.', 'Schieb alle drei Kacheln ans Ende der Reihe.', 'Verteil die Kacheln wie in vielen Kopfzeilen gleichmäßig zwischen dem linken und dem rechten Rand.', 'Mit `align-items` richtest du die Kacheln quer zur Reihe aus.', 'Mit beiden Eigenschaften zusammen bekommst du die Kachel genau in die Mitte.', 'Mit `column` stehen die Kacheln untereinander. In welche Richtung wirkt `align-items` jetzt?'],
   },
   en: {
-    title: 'Flexbox puzzle', task: 'Move the tiles onto the dashed spots. You only change the container, not the single tiles.', next: 'Next level', level: 'Level', end: 'All levels solved. These three properties are enough for most layouts.', again: 'Start again', back: 'Previous level',
-    tips: ['`justify-content` distributes along the row.', 'Three tiles, this time all the way to the end.', 'Many page headers look like this: something left, something right, the rest in between.', '`align-items` works across the row.', 'Right in the middle. You need both for this one.', 'With `column` the row runs from top to bottom. What does `align-items` control now?'],
+    title: 'Flexbox puzzle', task: 'Change the container’s CSS to move the tiles into the dashed outlines.', next: 'Next level', level: 'Level', end: 'You’ve finished all the levels. You can use these three properties in most layouts.', again: 'Start again', back: 'Previous level',
+    tips: ['`justify-content` controls how the tiles are spaced along the row.', 'Move all three tiles to the end of the row.', 'Many page headers have an item at each end with the rest spaced evenly between them.', '`align-items` moves the tiles up or down in the row.', 'Use both properties to put the tile in the centre.', 'With `column`, the tiles run from top to bottom. What does `align-items` control now?'],
   },
 }[props.lang]
 

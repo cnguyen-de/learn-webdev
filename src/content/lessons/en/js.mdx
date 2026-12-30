@@ -5,7 +5,7 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-You probably know variables, conditions and loops already, maybe from Scratch or Python. In **JavaScript** they just look a little different:
+You’ve probably used variables, conditions and loops before, maybe in Scratch or Python. Here’s what some of them look like in **JavaScript**.
 
 ```js
 let likes = 128          // variable, may change
@@ -16,23 +16,23 @@ if (likes >= 100) {      // condition
 }
 ```
 
-Three signs that are often mixed up: `=` stores a value, `===` checks whether two things are equal, `>=` means “at least”. And `+` has two jobs: it adds numbers, but it joins texts together. A number in quote marks counts as text.
+It’s easy to mix up `=` and `===`. Use `=` to store a value and `===` to check whether two values are equal. The `>=` sign means “at least”. The `+` sign adds numbers or joins pieces of text. A number in quotes counts as text.
 
-What is really new is how your code talks to the page. That is what this lesson is about.
+Now you’ll use JavaScript to make the page respond to what you do.
 
-## Events: code that waits for something
+## Responding to events
 
-A program on a website does not run from top to bottom and then stop. It waits for **events**: a click, a key, a movement. You decide which **function** runs when one happens. A function is a piece of code with a name: `playKick()` runs the code that is stored under `playKick`.
+Even after the page loads, your code can wait for **events** like a click, a key press or a mouse movement. You choose which **function** runs when an event happens. A function is a block of code you can run by calling it. For example, `playKick()` calls the function named `playKick`.
 
 <EventLab client:visible lang="en" />
 
-The function is written without brackets there. `playKick` hands over the function, `playKick()` would run it right away.
+Notice that the function name has no parentheses after it. Writing `playKick` passes the function to the event listener so it can run later. Writing `playKick()` would run it straight away.
 
-Whatever you create with `let` inside a function is created again on every call. If your program should remember something between two clicks, the variable has to be outside.
+If you declare a variable with `let` inside a function, you get a new variable each time the function runs. To keep its value between clicks, declare it outside the function.
 
-## The DOM: the page as an object
+## Changing the page with the DOM
 
-From your HTML the browser builds a tree of objects, the **DOM**. With `document.querySelector()` you get an element from it. You search with a CSS selector. Then you can change the element:
+Your browser turns your HTML into a tree of objects called the **DOM**. Give `document.querySelector()` a CSS selector to find an element in the tree. Once you’ve found it, you can change it.
 
 - `element.textContent = '…'` changes the text.
 - `element.classList.add('…')` gives it a CSS class.
@@ -40,11 +40,11 @@ From your HTML the browser builds a tree of objects, the **DOM**. With `document
 
 <DomConsole client:visible lang="en" />
 
-<FuchsiTip>**You can change text on any website.** Press F12 to open the console. Only you see the new text, and it is gone after a reload. So a screenshot of a chat can be faked. But be careful: never paste code there that someone sends you. It can act in your name while you are logged in.</FuchsiTip>
+<FuchsiTip>**You can change text on any website.** Press F12 and open the console. Only you can see your changes, and they disappear when you reload the page. Someone could use this to fake a screenshot of a chat. Never paste code someone sends you into the console. If you’re logged in, that code can do things using your account.</FuchsiTip>
 
-## All together: a like button
+## Fixing a like button
 
-Event, variable, condition and DOM in one. This button still has a bug that real apps should not have. This time the function is written directly inside `addEventListener`: everything between `() => {` and `}` runs on every click.
+You’ll use an event, a variable, a condition and the DOM to fix a bug in this like button. This time, the function is written inside `addEventListener`. Everything between `() => {` and `}` runs each time you click.
 
 <LessonPlayground client:visible lang="en" lesson="js" checkpoint="like" plainHint />
 

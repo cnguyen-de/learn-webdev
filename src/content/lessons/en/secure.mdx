@@ -5,25 +5,25 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-The IP address leads your browser to the right computer. But that computer often runs several programs at once: a web server, a mail server, maybe a Minecraft server. Which one do you mean?
+Your browser uses the IP address to reach the right computer. That computer might run several services at once, including a web server, a mail server and a Minecraft server.
 
-That is what the **port** is for, a number between 1 and 65535. Every program waits for requests at its own port.
+A **port** tells the computer which service should get the request. Each port has a number between 1 and 65535.
 
 <PortMatch client:visible lang="en" />
 
-You almost never have to type the port. For `http` the browser uses 80 automatically, for `https` it uses 443.
+You rarely need to type the port number. Your browser uses 80 for `http` and 443 for `https` by default.
 
 ## HTTP and HTTPS
 
-On its way to the server, your message passes through many devices that are not yours, starting with the Wi-Fi router. **HTTP** sends everything as readable text. **HTTPS** improves three things: the browser uses a certificate to check that it is really connected to this domain. Everything is encrypted. And if someone changes something on the way, it gets noticed.
+On the way to the server, your message passes through devices you don’t control, starting with the Wi-Fi router. With **HTTP**, someone who intercepts the message can read it. With **HTTPS**, your browser checks the server’s certificate to make sure it’s connected to the right domain. The connection is encrypted, and your browser and the server can detect changes to messages along the way.
 
 <LoginSniffer client:visible lang="en" />
 
-<FuchsiTip>**HTTPS does not mean “trustworthy”.** A phishing site can have a valid certificate for its own domain. So always check the domain before you enter a password.</FuchsiTip>
+<FuchsiTip>**Check the domain before you enter a password.** Even a phishing site can use HTTPS with a valid certificate for its own domain.</FuchsiTip>
 
 ## Data travels in packets
 
-A photo is not sent in one piece but in **packets** of about 1500 bytes. Each one is numbered and can take a different route. The **TCP** protocol makes sure that everything arrives complete and in the right order.
+When you download a photo, the data travels in **packets**, often about 1500 bytes each. Packets can take different routes and arrive out of order. **TCP** uses numbers to keep track of which data goes where. If any data is missing, the sender sends it again.
 
 <PacketOrder client:visible lang="en" />
 

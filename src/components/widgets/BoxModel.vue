@@ -7,8 +7,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('css', 'box')
 const t = {
-  de: { title: 'Das Box-Modell', task: 'So zeigen auch die Entwicklertools im Browser ein Element an. Stell den Button so ein, wie es das Design verlangt.', padding: 'Abstand zwischen Text und Rand', border: 'der Rand selbst', margin: 'Abstand zu den Nachbarn', goals: ['Der Text hat mindestens 20px Luft nach allen Seiten', 'Der Rand ist genau 4px dick', 'Der Button ist von Rand zu Rand genau 168px breit'], text: 'Kaufen', width: 'Breite', other: 'Nachbar' },
-  en: { title: 'The box model', task: "This is how your browser's developer tools show an element, too. Set up the button the way the design asks for.", padding: 'space between text and border', border: 'the border itself', margin: 'space to the neighbours', goals: ['The text has at least 20px of space on every side', 'The border is exactly 4px thick', 'The button is exactly 168px wide from edge to edge'], text: 'Buy now', width: 'Width', other: 'Neighbour' },
+  de: { title: 'Das Box-Modell', task: 'So zeigen auch die Entwicklertools im Browser ein Element an. Stell die Abstände und den Rand des Buttons so ein, dass alle Vorgaben erfüllt sind.', padding: 'Abstand zwischen Text und Rand', border: 'Dicke des Rands', margin: 'Abstand zu anderen Elementen', goals: ['Der Text hat auf jeder Seite mindestens 20px Abstand zum Rand', 'Der Rand ist genau 4px dick', 'Der Button ist von Rand zu Rand genau 168px breit'], text: 'Kaufen', width: 'Breite', other: 'Nachbar' },
+  en: { title: 'The box model', task: "Your browser’s developer tools show the box model like this too. Adjust the button to match the measurements below.", padding: 'space between text and border', border: 'the border itself', margin: 'space outside the border', goals: ['The text has at least 20px of space on every side', 'The border is exactly 4px thick', 'The button is exactly 168px wide from edge to edge'], text: 'Buy now', width: 'Width', other: 'Next item' },
 }[props.lang]
 const CONTENT = 100
 const box = reactive({ padding: 8, border: 1, margin: 8 })

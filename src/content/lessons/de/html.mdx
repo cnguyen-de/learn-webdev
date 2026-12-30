@@ -4,21 +4,21 @@ import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 
 
-Der Server hat drei Arten von Dateien geschickt. Jede hat ihre eigene Aufgabe:
+Die drei Arten von Dateien, die der Server geschickt hat, haben unterschiedliche Aufgaben.
 
 - **HTML** legt fest, was auf der Seite steht und was es bedeutet.
-- **CSS** legt fest, wie es aussieht.
-- **JavaScript** legt fest, was passiert, wenn jemand etwas tut.
+- Mit **CSS** gestaltest du die Seite.
+- Mit **JavaScript** bestimmst du, wie die Seite auf Eingaben reagiert.
 
-HTML ist keine Programmiersprache. Es gibt keine Variablen und keine Schleifen, du beschreibst nur den Aufbau.
+Mit HTML beschreibst du den Aufbau der Seite. HTML ist keine Programmiersprache und kennt weder Variablen noch Schleifen.
 
 ## Tags geben Text eine Bedeutung
 
-Für den Browser ist Text zunächst nur Text. Mit **Tags** sagst du ihm, was eine Überschrift ist und was ein Button. Meistens brauchst du zwei davon, ein öffnendes `<p>` und ein schließendes `</p>`. Beide Tags zusammen mit dem Inhalt nennt man **Element**.
+An den **Tags** erkennt der Browser zum Beispiel, ob ein Text eine Überschrift ist oder auf einem Button steht. Meistens brauchst du ein öffnendes und ein schließendes Tag, bei einem Absatz also `<p>` und `</p>`. Die beiden Tags und der Inhalt dazwischen bilden ein **Element**.
 
 <TagSwitcher client:visible lang="de" />
 
-Manche Tags brauchen zusätzliche Angaben, die **Attribute**. Ein Link muss zum Beispiel wissen, wohin er führt:
+Mit **Attributen** machst du zusätzliche Angaben zu einem Element. Bei einem Link gibst du zum Beispiel an, wohin er führt.
 
 ```html
 <a href="https://beats.example">Hör dir das an</a>
@@ -26,16 +26,16 @@ Manche Tags brauchen zusätzliche Angaben, die **Attribute**. Ein Link muss zum 
 
 ## Elemente liegen ineinander
 
-Elemente können andere Elemente enthalten. So entsteht ein Baum aus Eltern und Kindern. Die Einrückung ist dem Browser egal, aber du siehst damit sofort, was wo hineingehört. Was du zuletzt geöffnet hast, schließt du zuerst: `<p><strong>…</strong></p>`.
+Elemente können andere Elemente enthalten. So entsteht ein Baum aus Eltern und Kindern. Wenn du den Code einrückst, siehst du leichter, welches Element in welchem steckt. Für den Browser spielt die Einrückung dabei keine Rolle. Das zuletzt geöffnete Element schließt du zuerst, wie hier bei `<p><strong>…</strong></p>`.
 
 <NestingTree client:visible lang="de" />
 
 ## Bau deine eigene Seite
 
-Du schreibst echten Code, und die Vorschau aktualisiert sich, während du tippst.
+Während du tippst, siehst du in der Vorschau, was sich auf deiner Seite ändert.
 
 <LessonPlayground client:visible lang="de" lesson="html" checkpoint="page" />
 
-Hübsch ist das noch nicht. Darum kümmert sich CSS in der nächsten Lektion.
+In der nächsten Lektion gestaltest du die Seite mit CSS.
 
 <QuizCards client:visible lang="de" lesson="html" />

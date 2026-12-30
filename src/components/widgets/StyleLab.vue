@@ -8,8 +8,8 @@ import WidgetFrame from '~/components/ui/WidgetFrame.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('css', 'style')
 const t = {
-  de: { title: 'Gestalte einen Musikplayer', task: 'Die Werte sind echtes CSS. Ändere mindestens fünf und mach daraus deinen eigenen Look.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `Noch ${n} Änderungen`, end: 'Fünf Änderungen gemacht. Spiel ruhig weiter damit.' },
-  en: { title: 'Design a music player', task: 'The values are real CSS. Change at least five and create your own look.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `${n} more changes`, end: 'Five changes made. Feel free to keep playing with it.' },
+  de: { title: 'Gestalte einen Musikplayer', task: 'Ändere mindestens fünf CSS-Werte und schau, wie sich das Aussehen des Players verändert.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `Noch zu ändern: ${n}`, end: 'Du hast fünf Werte geändert und kannst noch weitere ausprobieren.' },
+  en: { title: 'Design a music player', task: 'Try at least five different CSS settings to change how the player looks.', card: '.player', button: '.play', song: 'Night Shift', artist: 'Bin Street Band', left: (n: number) => `Changes left: ${n}`, end: 'You’ve made five changes. You can keep experimenting.' },
 }[props.lang]
 const OPTIONS = {
   card: { background: ['white', '#16131d', 'gold', 'slateblue'], 'border-radius': ['0px', '16px', '40px'], 'box-shadow': ['none', '0 12px 30px #0005', '8px 8px 0 black'] },

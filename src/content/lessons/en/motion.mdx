@@ -5,13 +5,13 @@ import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-No screen shows real movement. It shows many single pictures, called **frames**, and in each one the character is a little further along. From about 24 frames per second, your brain turns them into movement.
+To show a character moving, the screen displays a series of images called **frames**. The character is a little further along in each frame. The more frames you see per second, the smoother the movement usually looks.
 
 <FrameLab client:visible lang="en" />
 
-The ball moves the same distance in every frame. Double the frame rate and it is twice as fast. Games prevent this by taking into account how much time has passed since the last frame.
+In this example, the ball moves the same distance in every frame, so doubling the frame rate doubles its speed. To keep the speed steady, games can work out how far to move the ball from the time since the last frame.
 
-To do this, games keep repeating the same steps: read input, calculate positions, draw again. This is the **game loop**. In JavaScript it looks like this:
+For each frame, a game checks for input and works out where everything should be before drawing it all again. The code that repeats these steps is called the **game loop**. Here’s a simple version in JavaScript.
 
 ```js
 function loop() {
@@ -22,25 +22,25 @@ function loop() {
 loop()
 ```
 
-`requestAnimationFrame` calls the function as soon as the screen is ready for the next frame.
+`requestAnimationFrame` asks the browser to call the function just before it draws the next frame.
 
-## Jumping: two lines of physics
+## How a jump works
 
-At take-off the character gets an upward speed. In every frame, gravity subtracts a fixed amount from it. At some point the speed is negative and the character falls. The result is a parabola, which you may know from maths.
+When the character jumps, it starts moving upwards. In each frame, the code subtracts a fixed amount from its upward speed to account for gravity. Once the value goes below zero, the character starts to fall. The curve you see on the graph is a parabola, which you might recognise from maths.
 
 <JumpLab client:visible lang="en" />
 
 ## Collisions
 
-A game does not “see” whether two characters touch. It only compares numbers. Around every character lies an invisible rectangle, the **hitbox**. If two of them overlap, it is a hit.
+A game can check for collisions by comparing the positions of two invisible rectangles, one around each character. Each rectangle is called a **hitbox**. If the hitboxes overlap, the game counts it as a hit.
 
 <HitboxLab client:visible lang="en" />
 
-<FuchsiTip>**“That never hit me!”** Then the hitbox was probably bigger than the character. Many games make dangerous hitboxes a bit smaller on purpose, so that it feels fair.</FuchsiTip>
+<FuchsiTip>**The size of the hitbox matters.** If it’s bigger than the character, you might get hit even when it looks like you were clear. Many games give obstacles slightly smaller hitboxes to make jumps feel fairer.</FuchsiTip>
 
-## Without a game loop: animation with CSS
+## Animating with CSS
 
-For simple, repeating movements you do not need JavaScript. With `@keyframes` you describe a movement, with `animation` you start it:
+CSS can handle simple, repeating movements without a JavaScript game loop. Use `@keyframes` to describe the movement and `animation` to start it.
 
 ```css
 @keyframes hop {
@@ -52,6 +52,6 @@ For simple, repeating movements you do not need JavaScript. With `@keyframes` yo
 }
 ```
 
-At 50% of the time the element is 14 pixels higher, at the end it is back down. And only while an element around it has the class `playing`. You will need exactly this in the project.
+Halfway through the animation, the element is 14 pixels above where it started. By the end, it’s back in place. The animation only runs while an element around it has the class `playing`. You’ll use this in the project.
 
 <QuizCards client:visible lang="en" lesson="motion" />

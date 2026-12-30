@@ -9,8 +9,8 @@ import FuchsiFox from '~/components/animals/FuchsiFox.vue'
 
 const props = defineProps<{ lang: Lang; lesson: string }>()
 const t = {
-  de: { all: 'Lektion geschafft', allText: 'Du hast alles in dieser Lektion erledigt.', some: 'Fast fertig', someText: (n: number) => (n === 1 ? 'Ein Teil ist noch offen. Du kannst ihn auch später erledigen.' : `${n} Teile sind noch offen. Du kannst sie auch später erledigen.`), next: 'Weiter:', project: 'Zum Projekt', map: 'Übersicht' },
-  en: { all: 'Lesson complete', allText: 'You finished everything in this lesson.', some: 'Almost done', someText: (n: number) => (n === 1 ? 'One part is still open. You can also do it later.' : `${n} parts are still open. You can also do them later.`), next: 'Next:', project: 'To the project', map: 'Overview' },
+  de: { all: 'Lektion geschafft', allText: 'Du hast alle Aufgaben dieser Lektion erledigt.', some: 'Noch offen', someText: (n: number) => (n === 1 ? 'Eine Aufgabe ist noch offen. Du kannst sie auch später erledigen.' : `${n} Aufgaben sind noch offen. Du kannst sie auch später erledigen.`), next: 'Weiter:', project: 'Zum Projekt', map: 'Übersicht' },
+  en: { all: 'Lesson complete', allText: 'You finished everything in this lesson.', some: 'Almost done', someText: (n: number) => (n === 1 ? 'You have one part left. You can come back to it later.' : `You have ${n} parts left. You can come back to them later.`), next: 'Next:', project: 'Go to the project', map: 'Overview' },
 }[props.lang]
 const index = lessons.findIndex((l) => l.id === props.lesson)
 const next = lessons[index + 1]

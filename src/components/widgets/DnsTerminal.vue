@@ -9,8 +9,8 @@ import BaseButton from '~/components/ui/BaseButton.vue'
 const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('journey', 'dns')
 const t = {
-  de: { title: 'Frag das DNS selbst', task: 'nslookup ist ein echter Befehl, den es auch auf deinem Computer gibt. Hier läuft eine Simulation. Tipp einen Namen ein oder nimm einen der Vorschläge.', label: 'Domain', run: 'Ausführen', answer: 'Adresse', cache: 'aus dem Cache', missing: 'NXDOMAIN: Diesen Namen gibt es nicht.', goals: ['Finde die IP-Adresse von einer Domain heraus.', 'Frag dieselbe Domain nochmal ab. Was ist anders?', 'Frag nach einer Domain, die es nicht gibt.'] },
-  en: { title: 'Ask DNS yourself', task: 'nslookup is a real command that also exists on your computer. This is a simulation. Type a name or pick one of the suggestions.', label: 'Domain', run: 'Run', answer: 'Address', cache: 'from cache', missing: 'NXDOMAIN: this name does not exist.', goals: ['Find out the IP address of a domain.', 'Look up the same domain again. What is different?', 'Ask for a domain that does not exist.'] },
+  de: { title: 'Frag das DNS selbst', task: 'Den Befehl nslookup kannst du auch auf deinem Computer ausführen. Hier wird er simuliert. Gib eine Domain ein oder wähle einen Vorschlag.', label: 'Domain', run: 'Ausführen', answer: 'Adresse', cache: 'aus dem Cache', missing: 'NXDOMAIN: Diesen Namen gibt es nicht.', goals: ['Finde die IP-Adresse einer Domain heraus.', 'Frag dieselbe Domain noch mal ab. Was hat sich geändert?', 'Frag nach einer Domain, die es nicht gibt.'] },
+  en: { title: 'Ask DNS yourself', task: 'This simulates nslookup, a command you can run on your computer. Type a domain name or pick one of the suggestions.', label: 'Domain', run: 'Run', answer: 'Address', cache: 'from cache', missing: 'NXDOMAIN: domain not found.', goals: ['Find a domain’s IP address.', 'Look up the same domain again. What’s different?', 'Look up a domain that doesn’t exist.'] },
 }[props.lang]
 
 const RECORDS: Record<string, { ip: string; ms: number }> = {
