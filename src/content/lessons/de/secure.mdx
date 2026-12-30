@@ -1,6 +1,6 @@
 import PortMatch from '~/components/widgets/PortMatch.vue'
 import LoginSniffer from '~/components/widgets/LoginSniffer.vue'
-import PacketOrder from '~/components/widgets/PacketOrder.vue'
+import PacketTrip from '~/components/widgets/PacketTrip.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
@@ -23,8 +23,10 @@ Deine Nachricht gelangt über den WLAN-Router und weitere Geräte zum Server. Be
 
 ## Wie Daten in Paketen ankommen
 
-Beim Verschicken wird ein Foto in **Pakete** von etwa 1500 Byte aufgeteilt. Die Pakete können unterschiedliche Wege nehmen und in einer anderen Reihenfolge ankommen. Das Protokoll **TCP** sorgt dafür, dass die Daten wieder in der richtigen Reihenfolge zusammengesetzt werden. Fehlen Daten, werden sie noch einmal gesendet.
+Beim Verschicken wird ein Foto in **Pakete** von etwa 1500 Byte aufgeteilt. Die Pakete können unterschiedliche Wege nehmen. Manche überholen sich dabei, andere gehen verloren.
 
-<PacketOrder client:visible lang="de" />
+<PacketTrip client:visible lang="de" />
+
+Das Protokoll **TCP** versieht die Daten deshalb mit Nummern. Damit kann dein Computer sie in die richtige Reihenfolge bringen und Lücken erkennen. Was fehlt, wird noch einmal geschickt.
 
 <QuizCards client:visible lang="de" lesson="secure" />

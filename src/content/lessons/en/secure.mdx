@@ -1,6 +1,6 @@
 import PortMatch from '~/components/widgets/PortMatch.vue'
 import LoginSniffer from '~/components/widgets/LoginSniffer.vue'
-import PacketOrder from '~/components/widgets/PacketOrder.vue'
+import PacketTrip from '~/components/widgets/PacketTrip.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
@@ -23,8 +23,10 @@ On the way to the server, your message passes through devices you don’t contro
 
 ## Data travels in packets
 
-When you download a photo, the data travels in **packets**, often about 1500 bytes each. Packets can take different routes and arrive out of order. **TCP** uses numbers to keep track of which data goes where. If any data is missing, the sender sends it again.
+When you download a photo, the data travels in **packets**, often about 1500 bytes each. Packets can take different routes. Some overtake others, and some get lost.
 
-<PacketOrder client:visible lang="en" />
+<PacketTrip client:visible lang="en" />
+
+That’s why the **TCP** protocol adds numbers to the data. Your computer uses them to put everything in order and spot gaps. Anything missing is sent again.
 
 <QuizCards client:visible lang="en" lesson="secure" />

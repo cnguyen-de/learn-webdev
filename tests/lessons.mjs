@@ -49,10 +49,8 @@ const PLAY = {
       await page.getByRole('button', { name: 'Log in', exact: true }).click()
       await wait(4000)
     }
-    for (let n = 1; n <= 9; n++) {
-      if (n === 7) await page.getByRole('button', { name: 'Request packet 7 again' }).click()
-      await page.getByRole('button', { name: `Packet ${n}`, exact: true }).click()
-    }
+    for (const name of ['Send without numbers', 'Send with numbers', 'Packet 3', 'Packet 7']) await page.getByRole('button', { name, exact: true }).click()
+    await page.getByRole('button', { name: 'Start over' }).waitFor()
   },
   async html(page) {
     for (const tag of ['h1', 'p', 'button', 'li', 'strong']) await widget(page, 'The same text, five tags').getByRole('button', { name: tag, exact: true }).click()
