@@ -11,6 +11,8 @@ export interface Mission {
   /** The web idea practised, e.g. "CSS animation". */
   concept: L
   minutes: number
+  /** Not needed to finish the project. */
+  bonus?: boolean
   /** Short instructions. `backticks` become code. */
   steps: L<string[]>
   hint: L

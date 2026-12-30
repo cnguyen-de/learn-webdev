@@ -57,13 +57,14 @@
   color: white;
 }
 
-/* Der Tanz: hoch und ein bisschen schräg */
+/* Der Tanz: So bewegen sich die Tiere bei jedem Schlag */
 @keyframes dance {
   50% {
     transform: translateY(-14px) rotate(4deg);
   }
 }
 
+/* Diese Regel gilt nur, solange die Musik läuft */
 .playing .player {
   animation: dance var(--beat) infinite;
 }

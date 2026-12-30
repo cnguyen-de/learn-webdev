@@ -72,6 +72,7 @@
   @view-transition { navigation: none; }
 }
 
+@keyframes arrow { 50% { transform: translateY(var(--y)) rotate(var(--r)); } }
 @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
 @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
 @keyframes wave { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }

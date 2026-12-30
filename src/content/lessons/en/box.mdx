@@ -1,10 +1,11 @@
 import BoxModel from '~/components/widgets/BoxModel.vue'
+import AnimationLab from '~/components/widgets/AnimationLab.vue'
 import LessonPlayground from '~/components/playground/LessonPlayground.vue'
 import QuizCards from '~/components/widgets/QuizCards.vue'
 import FuchsiTip from '~/components/ui/FuchsiTip.vue'
 
 
-In part 1, you selected elements and changed how they look. Now you’ll work with their size and the space around them. Then you’ll write your own rules to style a page.
+In part 1, you selected elements and changed how they look. Now you’ll work with their size and the space around them. Then you’ll write your own rules to style a page. At the end, you’ll learn how to make elements move.
 
 ## The box model
 
@@ -19,5 +20,27 @@ The browser gives each element a rectangular box, even if it’s a round button.
 Use the `style.css` tab to change how the page looks and the `index.html` tab to change what’s on it. If there’s a mistake in your code, a message below the editor tells you what’s wrong.
 
 <LessonPlayground client:visible lang="en" lesson="box" checkpoint="practice" plainHint />
+
+## Moving elements
+
+You can also write movement in CSS. Use `@keyframes` to say what moves and give the animation a name. Then use `animation` to start it on an element.
+
+```css
+@keyframes hop {
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.arrow {
+  animation: hop 2s infinite;
+}
+```
+
+`50%` is the middle of the animation. At that point, the arrow is 20 pixels higher, and at the end it’s back in its place. One round takes 2 seconds here. Because of `infinite`, the animation keeps starting again.
+
+`translateY` moves an element up or down and `rotate` turns it. If you want both, write one after the other.
+
+<AnimationLab client:visible lang="en" />
 
 <QuizCards client:visible lang="en" lesson="box" />

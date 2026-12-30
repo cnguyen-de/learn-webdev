@@ -56,3 +56,15 @@
   background-color: #c8442f;
   color: white;
 }
+
+/* Der Tanz: So bewegen sich die Tiere bei jedem Schlag */
+@keyframes dance {
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+/* Diese Regel gilt nur, solange die Musik läuft */
+.playing .player {
+  
+}

@@ -22,7 +22,7 @@ const sign = document.querySelector('.sign')
 const players = document.querySelectorAll('.player')
 
 // Play starts and stops the band
-playButton.addEventListener('click', function () {
+playButton.addEventListener('click', () => {
   if (isPlaying()) {
     stopBand()
     playButton.textContent = 'Play'
@@ -33,24 +33,43 @@ playButton.addEventListener('click', function () {
 })
 
 // This button empties the beat machine
-clearButton.addEventListener('click', function () {
+clearButton.addEventListener('click', () => {
   clearBeat()
 })
 
 // Tap an animal and it plays for you
 for (const player of players) {
-  player.addEventListener('click', function () {
+  player.addEventListener('click', () => {
     play(player.id)
   })
 }
 
 // This happens on every beat of the music
-onBeat(function () {
+onBeat(() => {
   sign.classList.toggle('tilt')
 })
 
-// Drum with the keys a, s and d
-document.addEventListener('keydown', function (event) {
+// The red button starts the drop
+const dropButton = document.querySelector('#drop')
+
+dropButton.addEventListener('click', () => {
+  dropTheBeat()
+})
+
+// Bonus: this counts the clicks on the crowd
+const crowd = document.querySelector('.crowd')
+let hype = 0
+
+crowd.addEventListener('click', () => {
+  hype = hype + 1
+  if (hype === 5) {
+    cheer()
+    crowd.classList.add('wild')
+  }
+})
+
+// Bonus: drum on your keyboard
+document.addEventListener('keydown', (event) => {
   if (event.key === 'a') {
     play('boom')
   }
@@ -59,24 +78,5 @@ document.addEventListener('keydown', function (event) {
   }
   if (event.key === 'd') {
     play('tick')
-  }
-})
-
-// The red button makes it go boom
-const dropButton = document.querySelector('#drop')
-
-dropButton.addEventListener('click', function () {
-  dropTheBeat()
-})
-
-// Tap five times and the crowd goes wild
-const crowd = document.querySelector('.crowd')
-let hype = 0
-
-crowd.addEventListener('click', function () {
-  hype = hype + 1
-  if (hype === 5) {
-    cheer()
-    crowd.classList.add('wild')
   }
 })

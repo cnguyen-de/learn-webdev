@@ -44,10 +44,10 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'box',
-    title: { de: 'CSS, Teil 2: Größen und Abstände', en: 'CSS part 2: sizes and spacing' },
-    promise: { de: 'Du lernst das Box-Modell kennen und schreibst eigene CSS-Regeln für eine Packliste.', en: 'Get to know the box model and write your own CSS rules for a packing list.' },
-    minutes: 13, tone: '#4fcfb0', glyph: 'px',
-    checkpoints: ['box', 'practice', 'quiz'],
+    title: { de: 'CSS, Teil 2: Größen, Abstände, Bewegung', en: 'CSS part 2: sizes, spacing and movement' },
+    promise: { de: 'Du lernst das Box-Modell kennen, schreibst eigene CSS-Regeln für eine Packliste und lässt einen Pfeil hüpfen.', en: 'Get to know the box model, write your own CSS rules for a packing list and make an arrow hop.' },
+    minutes: 16, tone: '#4fcfb0', glyph: 'px',
+    checkpoints: ['box', 'practice', 'animate', 'quiz'],
   },
   {
     id: 'js',
@@ -62,12 +62,5 @@ export const lessons: Lesson[] = [
     promise: { de: 'Du veränderst eine fertige Seite und programmierst Buttons, die zählen, umschalten und Stimmen sammeln.', en: 'Change a finished page and program buttons that count, switch and collect votes.' },
     minutes: 18, tone: '#67d3ea', glyph: '() =>',
     checkpoints: ['events', 'dom', 'clicks', 'vote', 'quiz'],
-  },
-  {
-    id: 'motion',
-    title: { de: 'Bewegung im Game Loop', en: 'Movement and the game loop' },
-    promise: { de: 'Du probierst aus, wie Frames das Tempo beeinflussen, wie eine Figur springt und wie ein Spiel Treffer erkennt.', en: 'See how games use frames, gravity and hitboxes to handle jumps and collisions.' },
-    minutes: 14, tone: '#a4d65e', glyph: '60 fps',
-    checkpoints: ['frames', 'jump', 'hitbox', 'quiz'],
   },
 ]

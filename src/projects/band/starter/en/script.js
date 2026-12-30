@@ -22,7 +22,7 @@ const sign = document.querySelector('.sign')
 const players = document.querySelectorAll('.player')
 
 // Play starts and stops the band
-playButton.addEventListener('click', function () {
+playButton.addEventListener('click', () => {
   if (isPlaying()) {
     stopBand()
     playButton.textContent = 'Play'
@@ -33,18 +33,41 @@ playButton.addEventListener('click', function () {
 })
 
 // This button empties the beat machine
-clearButton.addEventListener('click', function () {
+clearButton.addEventListener('click', () => {
   clearBeat()
 })
 
 // Tap an animal and it plays for you
 for (const player of players) {
-  player.addEventListener('click', function () {
+  player.addEventListener('click', () => {
     play(player.id)
   })
 }
 
 // This happens on every beat of the music
-onBeat(function () {
+onBeat(() => {
   sign.classList.toggle('tilt')
+})
+
+// The red button already reacts to clicks but doesn’t do anything yet
+const dropButton = document.querySelector('#drop')
+
+dropButton.addEventListener('click', () => {
+  
+})
+
+// Bonus: this counts the clicks on the crowd
+const crowd = document.querySelector('.crowd')
+let hype = 0
+
+crowd.addEventListener('click', () => {
+  hype = hype + 1
+  
+})
+
+// Bonus: drum on your keyboard
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'a') {
+    play('boom')
+  }
 })

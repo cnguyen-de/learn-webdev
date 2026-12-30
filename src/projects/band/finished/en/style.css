@@ -57,13 +57,14 @@
   color: white;
 }
 
-/* The dance: up and a little crooked */
+/* The dance: how the animals move on every beat */
 @keyframes dance {
   50% {
     transform: translateY(-14px) rotate(4deg);
   }
 }
 
+/* This rule only applies while the music is playing */
 .playing .player {
   animation: dance var(--beat) infinite;
 }

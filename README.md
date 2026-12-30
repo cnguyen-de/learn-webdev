@@ -1,6 +1,6 @@
 # Wild Wide Web
 
-A web basics workshop for 9th graders who have programmed a little before. Eight interactive lessons of 10 to 20 minutes, then a beat machine to build. Fuchsi the fox gives tips. German at `/`, English at `/en/`.
+A web basics workshop for 9th graders who have programmed a little before. Seven interactive lessons of 10 to 20 minutes, then a beat machine to build. Fuchsi the fox gives tips. German at `/`, English at `/en/`.
 
 It is a static site: Astro prebuilds every page, Vue widgets wake up when they scroll into view. There is no server. Progress stays in the browser and can be copied as a code to another device.
 

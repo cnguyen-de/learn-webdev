@@ -64,7 +64,7 @@ export default {
           'Ändere oben in `script.js` die Zahl bei `speed`. 80 ist gemütlich, 140 ist Party.',
           'Tipp dir in der Beat-Maschine einen Rhythmus zusammen, bis er dir gefällt.',
           'Schreib ihn in die Zeile `boom`: ein `x` für jeden Schlag, ein Punkt für jede Pause.',
-          'Drück auf „Änderungen starten“ und dann auf Play.',
+          'Drück auf „Code ausführen“ und dann auf Play.',
         ],
         en: [
           'Change the number at `speed` at the top of `script.js`. 80 is cosy, 140 is a party.',
@@ -103,7 +103,7 @@ export default {
           'Such in `index.html` die Band. Jedes Tier ist ein `<button>` mit einer eigenen `id`.',
           'Kopier die Zeile mit dem Fuchs und füge sie darunter noch einmal ein.',
           'Mach aus `fox` in der neuen Zeile `frog`.',
-          'Drück auf „Änderungen starten“. Der Frosch hat jetzt auch eine Zeile in der Beat-Maschine!',
+          'Drück auf „Code ausführen“. Der Frosch hat jetzt auch eine Zeile in der Beat-Maschine!',
         ],
         en: [
           'Find the band in `index.html`. Every animal is a `<button>` with its own `id`.',
@@ -130,43 +130,126 @@ export default {
       id: 'dance',
       title: { de: 'Alle tanzen!', en: 'Everybody dance!' },
       story: {
-        de: 'Die Band spielt super, steht aber da wie eingeschlafen. Bring ihr einen Tanz bei, genau im Takt.',
-        en: 'The band plays well but stands there like a row of lampposts. Teach them a dance, right on the beat.',
+        de: 'Die Band spielt, bewegt sich aber noch nicht. Bring ihr einen Tanz bei, der zum Takt passt.',
+        en: 'The band is playing but not moving yet. Teach it a dance that fits the beat.',
       },
       file: 'css',
       concept: { de: 'CSS-Animation', en: 'CSS animation' },
-      minutes: 8,
+      minutes: 6,
       steps: {
         de: [
-          'Geh in `style.css` ganz nach unten. Schreib `@keyframes dance { }`. So heißt dein Tanz.',
-          'In die Klammern kommt, was in der Mitte passiert: `50% { transform: translateY(-14px); }`. Das ist ein Hüpfer.',
-          'Darunter kommt eine neue Regel für `.playing .player`. Sie gilt nur, wenn die Musik läuft.',
-          'Schreib hinein: `animation: dance var(--beat) infinite;`. `--beat` ist genau ein Schlag deiner Musik.',
-          'Jetzt du: Probier `rotate(5deg)` oder `scale(1.1)` dazu.',
+          'Such in `style.css` ganz unten `@keyframes dance`. Dort steht, wie sich die Tiere bewegen. Bei `0px` bleiben sie noch stehen.',
+          'Mach aus `translateY(0px)` zum Beispiel `translateY(-14px)`. Damit hüpfen die Tiere nach oben.',
+          'Jetzt schaltest du den Tanz ein. Schreib in die leere Regel darunter: `animation: dance var(--beat) infinite;`',
+          'Drück auf Play. `var(--beat)` ist genau so lang wie ein Schlag deiner Musik.',
+          'Extra: Schreib hinter `translateY(-14px)` noch `rotate(5deg)`.',
         ],
         en: [
-          'Go to the very bottom of `style.css`. Write `@keyframes dance { }`. That is the name of your dance.',
-          'Inside the brackets, say what happens halfway: `50% { transform: translateY(-14px); }`. That is a hop.',
-          'Below it, add a new rule for `.playing .player`. It only counts while the music plays.',
-          'Write this inside: `animation: dance var(--beat) infinite;`. `--beat` is exactly one beat of your music.',
-          'Your turn: add `rotate(5deg)` or `scale(1.1)` as well.',
+          'At the bottom of `style.css`, find `@keyframes dance`. It says how the animals move. At `0px`, they stay where they are.',
+          'Change `translateY(0px)` to `translateY(-14px)`, for example. That makes the animals hop up.',
+          'Now switch the dance on. Write this in the empty rule below: `animation: dance var(--beat) infinite;`',
+          'Press Play. `var(--beat)` lasts exactly as long as one beat of your music.',
+          'Extra: add `rotate(5deg)` after `translateY(-14px)`.',
         ],
       },
       hint: {
-        de: 'Zähl die Klammern: `@keyframes` braucht am Ende zwei, eine für `50%` und eine für den ganzen Tanz. Zwischen `.playing` und `.player` ist ein Leerzeichen.',
-        en: 'Count the brackets: `@keyframes` needs two at the end, one for `50%` and one for the whole dance. There is a space between `.playing` and `.player`.',
+        de: 'Die Zeile mit `animation` gehört zwischen die Klammern von `.playing .player`. Minuszeichen und Semikolon sind wichtig.',
+        en: 'The `animation` line goes between the braces of `.playing .player`. Don’t forget the minus sign and the semicolon.',
       },
       solution: {
-        de: '/* Der Tanz: hoch und ein bisschen schräg */\n@keyframes dance {\n  50% {\n    transform: translateY(-14px) rotate(4deg);\n  }\n}\n\n.playing .player {\n  animation: dance var(--beat) infinite;\n}',
-        en: '/* The dance: up and a little crooked */\n@keyframes dance {\n  50% {\n    transform: translateY(-14px) rotate(4deg);\n  }\n}\n\n.playing .player {\n  animation: dance var(--beat) infinite;\n}',
+        de: '@keyframes dance {\n  50% {\n    transform: translateY(-14px) rotate(4deg);\n  }\n}\n\n/* Diese Regel gilt nur, solange die Musik läuft */\n.playing .player {\n  animation: dance var(--beat) infinite;\n}',
+        en: '@keyframes dance {\n  50% {\n    transform: translateY(-14px) rotate(4deg);\n  }\n}\n\n/* This rule only applies while the music is playing */\n.playing .player {\n  animation: dance var(--beat) infinite;\n}',
       },
       check: `
         document.querySelector('.stage').classList.add('playing')
+        const still = ['offset', 'computedOffset', 'easing', 'composite', 'transform']
+        const moves = (frame) => {
+          if (Object.keys(frame).some((key) => !still.includes(key))) return true
+          try { return !new DOMMatrix(frame.transform).isIdentity } catch { return true }
+        }
         const dancers = [...document.querySelectorAll('.player')]
-        return dancers.some((p) => p.getAnimations().some((a) => a.animationName && a.effect.getKeyframes().length))`,
+        return dancers.some((p) => p.getAnimations().some((a) => a.animationName && a.effect.getKeyframes().some(moves)))`,
+    },
+    {
+      id: 'drop',
+      title: { de: 'Der große Drop', en: 'The big drop' },
+      story: {
+        de: 'Unter der Bühne ist ein roter Button. Niemand hat ihn angeschlossen. Trau dich.',
+        en: 'There is a red button below the stage. Nobody has plugged it in yet. Go on.',
+      },
+      file: 'js',
+      concept: { de: 'Funktionen aufrufen', en: 'Calling functions' },
+      minutes: 4,
+      steps: {
+        de: [
+          'Such in `script.js` den Teil mit `dropButton`. Der rote Button reagiert schon auf Klicks, aber es passiert noch nichts.',
+          'Schreib in die leere Zeile zwischen den geschweiften Klammern `dropTheBeat()`. Damit rufst du die Funktion für den Drop auf.',
+          'Drück auf „Code ausführen“ und dann auf Play. Warte kurz und klick auf den roten Button.',
+        ],
+        en: [
+          'In `script.js`, find the part with `dropButton`. The red button already reacts to clicks, but nothing happens yet.',
+          'In the empty line between the braces, write `dropTheBeat()`. This calls the function for the drop.',
+          'Press “Run my changes”, then press Play. Wait a moment and click the red button.',
+        ],
+      },
+      hint: {
+        de: 'Schau dir weiter oben `clearButton` an. Dort steht an derselben Stelle `clearBeat()`. Die runden Klammern gehören dazu.',
+        en: 'Look at `clearButton` further up. It has `clearBeat()` in the same place. You need the parentheses too.',
+      },
+      solution: {
+        de: 'const dropButton = document.querySelector(\'#drop\')\n\ndropButton.addEventListener(\'click\', () => {\n  dropTheBeat()\n})',
+        en: 'const dropButton = document.querySelector(\'#drop\')\n\ndropButton.addEventListener(\'click\', () => {\n  dropTheBeat()\n})',
+      },
+      check: `
+        const before = window.__band.drops
+        document.querySelector('#drop').click()
+        return before === 0 && window.__band.drops > 0`,
+    },
+    {
+      id: 'crowd',
+      bonus: true,
+      title: { de: 'Bring das Publikum zum Ausrasten', en: 'Make the crowd go wild' },
+      story: {
+        de: 'Das Publikum ist noch schüchtern. Stups es fünfmal an, dann gibt es kein Halten mehr.',
+        en: 'The crowd is still shy. Poke them five times and there is no stopping them.',
+      },
+      file: 'js',
+      concept: { de: 'Zählen und if', en: 'Counting and if' },
+      minutes: 8,
+      steps: {
+        de: [
+          'Such in `script.js` die Variable `hype`. Sie zählt schon, wie oft jemand auf das Publikum klickt.',
+          'Schreib unter `hype = hype + 1` ein `if`, das prüft, ob `hype === 5` ist.',
+          'Wenn das stimmt, soll `cheer()` laufen. Gib dem Publikum außerdem mit `crowd.classList.add(\'wild\')` die Klasse `wild`.',
+          'Drück auf „Code ausführen“ und klick fünfmal auf die Tiere ganz vorne.',
+        ],
+        en: [
+          'In `script.js`, find the variable `hype`. It already counts the clicks on the crowd.',
+          'Below `hype = hype + 1`, write an `if` that checks whether `hype === 5`.',
+          'If it is, run `cheer()`. Also give the crowd the class `wild` with `crowd.classList.add(\'wild\')`.',
+          'Press “Run my changes” and click the animals at the very front five times.',
+        ],
+      },
+      hint: {
+        de: 'So fängst du an: `if (hype === 5) {`. Darunter kommen die zwei Befehle und am Ende `}`. Alles steht noch in der Funktion, also vor `})`.',
+        en: 'Start like this: `if (hype === 5) {`. Then come the two commands and a `}` at the end. All of it goes inside the function, before the `})`.',
+      },
+      solution: {
+        de: 'const crowd = document.querySelector(\'.crowd\')\nlet hype = 0\n\ncrowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add(\'wild\')\n  }\n})',
+        en: 'const crowd = document.querySelector(\'.crowd\')\nlet hype = 0\n\ncrowd.addEventListener(\'click\', () => {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add(\'wild\')\n  }\n})',
+      },
+      check: `
+        const crowd = document.querySelector('.crowd')
+        const wild = () => window.__band.cheers > 0 || crowd.classList.contains('wild')
+        const poke = () => (crowd.querySelector('.fan') || crowd).dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        poke()
+        if (wild()) return false
+        for (let i = 0; i < 100 && !wild(); i++) poke()
+        return wild()`,
     },
     {
       id: 'keys',
+      bonus: true,
       title: { de: 'Trommeln auf der Tastatur', en: 'Drum on your keyboard' },
       story: {
         de: 'Ab jetzt spielst du live mit. Deine Tastatur wird zum Schlagzeug.',
@@ -177,25 +260,25 @@ export default {
       minutes: 8,
       steps: {
         de: [
-          'Schreib unten in `script.js`: `document.addEventListener(\'keydown\', function (event) { })`. So hört die Seite auf deine Tasten.',
-          'Zwischen die geschweiften Klammern kommt ein `if`: Wenn `event.key === \'a\'` ist, dann `play(\'boom\')`.',
-          'Mach dasselbe mit zwei weiteren Tasten für `\'clap\'` und `\'tick\'`.',
-          'Drück auf „Änderungen starten“, klick einmal in die Vorschau und hau in die Tasten.',
+          'Such in `script.js` den Teil mit `keydown`. In `event.key` steht, welche Taste gedrückt wurde. Mit der Taste A spielst du schon `boom`.',
+          'Kopier das ganze `if` mit seinen Klammern und füge es darunter zweimal ein.',
+          'Ändere in den Kopien die Taste und den Sound, zum Beispiel `\'s\'` für `\'clap\'` und `\'d\'` für `\'tick\'`.',
+          'Drück auf „Code ausführen“, klick einmal in die Vorschau und spiel mit den drei Tasten.',
         ],
         en: [
-          'At the bottom of `script.js`, write `document.addEventListener(\'keydown\', function (event) { })`. Now the page listens to your keys.',
-          'Put an `if` between the curly brackets: if `event.key === \'a\'`, then `play(\'boom\')`.',
-          'Do the same with two more keys for `\'clap\'` and `\'tick\'`.',
-          'Press “Run my changes”, click into the preview once and start drumming.',
+          'In `script.js`, find the part with `keydown`. `event.key` tells you which key was pressed. The A key already plays `boom`.',
+          'Copy the whole `if` including its braces and paste it twice below.',
+          'Change the key and the sound in your copies, for example `\'s\'` for `\'clap\'` and `\'d\'` for `\'tick\'`.',
+          'Press “Run my changes”, click into the preview once and play with the three keys.',
         ],
       },
       hint: {
-        de: 'Ein `if` sieht so aus: `if (event.key === \'a\') { play(\'boom\') }`. Du brauchst drei davon, untereinander. Nimm kleine Buchstaben.',
-        en: 'An `if` looks like this: `if (event.key === \'a\') { play(\'boom\') }`. You need three of them, one below the other. Use small letters.',
+        de: 'Ein kopiertes `if` ist drei Zeilen lang und endet mit `}`. Die Zeile `})` ganz unten gibt es nur einmal. Nimm kleine Buchstaben.',
+        en: 'Each copied `if` is three lines long and ends with `}`. The `})` line at the very bottom only appears once. Use small letters.',
       },
       solution: {
-        de: "// Trommeln mit den Tasten a, s und d\ndocument.addEventListener('keydown', function (event) {\n  if (event.key === 'a') {\n    play('boom')\n  }\n  if (event.key === 's') {\n    play('clap')\n  }\n  if (event.key === 'd') {\n    play('tick')\n  }\n})",
-        en: "// Drum with the keys a, s and d\ndocument.addEventListener('keydown', function (event) {\n  if (event.key === 'a') {\n    play('boom')\n  }\n  if (event.key === 's') {\n    play('clap')\n  }\n  if (event.key === 'd') {\n    play('tick')\n  }\n})",
+        de: 'document.addEventListener(\'keydown\', (event) => {\n  if (event.key === \'a\') {\n    play(\'boom\')\n  }\n  if (event.key === \'s\') {\n    play(\'clap\')\n  }\n  if (event.key === \'d\') {\n    play(\'tick\')\n  }\n})',
+        en: 'document.addEventListener(\'keydown\', (event) => {\n  if (event.key === \'a\') {\n    play(\'boom\')\n  }\n  if (event.key === \'s\') {\n    play(\'clap\')\n  }\n  if (event.key === \'d\') {\n    play(\'tick\')\n  }\n})',
       },
       check: `
         const heard = new Set()
@@ -209,89 +292,7 @@ export default {
         for (const c of '0123456789') press(c, 'Digit' + c)
         for (const c of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter']) press(c, c)
         press(' ', 'Space')
-        return heard.size >= 2`,
-    },
-    {
-      id: 'drop',
-      title: { de: 'Der große Drop', en: 'The big drop' },
-      story: {
-        de: 'Unter der Bühne ist ein roter Button. Niemand hat ihn angeschlossen. Trau dich.',
-        en: 'There is a red button below the stage. Nobody has plugged it in yet. Go on.',
-      },
-      file: 'js',
-      concept: { de: 'Klick-Events', en: 'Click events' },
-      minutes: 6,
-      steps: {
-        de: [
-          'Schau dir in `script.js` an, wie `clearButton` gemacht ist. Du brauchst fast dasselbe noch einmal.',
-          'Hol dir den roten Button: `const dropButton = document.querySelector(\'#drop\')`.',
-          'Gib ihm einen `addEventListener` für `\'click\'`.',
-          'In die Funktion kommt `dropTheBeat()`.',
-          'Starte deine Änderungen, drück Play, warte kurz und dann: roter Button!',
-        ],
-        en: [
-          'Look at how `clearButton` is made in `script.js`. You need almost the same thing again.',
-          'Get the red button: `const dropButton = document.querySelector(\'#drop\')`.',
-          'Give it an `addEventListener` for `\'click\'`.',
-          'Put `dropTheBeat()` inside the function.',
-          'Run your changes, press Play, wait a moment and then: red button!',
-        ],
-      },
-      hint: {
-        de: 'Kopier den Block von `clearButton`, füge ihn ganz unten ein und tausche zwei Dinge: den Namen vorne und den Befehl in der Mitte.',
-        en: 'Copy the `clearButton` block, paste it at the bottom and swap two things: the name at the front and the command in the middle.',
-      },
-      solution: {
-        de: "// Der rote Button lässt es krachen\nconst dropButton = document.querySelector('#drop')\n\ndropButton.addEventListener('click', function () {\n  dropTheBeat()\n})",
-        en: "// The red button makes it go boom\nconst dropButton = document.querySelector('#drop')\n\ndropButton.addEventListener('click', function () {\n  dropTheBeat()\n})",
-      },
-      check: `
-        const before = window.__band.drops
-        document.querySelector('#drop').click()
-        return before === 0 && window.__band.drops > 0`,
-    },
-    {
-      id: 'crowd',
-      title: { de: 'Bring das Publikum zum Ausrasten', en: 'Make the crowd go wild' },
-      story: {
-        de: 'Das Publikum ist noch schüchtern. Stups es fünfmal an, dann gibt es kein Halten mehr.',
-        en: 'The crowd is still shy. Poke them five times and there is no stopping them.',
-      },
-      file: 'js',
-      concept: { de: 'Zählen mit let und if', en: 'Counting with let and if' },
-      minutes: 10,
-      steps: {
-        de: [
-          'Hol dir das Publikum: `const crowd = document.querySelector(\'.crowd\')`.',
-          'Leg einen Zähler für die Stimmung an: `let hype = 0`.',
-          'Gib `crowd` einen `addEventListener` für `\'click\'`. In der Funktion wächst die Stimmung: `hype = hype + 1`.',
-          'Darunter kommt ein `if`: Wenn `hype === 5` ist, dann `cheer()` und `crowd.classList.add(\'wild\')`.',
-          'Starte deine Änderungen und tipp auf die Tiere ganz vorne.',
-        ],
-        en: [
-          'Get the crowd: `const crowd = document.querySelector(\'.crowd\')`.',
-          'Make a counter for the mood: `let hype = 0`.',
-          'Give `crowd` an `addEventListener` for `\'click\'`. Inside, the mood grows: `hype = hype + 1`.',
-          'Below that comes an `if`: if `hype === 5`, then `cheer()` and `crowd.classList.add(\'wild\')`.',
-          'Run your changes and tap the animals at the very front.',
-        ],
-      },
-      hint: {
-        de: '`let hype = 0` muss außerhalb der Funktion stehen, sonst fängt der Zähler jedes Mal neu an. Das `if` steht innen, direkt nach dem Zählen.',
-        en: '`let hype = 0` must be outside the function, or the counter starts again every time. The `if` goes inside, right after counting.',
-      },
-      solution: {
-        de: "// Fünfmal antippen, dann rastet das Publikum aus\nconst crowd = document.querySelector('.crowd')\nlet hype = 0\n\ncrowd.addEventListener('click', function () {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add('wild')\n  }\n})",
-        en: "// Tap five times and the crowd goes wild\nconst crowd = document.querySelector('.crowd')\nlet hype = 0\n\ncrowd.addEventListener('click', function () {\n  hype = hype + 1\n  if (hype === 5) {\n    cheer()\n    crowd.classList.add('wild')\n  }\n})",
-      },
-      check: `
-        const crowd = document.querySelector('.crowd')
-        const wild = () => window.__band.cheers > 0 || crowd.classList.contains('wild')
-        const poke = () => (crowd.querySelector('.fan') || crowd).dispatchEvent(new MouseEvent('click', { bubbles: true }))
-        poke()
-        if (wild()) return false
-        for (let i = 0; i < 100 && !wild(); i++) poke()
-        return wild()`,
+        return heard.size >= 3`,
     },
   ],
   ideas: {

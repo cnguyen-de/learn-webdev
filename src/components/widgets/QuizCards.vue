@@ -27,9 +27,9 @@ const tried = computed(() => picks.value[index.value] ?? [])
 const question = computed(() => questions[index.value])
 const answer = computed(() => question.value?.options[0])
 const solved = computed(() => isSolved(index.value))
-/** 3984 is the seed that spreads the right answers evenly over the four places. */
+/** 1188 is the seed that spreads the right answers evenly over the four places. */
 const options = computed(() => {
-  return question.value ? shuffled(question.value.options, `3984${props.lesson}${index.value}`) : []
+  return question.value ? shuffled(question.value.options, `1188${props.lesson}${index.value}`) : []
 })
 
 function choose(option: string) {

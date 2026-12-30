@@ -56,3 +56,15 @@
   background-color: #c8442f;
   color: white;
 }
+
+/* The dance: how the animals move on every beat */
+@keyframes dance {
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+/* This rule only applies while the music is playing */
+.playing .player {
+  
+}

@@ -22,7 +22,7 @@ const sign = document.querySelector('.sign')
 const players = document.querySelectorAll('.player')
 
 // Play startet und stoppt die Band
-playButton.addEventListener('click', function () {
+playButton.addEventListener('click', () => {
   if (isPlaying()) {
     stopBand()
     playButton.textContent = 'Play'
@@ -33,24 +33,43 @@ playButton.addEventListener('click', function () {
 })
 
 // Dieser Button leert die Beat-Maschine
-clearButton.addEventListener('click', function () {
+clearButton.addEventListener('click', () => {
   clearBeat()
 })
 
 // Tipp ein Tier an und es spielt für dich
 for (const player of players) {
-  player.addEventListener('click', function () {
+  player.addEventListener('click', () => {
     play(player.id)
   })
 }
 
 // Das passiert bei jedem Schlag der Musik
-onBeat(function () {
+onBeat(() => {
   sign.classList.toggle('tilt')
 })
 
-// Trommeln mit den Tasten a, s und d
-document.addEventListener('keydown', function (event) {
+// Der rote Button lässt es krachen
+const dropButton = document.querySelector('#drop')
+
+dropButton.addEventListener('click', () => {
+  dropTheBeat()
+})
+
+// Bonus: Hier wird gezählt, wie oft jemand auf das Publikum klickt
+const crowd = document.querySelector('.crowd')
+let hype = 0
+
+crowd.addEventListener('click', () => {
+  hype = hype + 1
+  if (hype === 5) {
+    cheer()
+    crowd.classList.add('wild')
+  }
+})
+
+// Bonus: Trommeln auf der Tastatur
+document.addEventListener('keydown', (event) => {
   if (event.key === 'a') {
     play('boom')
   }
@@ -59,24 +78,5 @@ document.addEventListener('keydown', function (event) {
   }
   if (event.key === 'd') {
     play('tick')
-  }
-})
-
-// Der rote Button lässt es krachen
-const dropButton = document.querySelector('#drop')
-
-dropButton.addEventListener('click', function () {
-  dropTheBeat()
-})
-
-// Fünfmal antippen, dann rastet das Publikum aus
-const crowd = document.querySelector('.crowd')
-let hype = 0
-
-crowd.addEventListener('click', function () {
-  hype = hype + 1
-  if (hype === 5) {
-    cheer()
-    crowd.classList.add('wild')
   }
 })

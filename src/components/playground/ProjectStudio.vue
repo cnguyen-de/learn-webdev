@@ -15,11 +15,11 @@ const props = defineProps<{ project: Project }>()
 const { lang } = props.project
 const t = {
   de: {
-    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Lies die Schritte noch mal durch oder lass dir einen Tipp anzeigen.', yes: 'Mission geschafft!', next: 'Nächste Mission', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
+    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Lies die Schritte noch mal durch oder lass dir einen Tipp anzeigen.', yes: 'Mission geschafft!', next: 'Nächste Mission', bonus: 'Bonus', toBonus: 'Zur Bonusmission', finished: 'Dein Projekt ist fertig. Die Bonusmissionen und die Ideen hier sind freiwillig.', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
     page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Von vorn anfangen', ideas: 'Ideen für deine Version', yours: 'deine Version', where: 'Hier arbeitest du:',
   },
   en: {
-    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Check the steps again or try a hint.', yes: 'Mission complete!', next: 'Next mission', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
+    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Check the steps again or try a hint.', yes: 'Mission complete!', next: 'Next mission', bonus: 'Bonus', toBonus: 'Go to the bonus mission', finished: 'Your project is finished. The bonus missions and these ideas are optional.', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
     page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Start over', ideas: 'Ideas to try next', yours: 'your version', where: 'Edit',
   },
 }[lang]
@@ -37,7 +37,7 @@ const firstOpen = props.project.missions.findIndex((m) => !done.value.includes(m
 const current = ref(Math.max(firstOpen, 0))
 const mission = computed(() => props.project.missions[current.value])
 const fileName = computed(() => FILES.find((f) => f.key === mission.value.file)?.name)
-const allDone = computed(() => props.project.missions.every((m) => done.value.includes(m.id)))
+const allDone = computed(() => props.project.missions.every((m) => m.bonus || done.value.includes(m.id)))
 
 const tab = ref<FileKey>(mission.value.file)
 const problem = ref<{ text: string; line: number | null } | null>(null)
@@ -131,23 +131,24 @@ onMounted(() => preview.value?.run())
     <div class="grid min-w-0 gap-5">
       <!-- Mission -->
       <section class="rounded-2xl bg-white p-5 sm:p-7" :aria-label="t.mission">
-        <nav class="flex flex-wrap gap-2" :aria-label="t.missions">
-          <button
-            v-for="(m, i) in project.missions"
-            :key="m.id"
-            type="button"
-            class="grid size-10 place-items-center rounded-full font-display font-bold transition-transform hover:scale-110"
-            :class="[done.includes(m.id) ? 'bg-leaf text-white' : 'bg-tone-mid', i === current && 'outline-3 outline-offset-2 outline-ink']"
-            :aria-current="i === current ? 'step' : undefined"
-            :aria-label="`${t.mission} ${i + 1}: ${m.title}${done.includes(m.id) ? ` (${t.done})` : ''}`"
-            @click="goTo(i)"
-          >
-            {{ done.includes(m.id) ? '✓' : i + 1 }}
-          </button>
+        <nav class="flex flex-wrap items-center gap-2" :aria-label="t.missions">
+          <template v-for="(m, i) in project.missions" :key="m.id">
+            <span v-if="m.bonus && !project.missions[i - 1]?.bonus" class="ml-2 text-sm font-semibold text-ink-soft">{{ t.bonus }}</span>
+            <button
+              type="button"
+              class="grid size-10 place-items-center rounded-full font-display font-bold transition-transform hover:scale-110"
+              :class="[done.includes(m.id) ? 'bg-leaf text-white' : 'bg-tone-mid', i === current && 'outline-3 outline-offset-2 outline-ink']"
+              :aria-current="i === current ? 'step' : undefined"
+              :aria-label="`${m.bonus ? t.bonus : t.mission} ${i + 1}: ${m.title}${done.includes(m.id) ? ` (${t.done})` : ''}`"
+              @click="goTo(i)"
+            >
+              {{ done.includes(m.id) ? '✓' : i + 1 }}
+            </button>
+          </template>
         </nav>
 
         <h2 class="mt-5 text-2xl sm:text-3xl">{{ mission.title }}</h2>
-        <p class="mt-1 text-[0.95rem] text-ink-soft">{{ mission.concept }}, {{ t.about }} {{ mission.minutes }} min. {{ t.where }} <span class="font-mono">{{ fileName }}</span></p>
+        <p class="mt-1 text-[0.95rem] text-ink-soft"><strong v-if="mission.bonus">{{ t.bonus }}: </strong>{{ mission.concept }}, {{ t.about }} {{ mission.minutes }} min. {{ t.where }} <span class="font-mono">{{ fileName }}</span></p>
         <p class="mt-3">{{ mission.story }}</p>
         <ol class="mt-3 list-decimal space-y-1.5 pl-6 marker:font-bold">
           <li v-for="step in mission.steps" :key="step"><RichText :text="step" /></li>
@@ -160,7 +161,7 @@ onMounted(() => preview.value?.run())
         <p v-if="verdict === 'yes'" class="mt-4 animate-pop font-display text-2xl font-bold text-[#1f7a41]" role="status">{{ t.yes }}</p>
 
         <div class="mt-5 flex flex-wrap items-center gap-3">
-          <BaseButton v-if="verdict === 'yes' && current < project.missions.length - 1" @click="goTo(current + 1)">{{ t.next }}</BaseButton>
+          <BaseButton v-if="verdict === 'yes' && current < project.missions.length - 1" @click="goTo(current + 1)">{{ project.missions[current + 1]!.bonus ? t.toBonus : t.next }}</BaseButton>
           <BaseButton v-else :disabled="verdict === 'checking'" @click="check">{{ verdict === 'checking' ? t.checking : t.check }}</BaseButton>
           <BaseButton v-if="!showHint" variant="quiet" size="sm" @click="showHint = true">{{ t.hint }}</BaseButton>
           <BaseButton v-else-if="!showSolution" variant="quiet" size="sm" @click="showSolution = true">{{ t.answer }}</BaseButton>
@@ -213,6 +214,7 @@ onMounted(() => preview.value?.run())
 
     <section v-if="allDone" class="rounded-2xl bg-white p-6 sm:p-8 lg:col-span-2">
       <h2 class="text-3xl">{{ t.ideas }}</h2>
+      <p class="mt-3">{{ t.finished }}</p>
       <ul class="mt-4 grid list-disc gap-x-10 gap-y-2 pl-6 sm:grid-cols-2">
         <li v-for="idea in project.ideas" :key="idea"><RichText :text="idea" /></li>
       </ul>

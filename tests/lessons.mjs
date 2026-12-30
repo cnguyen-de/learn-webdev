@@ -116,6 +116,10 @@ const PLAY = {
     await page.getByRole('button', { name: 'index.html' }).click()
     await editor(page, null, (code) => code.replace('<li>', '<li class="important">'))
     await wait(2500)
+    const arrow = widget(page, 'Move the arrow').locator('input')
+    await slide(arrow.nth(0), -24)
+    await slide(arrow.nth(1), 12)
+    await slide(arrow.nth(2), 0.8)
   },
   async js(page) {
     const trace = async (name) => {
@@ -148,23 +152,6 @@ const PLAY = {
     await steps(page, 'Click by click', 'clicks')
     await editor(widget(page, 'Where should the class go?'), null, (code) => code.replace('votes = votes + 1', "voted = !voted\n  votes = voted ? votes + 1 : votes - 1\n  button.classList.toggle('voted', voted)\n  message.textContent = voted ? 'Thanks' : 'Do you want to go?'"))
     await wait(2500)
-  },
-  async motion(page) {
-    const frames = widget(page, 'Frames per second').locator('input')
-    await slide(frames.nth(0), 60)
-    await slide(frames.nth(1), 8)
-    const lab = widget(page, 'Jump physics')
-    const jump = async (power, gravity) => {
-      await slide(lab.locator('input').nth(0), power)
-      await slide(lab.locator('input').nth(1), gravity)
-      await lab.getByRole('button', { name: 'Jump!' }).click()
-      await lab.getByRole('status').filter({ hasText: /\w/ }).waitFor({ timeout: 6000 })
-    }
-    await jump(13, 0.5)
-    await jump(9, 0.2)
-    await page.getByRole('button', { name: /Move the player/ }).focus()
-    for (let i = 0; i < 26; i++) await page.keyboard.press('ArrowRight')
-    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown')
   },
 }
 
