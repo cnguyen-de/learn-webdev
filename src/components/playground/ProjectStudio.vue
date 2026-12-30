@@ -10,6 +10,7 @@ import { buildStandalone, friendlyError, type Code, type FileKey } from '~/lib/r
 import type { Project } from '~/lib/projects'
 import { markMission, progress } from '~/lib/progress'
 import { sound } from '~/lib/sound'
+import { upgradeProject } from '~/lib/upgradeProject'
 
 const props = defineProps<{ project: Project }>()
 const { lang } = props.project
@@ -31,7 +32,8 @@ const FILES: { key: FileKey; name: string }[] = [
   { key: 'js', name: 'script.js' },
 ]
 
-const code = reactive<Code>({ ...(progress.value.code[storeKey] ?? props.project.starter) })
+const saved = progress.value.code[storeKey]
+const code = reactive<Code>(saved ? upgradeProject(saved, props.project.starter) : { ...props.project.starter })
 const done = computed(() => progress.value.missions[props.project.id] ?? [])
 const firstOpen = props.project.missions.findIndex((m) => !done.value.includes(m.id))
 const current = ref(Math.max(firstOpen, 0))
