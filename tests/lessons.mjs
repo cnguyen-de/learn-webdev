@@ -34,7 +34,7 @@ const PLAY = {
   async journey(page) {
     const trip = widget(page, 'Pressing Enter, in slow motion')
     await trip.getByRole('button', { name: 'Press Enter' }).click()
-    for (let i = 0; i < 6; i++) await trip.getByRole('button', { name: 'Next step' }).click()
+    for (let i = 0; i < 7; i++) await trip.getByRole('button', { name: 'Next step' }).click()
     const dns = widget(page, 'Ask DNS yourself')
     for (const name of ['beats.example', 'beats.example', 'nope.example']) {
       await dns.getByLabel('Domain').fill(name)

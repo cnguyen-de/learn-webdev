@@ -17,34 +17,36 @@ interface Step { id: string; ms: number; legs: Leg[]; title: string; text: strin
 
 const t = {
   de: {
-    title: 'Einmal Enter drücken, in Zeitlupe', task: 'Öffne beats.example Schritt für Schritt. Danach schalte auf http um und vergleiche.',
+    title: 'Einmal Enter drücken, in Zeitlupe', task: 'Öffne beats.example Schritt für Schritt. Wechsle danach zu http: Welcher Schritt fehlt?',
     start: 'Enter drücken', next: 'Nächster Schritt', back: 'Zurück', again: 'Nochmal', auto: 'Automatisch', stop: 'Anhalten', step: 'Schritt', total: 'Gesamt', server: 'Webserver', dns: 'DNS-Server', page: 'Beats', sub: 'Dein Beat in 16 Schritten', waiting: 'wartet auf Antwort', note: 'Die Zeiten sind typische Beispielwerte.', time: 'Was wie lange dauert',
-    names: { url: 'Adresse', dns: 'DNS', tcp: 'Verbindung', tls: 'Verschlüsselung', req: 'Anfrage', res: 'Antwort', render: 'Aufbau' } as Record<string, string>,
+    names: { url: 'Adresse', dns: 'DNS', tcp: 'Verbindung', tls: 'Verschlüsselung', req: 'Anfrage', res: 'Antwort', files: 'CSS und JS', render: 'Aufbau' } as Record<string, string>,
     s: {
       url: ['Der Name reicht nicht', 'Du gibst beats.example ein. Computer adressieren sich aber über Nummern, die IP-Adressen. Der Browser muss also erst herausfinden, welche Nummer zu diesem Namen gehört.'],
       dns: ['DNS: aus Name wird Nummer', 'Der Browser fragt einen DNS-Server. DNS steht für Domain Name System, das Namensverzeichnis des Internets. Die Antwort: 203.0.113.7. Der Browser merkt sie sich eine Weile.'],
       tcp: ['Verbindung aufbauen', 'Browser und Server prüfen mit drei kurzen Nachrichten, ob beide bereit sind. Der Browser spricht dabei einen Port an, also ein bestimmtes Programm auf dem Server.'],
-      tls: ['Verschlüsselung aushandeln', 'Der Server weist sich mit einem Zertifikat aus. Dann einigen sich beide auf einen geheimen Schlüssel. Ab hier kann unterwegs niemand mehr mitlesen. Das ist das S in HTTPS.'],
+      tls: ['Verschlüsselung aushandeln', 'Der Server weist sich mit einem Zertifikat aus. Außerdem tauschen beide einen öffentlichen Wert aus und berechnen daraus denselben geheimen Schlüssel. Der Schlüssel selbst wird nie verschickt. Das ist das S in HTTPS.'],
       req: ['Die Anfrage', 'Jetzt erst sagt der Browser, was er will: GET / heißt „gib mir die Startseite“. So eine Anfrage nennt man Request.'],
-      res: ['Die Antwort', 'Der Server schickt den Status 200 (alles in Ordnung) und dann die Dateien: HTML, CSS und JavaScript. Das ist die Response.'],
+      res: ['Die Antwort', 'Der Server schickt den Status 200 (alles in Ordnung) und das HTML der Startseite. Das ist die Response.'],
+      files: ['Weitere Dateien holen', 'Im HTML steht, welche CSS- und JavaScript-Dateien zur Seite gehören. Für jede schickt der Browser eine eigene Anfrage.'],
       render: ['Der Browser baut die Seite', 'Aus dem Text der drei Dateien entsteht das, was du siehst. Alles zusammen dauert hier etwas mehr als eine Zehntelsekunde.'],
     } as Record<string, [string, string]>,
-    leg: { cert: 'Zertifikat', key: 'Schlüssel' },
+    leg: { cert: 'Zertifikat', value: 'Wert', key: 'Schlüssel' },
   },
   en: {
-    title: 'Pressing Enter, in slow motion', task: 'Open beats.example step by step. Then switch to http and compare.',
+    title: 'Pressing Enter, in slow motion', task: 'Open beats.example step by step. Then switch to http: which step is missing?',
     start: 'Press Enter', next: 'Next step', back: 'Back', again: 'Again', auto: 'Autoplay', stop: 'Pause', step: 'Step', total: 'Total', server: 'Web server', dns: 'DNS server', page: 'Beats', sub: 'Your beat in 16 steps', waiting: 'waiting for a response', note: 'The times are typical example values.', time: 'What takes how long',
-    names: { url: 'Address', dns: 'DNS', tcp: 'Connection', tls: 'Encryption', req: 'Request', res: 'Response', render: 'Rendering' } as Record<string, string>,
+    names: { url: 'Address', dns: 'DNS', tcp: 'Connection', tls: 'Encryption', req: 'Request', res: 'Response', files: 'CSS and JS', render: 'Rendering' } as Record<string, string>,
     s: {
       url: ['A name is not enough', 'You enter beats.example. But computers address each other by numbers, called IP addresses. So the browser first has to find out which number belongs to this name.'],
       dns: ['DNS: from name to number', 'The browser asks a DNS server. DNS stands for Domain Name System, the directory of the internet. The answer: 203.0.113.7. The browser remembers it for a while.'],
       tcp: ['Opening a connection', 'With three short messages, browser and server check that both are ready. The browser addresses a port, which means one particular program on the server.'],
-      tls: ['Agreeing on encryption', 'The server identifies itself with a certificate. Then both agree on a secret key. From here on nobody along the way can read the messages. That is the S in HTTPS.'],
+      tls: ['Agreeing on encryption', 'The server identifies itself with a certificate. Both sides also exchange a public value and use it to calculate the same secret key. The key itself is never sent. That is the S in HTTPS.'],
       req: ['The request', 'Only now does the browser say what it wants: GET / means “give me the start page”. This is called a request.'],
-      res: ['The response', 'The server sends the status 200 (all good) and then the files: HTML, CSS and JavaScript. This is the response.'],
+      res: ['The response', 'The server sends the status 200 (all good) and the HTML of the start page. This is the response.'],
+      files: ['Fetching more files', 'The HTML says which CSS and JavaScript files belong to the page. The browser sends a separate request for each one.'],
       render: ['The browser builds the page', 'The text of the three files turns into what you see. In this example it all takes a little more than a tenth of a second.'],
     } as Record<string, [string, string]>,
-    leg: { cert: 'certificate', key: 'key' },
+    leg: { cert: 'certificate', value: 'value', key: 'secret key' },
   },
 }[props.lang]
 
@@ -61,9 +63,10 @@ const steps = computed<Step[]>(() => {
     ['url', 0, []],
     ['dns', 24, [leg('browser', 'dns', 'beats.example?'), leg('dns', 'browser', '203.0.113.7')]],
     ['tcp', 18, [leg('browser', 'server', `SYN :${port}`), leg('server', 'browser', 'SYN-ACK'), leg('browser', 'server', 'ACK')]],
-    ['tls', 31, [leg('server', 'browser', t.leg.cert), leg('browser', 'server', t.leg.key)]],
+    ['tls', 31, [leg('browser', 'server', `${t.leg.value} A`), leg('server', 'browser', `${t.leg.value} B`), leg('server', 'browser', t.leg.cert)]],
     ['req', 9, [leg('browser', 'server', 'GET /')]],
-    ['res', 42, [leg('server', 'browser', '200 OK'), leg('server', 'browser', 'HTML'), leg('server', 'browser', 'CSS + JS')]],
+    ['res', 27, [leg('server', 'browser', '200 OK'), leg('server', 'browser', 'HTML')]],
+    ['files', 35, [leg('browser', 'server', 'GET /style.css'), leg('server', 'browser', 'CSS'), leg('browser', 'server', 'GET /script.js'), leg('server', 'browser', 'JavaScript')]],
     ['render', 20, []],
   ]
   return list.filter(([id]) => id !== 'tls' || secure.value).map(([id, ms, legs]) => ({ id, ms, legs, title: t.s[id][0], text: t.s[id][1] }))
@@ -81,6 +84,8 @@ const rows = computed(() => {
     return row
   })
 })
+/** Both ends work out the key themselves, so it appears there and never travels. */
+const hasKey = computed(() => secure.value && reached('tls') && !(step.value?.id === 'tls' && label.value))
 const elapsed = computed(() => rows.value.filter((r) => r.shown).reduce((n, r) => n + r.ms, 0))
 
 let run = 0 // a newer step cancels the animation of the older one
@@ -161,6 +166,8 @@ onBeforeUnmount(() => { clearTimeout(timer); run++ })
           <li v-for="p in [[443, 'https'], [80, 'http'], [22, 'ssh']]" :key="p[0]" class="flex justify-between rounded-md px-2 py-0.5 transition-colors duration-500 sm:py-1" :class="reached('tcp') && p[0] === (secure ? 443 : 80) ? 'bg-tone font-bold text-ink' : 'bg-white/10'"><span>:{{ p[0] }}</span><span class="max-sm:hidden">{{ p[1] }}</span></li>
         </ul>
       </div>
+
+      <template v-if="hasKey"><span v-for="x in [19, 81]" :key="x" class="absolute top-[87%] -translate-x-1/2 animate-pop rounded-md bg-[#5fd38d] px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-ink" :style="{ left: `${x}%` }">{{ t.leg.key }}</span></template>
 
       <span ref="packet" class="absolute -translate-1/2 rounded-lg px-2.5 py-1 font-mono text-[0.8rem] font-bold whitespace-nowrap text-ink sm:text-base" :class="[label ? 'opacity-100' : 'opacity-0', secure && index > steps.findIndex((s) => s.id === 'tls') ? 'bg-[#5fd38d]' : 'bg-tone']">{{ label }}</span>
     </div>

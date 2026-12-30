@@ -15,11 +15,11 @@ You almost never have to type the port. For `http` the browser uses 80 automatic
 
 ## HTTP and HTTPS
 
-On its way to the server, your message passes through many devices that are not yours, starting with the Wi-Fi router. **HTTP** sends everything as readable text. **HTTPS** encrypts it first, so that only the server can read it again.
+On its way to the server, your message passes through many devices that are not yours, starting with the Wi-Fi router. **HTTP** sends everything as readable text. **HTTPS** improves three things: the browser uses a certificate to check that it is really connected to this domain. Everything is encrypted. And if someone changes something on the way, it gets noticed.
 
 <LoginSniffer client:visible lang="en" />
 
-<FuchsiTip>**HTTPS does not mean “trustworthy”.** It only protects the transport. Phishing sites use HTTPS too. So always check the domain before you enter a password.</FuchsiTip>
+<FuchsiTip>**HTTPS does not mean “trustworthy”.** A phishing site can have a valid certificate for its own domain. So always check the domain before you enter a password.</FuchsiTip>
 
 ## Data travels in packets
 

@@ -15,11 +15,11 @@ Eintippen musst du den Port fast nie. Bei `http` nimmt der Browser automatisch 8
 
 ## HTTP und HTTPS
 
-Auf dem Weg zum Server läuft deine Nachricht über viele fremde Geräte, angefangen beim WLAN-Router. **HTTP** überträgt alles als lesbaren Text. **HTTPS** verschlüsselt es vorher, sodass nur der Server es wieder lesen kann.
+Auf dem Weg zum Server läuft deine Nachricht über viele fremde Geräte, angefangen beim WLAN-Router. **HTTP** überträgt alles als lesbaren Text. **HTTPS** macht drei Dinge besser: Der Browser prüft per Zertifikat, ob er wirklich mit dieser Domain verbunden ist. Alles wird verschlüsselt. Und wenn unterwegs jemand etwas verändert, fällt es auf.
 
 <LoginSniffer client:visible lang="de" />
 
-<FuchsiTip>**HTTPS heißt nicht „vertrauenswürdig“.** Es schützt nur den Transport. Auch Phishing-Seiten benutzen HTTPS. Prüf deshalb immer die Domain, bevor du ein Passwort eingibst.</FuchsiTip>
+<FuchsiTip>**HTTPS heißt nicht „vertrauenswürdig“.** Eine Phishing-Seite kann ein gültiges Zertifikat für ihre eigene Domain haben. Prüf deshalb immer die Domain, bevor du ein Passwort eingibst.</FuchsiTip>
 
 ## Daten reisen in Paketen
 
