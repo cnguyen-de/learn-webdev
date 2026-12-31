@@ -14,6 +14,8 @@ const description = Astro.props.description ?? {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    {/* Must be inline: Chrome aborts the page transition if this rule only arrives with the stylesheet. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

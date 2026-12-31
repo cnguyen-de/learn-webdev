@@ -40,8 +40,6 @@
   }
 }
 
-@view-transition { navigation: auto; }
-
 @layer base {
   html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { @apply overflow-x-clip bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
@@ -69,7 +67,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  @view-transition { navigation: none; }
 }
 
 @keyframes arrow { 50% { transform: translateY(var(--y)) rotate(var(--r)); } }
