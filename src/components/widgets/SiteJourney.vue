@@ -143,32 +143,32 @@ onBeforeUnmount(() => { clearTimeout(timer); run++ })
       </svg>
 
       <div class="absolute top-[17%] left-1/2 w-32 -translate-1/2 rounded-xl bg-[#332d40] px-2 py-3 text-center sm:w-44" :class="step?.id === 'dns' && 'ring-2 ring-tone'">
-        <p class="text-sm font-semibold sm:text-base">{{ t.dns }}</p><p class="font-mono text-[0.8rem] text-white/75">9.9.9.9</p>
+        <p class="text-sm font-semibold sm:text-base">{{ t.dns }}</p><p class="font-mono text-sm text-white/75">9.9.9.9</p>
       </div>
 
       <div class="absolute top-[58%] left-[19%] w-[34%] -translate-1/2 overflow-hidden rounded-xl bg-white text-ink" >
         <div class="flex items-center gap-1.5 bg-[#dcd8e4] p-1.5 sm:p-2">
           <span v-for="n in 3" :key="n" class="size-2 rounded-full bg-ink/25 max-sm:hidden" />
-          <span class="flex-1 truncate rounded-md bg-white px-2 py-0.5 text-[0.72rem] sm:text-sm">{{ secure ? 'https' : 'http' }}://www.google.com</span>
+          <span class="flex-1 truncate rounded-md bg-white px-2 py-0.5 text-xs sm:text-sm">{{ secure ? 'https' : 'http' }}://www.google.com</span>
         </div>
         <div class="grid h-24 place-items-center sm:h-36">
           <div v-if="built" class="grid size-full animate-pop place-content-center justify-items-center bg-white p-2 text-center">
-            <p class="font-display text-lg leading-none font-bold sm:text-3xl">{{ t.page }}</p><span class="mt-2 w-24 rounded-full px-3 py-0.5 text-left text-[0.72rem] text-ink-soft ring-1 ring-ink/30 ring-inset sm:mt-3 sm:w-44 sm:py-1 sm:text-sm">{{ t.sub }}</span>
+            <p class="font-display text-lg leading-none font-bold sm:text-3xl">{{ t.page }}</p><span class="mt-2 w-24 rounded-full px-3 py-0.5 text-left text-xs text-ink-soft ring-1 ring-ink/30 ring-inset sm:mt-3 sm:w-44 sm:py-1 sm:text-sm">{{ t.sub }}</span>
           </div>
           <span v-else-if="index >= 0" class="size-6 animate-spin rounded-full border-3 border-ink/15 border-t-ink" />
         </div>
       </div>
 
-      <div class="absolute top-[58%] left-[81%] w-[32%] -translate-1/2 rounded-xl bg-[#332d40] p-1.5 sm:w-[28%] sm:p-4">
-        <p class="text-sm font-semibold sm:text-base">{{ t.server }}</p><p class="font-mono text-[0.65rem] tracking-tighter text-white/75 sm:text-sm sm:tracking-normal">{{ reached('dns') ? '142.251.153.119' : '?' }}</p>
-        <ul class="mt-2 grid gap-1 font-mono text-[0.75rem] sm:text-sm">
+      <div class="absolute top-[58%] left-[81%] w-[36%] -translate-1/2 rounded-xl bg-[#332d40] p-1.5 sm:w-[28%] sm:p-4">
+        <p class="text-sm font-semibold sm:text-base">{{ t.server }}</p><p class="font-mono text-xs tracking-tighter text-white/75 sm:text-sm sm:tracking-normal">{{ reached('dns') ? '142.251.153.119' : '?' }}</p>
+        <ul class="mt-2 grid gap-1 font-mono text-xs sm:text-sm">
           <li v-for="p in [[443, 'https'], [80, 'http'], [22, 'ssh']]" :key="p[0]" class="flex justify-between rounded-md px-2 py-0.5 transition-colors duration-500 sm:py-1" :class="reached('tcp') && p[0] === (secure ? 443 : 80) ? 'bg-tone font-bold text-ink' : 'bg-white/10'"><span>:{{ p[0] }}</span><span class="max-sm:hidden">{{ p[1] }}</span></li>
         </ul>
       </div>
 
       <template v-if="hasKey"><span v-for="x in [19, 81]" :key="x" class="absolute top-[87%] -translate-x-1/2 animate-pop rounded-md bg-[#5fd38d] px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-ink" :style="{ left: `${x}%` }">{{ t.leg.key }}</span></template>
 
-      <span ref="packet" class="absolute -translate-1/2 rounded-lg px-2.5 py-1 font-mono text-[0.8rem] font-bold whitespace-nowrap text-ink sm:text-base" :class="[label ? 'opacity-100' : 'opacity-0', secure && index > steps.findIndex((s) => s.id === 'tls') ? 'bg-[#5fd38d]' : 'bg-tone']">{{ label }}</span>
+      <span ref="packet" class="absolute -translate-1/2 rounded-lg px-2.5 py-1 font-mono text-sm font-bold whitespace-nowrap text-ink sm:text-base" :class="[label ? 'opacity-100' : 'opacity-0', secure && index > steps.findIndex((s) => s.id === 'tls') ? 'bg-[#5fd38d]' : 'bg-tone']">{{ label }}</span>
     </div>
 
     <div class="mt-5 grid gap-6 md:grid-cols-2">
@@ -185,7 +185,7 @@ onBeforeUnmount(() => { clearTimeout(timer); run++ })
           <BaseButton v-if="index < last" size="sm" variant="quiet" @click="toggleAuto">{{ auto ? t.stop : t.auto }}</BaseButton>
         </div>
       </div>
-      <div class="rounded-xl bg-white p-4">
+      <div class="rounded-2xl bg-white p-4">
         <p class="flex justify-between font-semibold"><span>{{ t.time }}</span><span class="tabular-nums">{{ elapsed }} ms</span></p>
         <ul class="mt-2 grid gap-1.5 text-sm">
           <li v-for="r in rows" :key="r.id" class="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-2"><span>{{ t.names[r.id] }}</span><span class="relative h-4 rounded bg-panel"><span class="absolute inset-y-0 rounded transition-[width] duration-700" :class="r.id === 'tls' ? 'bg-[#2e9e5f]' : 'bg-tone-deep'" :style="{ left: `${r.left}%`, width: r.shown ? `${r.width}%` : '0' }" /></span><span class="text-right tabular-nums">{{ r.shown ? `${r.ms} ms` : '' }}</span></li>

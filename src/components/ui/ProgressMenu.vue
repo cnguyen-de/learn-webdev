@@ -96,7 +96,7 @@ function toggleSound() {
 
     <div class="mt-8 flex justify-between gap-3">
       <BaseButton size="sm" variant="quiet" :aria-pressed="soundOn" @click="toggleSound">{{ soundOn ? t.soundOn : t.soundOff }}</BaseButton>
-      <BaseButton size="sm" @click="dialog?.close()">{{ t.close }}</BaseButton>
+      <BaseButton size="sm" variant="quiet" @click="dialog?.close()">{{ t.close }}</BaseButton>
     </div>
   </dialog>
 </template>

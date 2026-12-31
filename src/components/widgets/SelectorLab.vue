@@ -67,7 +67,7 @@ function next() {
           <BaseButton class="mt-2" :disabled="!solved" @click="next">{{ t.next }}</BaseButton>
         </form>
       </div>
-      <div class="space-y-1 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-[0.9rem] text-white sm:text-[0.95rem]">
+      <div class="space-y-1 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-sm text-white sm:text-[0.95rem]">
         <p v-for="l in LINES" :key="l.id" class="relative min-h-8 rounded-md py-1 pr-2 whitespace-nowrap transition-colors" :class="[lit?.includes(l.id) && 'bg-tone text-ink', l.tag === 'li' ? 'pl-11' : 'pl-6', l.open && !lit?.includes(l.id) && 'text-white/65']"><span v-if="wanted.includes(l.id)" class="absolute top-1/2 left-1.5 size-2 -translate-y-1/2 rounded-full" :class="lit?.includes(l.id) ? 'bg-ink' : 'bg-tone'" />{{ l.open ?? `<${l.tag}${l.attrs}>${l.text}</${l.tag}>` }}</p>
       </div>
     </div>

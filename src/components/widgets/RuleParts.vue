@@ -64,6 +64,6 @@ function show(part: Part) {
         </div>
       </div>
     </div>
-    <div class="mt-4 min-h-32 rounded-xl p-5 transition-colors duration-300" :style="{ background: open ? COLORS[open] : 'white' }" aria-live="polite"><template v-if="info"><h4 class="font-display text-xl font-bold">{{ info[0] }}</h4><p class="mt-1 max-w-2xl">{{ info[1] }}</p></template><p v-else>{{ t.empty }}</p></div>
+    <div class="mt-4 min-h-32 rounded-2xl p-5 transition-colors duration-300" :style="{ background: open ? COLORS[open] : 'white' }" aria-live="polite"><template v-if="info"><h4 class="font-display text-xl font-bold">{{ info[0] }}</h4><p class="mt-1 max-w-2xl">{{ info[1] }}</p></template><p v-else>{{ t.empty }}</p></div>
   </WidgetFrame>
 </template>

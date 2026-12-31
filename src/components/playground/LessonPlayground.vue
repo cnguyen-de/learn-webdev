@@ -96,7 +96,7 @@ function onProblem(text: string, line: number | null) {
     <h4 class="mt-5 font-display text-lg font-bold">{{ !allPassed ? t.goals : mistake ? t.fix : t.done }}</h4>
     <ul class="mt-2 grid gap-2">
       <li v-for="(g, i) in goals" :key="g.text" class="flex items-start gap-3">
-        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-sm font-bold transition-colors" :class="passed[i] ? 'animate-pop bg-leaf text-white' : 'bg-white'">{{ passed[i] ? '✓' : '' }}</span>
+        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md text-sm font-bold transition-colors" :class="passed[i] ? 'animate-pop bg-leaf text-white' : 'bg-white ring-1 ring-ink/20 ring-inset'">{{ passed[i] ? '✓' : '' }}</span>
         <RichText :text="g.text" />
       </li>
     </ul>

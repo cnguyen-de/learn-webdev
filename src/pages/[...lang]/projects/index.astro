@@ -17,16 +17,16 @@ const t = {
 <Base title={t.title} lang={lang} tone="#ffcb3d">
   <main>
     <header class="overflow-hidden bg-tone px-4 sm:px-8">
-      <div class="mx-auto flex max-w-6xl items-end justify-between gap-6">
-        <div class="py-10 sm:py-16"><h1 class="text-[2.6rem] sm:text-6xl">{t.title}</h1><p class="mt-4 max-w-xl text-lg">{t.intro}</p></div>
+      <div class="mx-auto flex max-w-5xl items-end justify-between gap-6">
+        <div class="py-10 sm:py-16"><h1 class="text-4xl sm:text-6xl">{t.title}</h1><p class="mt-4 max-w-xl text-lg">{t.intro}</p></div>
         <FuchsiFox pose="point" class="-mb-6 hidden w-52 shrink-0 -scale-x-100 md:block" />
       </div>
     </header>
     {projects.map((p) => (
       <section class="bg-tone px-4 py-12 sm:px-8 sm:py-16" style={`--tone:${p.color};--color-tone:${p.color}`}>
-        <div class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+        <div class="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
           <div>
-            <h2 class="text-4xl sm:text-5xl">{p.title}</h2>
+            <h2 class="text-3xl sm:text-4xl">{p.title}</h2>
             <p class="mt-3 text-xl">{p.tagline}</p>
             <p class="mt-3">{p.pitch}</p>
             <p class="mt-3 font-semibold">{t.missions(p.missions.filter((m) => !m.bonus).length, p.missions.filter((m) => m.bonus).length)}</p>

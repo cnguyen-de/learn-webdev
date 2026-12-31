@@ -49,6 +49,6 @@ function show(id: string) {
         <span class="mt-0.5 block text-sm">{{ seen.has(p.id) ? p.name : '?' }}</span>
       </button>
     </div>
-    <div class="mt-4 min-h-32 rounded-xl p-5 transition-colors duration-300" :style="{ background: part ? COLORS[part.id] : 'white' }" aria-live="polite"><template v-if="part"><h4 class="font-display text-xl font-bold">{{ part.name }}</h4><p class="mt-1 max-w-2xl">{{ part.what }}</p></template><p v-else>{{ t.empty }}</p></div>
+    <div class="mt-4 min-h-32 rounded-2xl p-5 transition-colors duration-300" :style="{ background: part ? COLORS[part.id] : 'white' }" aria-live="polite"><template v-if="part"><h4 class="font-display text-xl font-bold">{{ part.name }}</h4><p class="mt-1 max-w-2xl">{{ part.what }}</p></template><p v-else>{{ t.empty }}</p></div>
   </WidgetFrame>
 </template>

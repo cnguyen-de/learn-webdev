@@ -45,7 +45,7 @@ const lit = (box: string) => (active.value === box ? 'bg-tone-mid outline-ink' :
       <BaseButton v-if="verdict === 'yes'" size="sm" @click="next">{{ t.next }}</BaseButton>
     </div>
     <div class="grid gap-5 md:grid-cols-2">
-      <div class="rounded-2xl bg-night p-3 font-mono text-[0.85rem] text-white sm:p-4 sm:text-base"><button v-for="l in LINES" :key="l.id" type="button" class="block min-h-9 w-full rounded-md pr-2 text-left" :class="active === l.box && 'bg-white/20'" :style="{ paddingLeft: `${0.5 + l.indent * 1.25}rem` }" @mouseenter="active = l.box" @focus="active = l.box" @click="tap(l.box)"><span class="text-tone">{{ l.code }}</span>{{ l.text }}<span class="text-tone">{{ l.end }}</span></button></div>
+      <div class="rounded-2xl bg-night p-3 font-mono text-sm text-white sm:p-4 sm:text-[0.95rem]"><button v-for="l in LINES" :key="l.id" type="button" class="block min-h-9 w-full rounded-md pr-2 text-left" :class="active === l.box && 'bg-white/20'" :style="{ paddingLeft: `${0.5 + l.indent * 1.25}rem` }" @mouseenter="active = l.box" @focus="active = l.box" @click="tap(l.box)"><span class="text-tone">{{ l.code }}</span>{{ l.text }}<span class="text-tone">{{ l.end }}</span></button></div>
       <div class="rounded-2xl p-4 outline-2 -outline-offset-2" :class="lit('main')">
         <span class="font-mono text-sm">main</span>
         <div class="mt-1 rounded-xl px-3 py-2 outline-2 -outline-offset-2" :class="lit('h1')"><span class="font-mono text-sm">h1</span><p class="text-xl font-bold">{{ t.h1 }}</p></div>

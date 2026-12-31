@@ -29,7 +29,7 @@ function pick(next: Tag) {
 
 <template>
   <WidgetFrame :title="t.title" :task="t.task" :done="done">
-    <div class="flex flex-wrap gap-2"><button v-for="name in TAGS" :key="name" type="button" class="min-h-11 rounded-lg px-4 font-mono font-bold ring-1 ring-ink/15 ring-inset" :class="tag === name ? 'bg-ink text-white' : seen.has(name) ? 'bg-tone-mid' : 'bg-white'" :aria-pressed="tag === name" @click="pick(name)">{{ name }}</button></div>
+    <div class="flex flex-wrap gap-2"><button v-for="name in TAGS" :key="name" type="button" class="min-h-11 rounded-lg px-4 font-mono font-bold ring-1 ring-ink/15 ring-inset" :class="tag === name ? 'bg-ink text-white' : seen.has(name) ? 'bg-tone-mid hover:ring-2 hover:ring-ink' : 'bg-white hover:ring-2 hover:ring-ink'" :aria-pressed="tag === name" @click="pick(name)">{{ name }}</button></div>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
       <div class="rounded-2xl bg-night p-5 text-white"><p class="text-sm text-white/70">{{ t.code }}</p><p class="mt-3 font-mono text-lg wrap-anywhere"><span v-if="tag" class="text-tone">&lt;{{ tag }}&gt;</span>{{ t.text }}<span v-if="tag" class="text-tone">&lt;/{{ tag }}&gt;</span></p></div>
       <div class="min-h-32 rounded-2xl bg-white p-5"><p class="text-sm text-ink-soft">{{ t.browser }}</p><div class="mt-3 font-[system-ui]"><span class="inline-block" :class="look">{{ t.text }}</span></div></div>

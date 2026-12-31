@@ -64,7 +64,7 @@ const look = (option: string) => {
   <WidgetFrame :title="title" :task="task" :done="done">
     <p v-if="programs.length > 1" class="mb-2 text-sm font-semibold text-tone-deep">{{ t.program }} {{ program + 1 }} / {{ programs.length }}</p>
     <div class="grid gap-4 md:grid-cols-[1.5fr_1fr]">
-      <ol class="space-y-0.5 overflow-x-auto rounded-2xl bg-night p-3 font-mono text-[0.85rem] text-white sm:p-4 sm:text-base">
+      <ol class="space-y-0.5 overflow-x-auto rounded-2xl bg-night p-3 font-mono text-sm text-white sm:p-4 sm:text-[0.95rem]">
         <li v-for="l in lines" :key="l.n" class="flex min-h-8 items-center gap-3 rounded-md px-2 whitespace-pre transition-colors" :class="step?.line === l.n && 'bg-tone font-bold text-ink'" :aria-current="step?.line === l.n ? 'step' : undefined"><span class="w-4 shrink-0 text-right text-sm opacity-60">{{ l.n }}</span>{{ l.text }}</li>
       </ol>
       <div class="grid content-start gap-4">

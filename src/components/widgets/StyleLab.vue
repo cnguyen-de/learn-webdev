@@ -50,7 +50,7 @@ const RULES = [{ item: 'card' as const, name: t.card }, { item: 'button' as cons
             <span class="grid size-12 shrink-0 place-items-center transition-all duration-300 text-2xl leading-none font-bold" :class="styles.button.background === 'aquamarine' ? 'text-black' : 'text-white'" :style="styles.button">→</span></div>
         </div>
       </div>
-      <div class="rounded-2xl bg-night p-4 text-white sm:p-5"><p class="text-sm font-semibold text-white/70">HTML</p><pre class="mt-2 font-mono text-[0.85rem] leading-relaxed whitespace-pre-wrap"><template v-for="(l, i) in HTML" :key="i">{{ l[0] }}<span class="font-bold text-tone">{{ l[1] }}</span>{{ l[2] }}{{ '\n' }}</template></pre></div>
+      <div class="rounded-2xl bg-night p-4 text-white sm:p-5"><p class="text-sm font-semibold text-white/70">HTML</p><pre class="mt-2 font-mono text-sm leading-relaxed whitespace-pre-wrap"><template v-for="(l, i) in HTML" :key="i">{{ l[0] }}<span class="font-bold text-tone">{{ l[1] }}</span>{{ l[2] }}{{ '\n' }}</template></pre></div>
       </div>
       <div class="rounded-2xl bg-night p-4 font-mono text-[0.95rem] text-white sm:p-5">
         <p class="mb-2 font-sans text-sm font-semibold text-white/70">CSS</p>

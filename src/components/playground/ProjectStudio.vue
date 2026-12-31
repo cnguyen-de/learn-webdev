@@ -39,6 +39,8 @@ const done = computed(() => progress.value.missions[props.project.id] ?? [])
 const firstOpen = props.project.missions.findIndex((m) => !done.value.includes(m.id))
 const current = ref(Math.max(firstOpen, 0))
 const mission = computed(() => props.project.missions[current.value])
+/** The bonus missions stay together with their label when the row wraps. */
+const missionGroups = [false, true].map((bonus) => ({ bonus, items: props.project.missions.map((m, i) => ({ m, i })).filter(({ m }) => !!m.bonus === bonus) })).filter((g) => g.items.length)
 const fileName = computed(() => FILES.find((f) => f.key === mission.value.file)?.name)
 const allDone = computed(() => props.project.missions.every((m) => m.bonus || done.value.includes(m.id)))
 
@@ -186,10 +188,12 @@ onMounted(() => preview.value?.run())
       <div class="grid min-w-0 gap-5">
         <!-- Mission -->
         <section v-if="!full" class="rounded-2xl bg-white p-5 sm:p-7" :aria-label="t.mission">
-          <nav class="flex flex-wrap items-center gap-2" :aria-label="t.missions">
-            <template v-for="(m, i) in project.missions" :key="m.id">
-              <span v-if="m.bonus && !project.missions[i - 1]?.bonus" class="ml-2 text-sm font-semibold text-ink-soft">{{ t.bonus }}</span>
+          <nav class="flex flex-wrap items-center gap-x-4 gap-y-3" :aria-label="t.missions">
+            <div v-for="group in missionGroups" :key="String(group.bonus)" class="flex items-center gap-2">
+              <span v-if="group.bonus" class="text-sm font-semibold text-ink-soft">{{ t.bonus }}</span>
               <button
+                v-for="{ m, i } in group.items"
+                :key="m.id"
                 type="button"
                 class="grid size-10 place-items-center rounded-full font-display font-bold transition-transform hover:scale-110"
                 :class="[done.includes(m.id) ? 'bg-leaf text-white' : 'bg-tone-mid', i === current && 'outline-3 outline-offset-2 outline-ink']"
@@ -199,7 +203,7 @@ onMounted(() => preview.value?.run())
               >
                 {{ done.includes(m.id) ? '✓' : i + 1 }}
               </button>
-            </template>
+            </div>
           </nav>
 
           <h2 class="mt-5 text-2xl sm:text-3xl">{{ mission.title }}</h2>
@@ -227,7 +231,7 @@ onMounted(() => preview.value?.run())
         <!-- Editor -->
         <section class="min-w-0 overflow-hidden rounded-2xl bg-night text-white" :aria-label="t.editor">
           <div v-if="!full" class="flex flex-wrap items-center gap-1 px-3 pt-3">
-            <button v-for="f in FILES" :key="f.key" type="button" class="min-h-11 rounded-t-xl px-3 font-mono text-[0.95rem] sm:px-4" :class="tab === f.key ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="tab === f.key" @click="tab = f.key">{{ f.name }}</button>
+            <button v-for="f in FILES" :key="f.key" type="button" class="min-h-11 rounded-t-xl px-2 font-mono text-sm sm:px-4 sm:text-[0.95rem]" :class="tab === f.key ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="tab === f.key" @click="tab = f.key">{{ f.name }}</button>
           </div>
           <div v-if="problem" class="flex flex-wrap items-center gap-3 bg-coral px-5 py-3 text-ink" role="alert">
             <p class="flex-1"><strong v-if="problem.line">{{ t.line }} {{ problem.line }}<template v-if="full"> {{ t.in }} {{ problem.file }}</template>: </strong>{{ problem.text }}</p>
@@ -236,7 +240,7 @@ onMounted(() => preview.value?.run())
           <div v-if="full" class="grid divide-white/15 max-lg:divide-y lg:grid-cols-3 lg:divide-x">
             <div v-for="f in FILES" :key="f.key" class="flex min-w-0 flex-col">
               <div class="flex flex-wrap gap-1 px-3 pt-3">
-                <button v-for="{ name } in files.filter((file) => file.type === f.key)" :key="name" type="button" class="min-h-10 rounded-lg px-2.5 font-mono text-[0.9rem]" :class="open[f.key] === name ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="open[f.key] === name" @click="open[f.key] = name">{{ name }}</button>
+                <button v-for="{ name } in files.filter((file) => file.type === f.key)" :key="name" type="button" class="min-h-10 rounded-lg px-2.5 font-mono text-sm" :class="open[f.key] === name ? 'bg-white/15 font-bold' : 'text-white/75 hover:text-white'" :aria-pressed="open[f.key] === name" @click="open[f.key] = name">{{ name }}</button>
               </div>
               <div class="mt-auto flex items-center justify-between gap-3 py-1 pr-3 pl-5 text-sm text-white/75">
                 <span>{{ textOf(open[f.key]).trimEnd().split('\n').length }} {{ t.lines }}</span>

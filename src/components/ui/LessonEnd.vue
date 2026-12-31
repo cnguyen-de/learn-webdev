@@ -22,8 +22,8 @@ const missing = computed(() => {
 </script>
 
 <template>
-  <section class="mt-24 bg-tone px-5 pt-12">
-    <div class="mx-auto flex max-w-4xl flex-col items-center gap-6 sm:flex-row sm:items-end sm:gap-12">
+  <section class="mt-24 bg-tone px-4 pt-12 sm:px-8">
+    <div class="mx-auto flex max-w-5xl flex-col items-center gap-6 sm:flex-row sm:items-end sm:gap-12">
       <div class="flex-1 self-center pb-6 sm:pb-14">
         <h2 class="text-3xl sm:text-4xl">{{ missing ? t.some : t.all }}</h2>
         <p class="mt-3 text-lg">{{ missing ? t.someText(missing) : t.allText }}</p>

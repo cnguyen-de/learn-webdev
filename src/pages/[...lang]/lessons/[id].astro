@@ -16,11 +16,11 @@ const t = { de: { lesson: 'Lektion', min: 'Minuten' }, en: { lesson: 'Lesson', m
 ---
 <Base title={lesson.title[lang]} description={lesson.promise[lang]} lang={lang} tone={lesson.tone}>
   <main>
-    <header class="relative overflow-hidden bg-tone px-5 sm:px-8">
-      <span class="pointer-events-none absolute -right-4 -bottom-[0.28em] font-mono text-[clamp(7rem,24vw,20rem)] leading-none font-bold whitespace-nowrap [word-spacing:-0.4em] max-md:hidden text-ink/8 select-none" aria-hidden="true">{lesson.glyph}</span>
+    <header class="relative overflow-hidden bg-tone px-4 sm:px-8">
+      <span class="pointer-events-none absolute right-8 bottom-8 font-mono text-[clamp(7rem,13vw,12rem)] leading-none font-bold whitespace-nowrap [word-spacing:-0.4em] max-lg:hidden text-ink/8 select-none" aria-hidden="true">{lesson.glyph}</span>
       <div class="relative mx-auto max-w-5xl py-12 sm:py-20">
         <p class="font-semibold">{t.lesson} {number}, {lesson.minutes} {t.min}</p>
-        <h1 class="mt-3 max-w-3xl text-4xl sm:text-[3.6rem]">{lesson.title[lang]}</h1>
+        <h1 class="mt-3 max-w-3xl text-4xl sm:text-6xl">{lesson.title[lang]}</h1>
         <p class="mt-4 max-w-xl text-lg sm:text-xl">{lesson.promise[lang]}</p>
         <div class="mt-7"><LessonProgress client:load lang={lang} lesson={lesson.id} /></div>
       </div>

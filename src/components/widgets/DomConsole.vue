@@ -78,7 +78,7 @@ function recall(step: number) {
       </ol>
     </div>
     <div class="mt-5 overflow-hidden rounded-2xl bg-night font-mono text-[0.95rem] text-white">
-      <div ref="screen" class="max-h-52 overflow-y-auto px-4 pt-3" aria-live="polite">
+      <div ref="screen" class="max-h-52 overflow-y-auto px-4" :class="log.length && 'pt-3'" aria-live="polite">
         <div v-for="l in log" :key="l.id" class="mb-2 wrap-anywhere"><p><span class="text-tone">&gt;</span> {{ l.code }}</p><p :class="l.ok ? 'text-white/60' : 'font-sans text-[#ff9b8f]'">{{ l.out }}</p></div>
       </div>
       <form class="flex flex-wrap items-center gap-2 p-3" @submit.prevent="run">

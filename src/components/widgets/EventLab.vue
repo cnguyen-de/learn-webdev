@@ -54,10 +54,10 @@ onKeyDown(true, (e) => {
       </div>
       <div>
         <label class="block font-semibold">{{ t.when }}
-          <select v-model="event" class="mt-1 block min-h-12 w-full rounded-2xl border-r-12 border-transparent bg-white pl-4 text-lg"><option v-for="(label, key) in t.events" :key="key" :value="key">{{ label }}</option></select>
+          <select v-model="event" class="mt-1 block min-h-12 w-full rounded-xl border-r-12 border-transparent bg-white pl-4 text-lg"><option v-for="(label, key) in t.events" :key="key" :value="key">{{ label }}</option></select>
         </label>
         <label class="mt-3 block font-semibold">{{ t.then }}
-          <select v-model="trick" class="mt-1 block min-h-12 w-full rounded-2xl border-r-12 border-transparent bg-white pl-4 text-lg"><option v-for="(label, key) in t.tricks" :key="key" :value="key">{{ label }}</option></select>
+          <select v-model="trick" class="mt-1 block min-h-12 w-full rounded-xl border-r-12 border-transparent bg-white pl-4 text-lg"><option v-for="(label, key) in t.tricks" :key="key" :value="key">{{ label }}</option></select>
         </label>
         <pre class="mt-4 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-[0.95rem] text-white"><span class="text-[#c9b3ff]">{{ target }}</span>.addEventListener(<span class="text-[#b6ec8f]">'{{ event }}'</span>, <span class="text-tone">{{ trick }}</span>)</pre>
         <p class="mt-3 font-semibold" role="status">{{ t.count(Math.min(tried.size, 3)) }}</p>

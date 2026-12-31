@@ -15,41 +15,40 @@ const t = {
 ---
 <Base title="Wild Wide Web" lang={lang} tone="#f07a32">
   <main>
-    <section class="overflow-hidden bg-ink px-5 text-white sm:px-8">
-      <div class="mx-auto grid max-w-6xl items-end gap-8 md:grid-cols-[1.4fr_1fr]">
+    <section class="overflow-hidden bg-ink px-4 text-white sm:px-8">
+      <div class="mx-auto grid max-w-5xl items-end gap-8 md:grid-cols-[1.4fr_1fr]">
         <div class="self-center py-12 sm:py-20">
           <h1 class="text-[2.7rem] sm:text-6xl lg:text-7xl">{t.title}</h1>
           <p class="mt-6 max-w-xl text-lg text-white/85 sm:text-xl">{t.intro}</p>
           <div class="mt-8"><BaseButton variant="tone" href={href(lang, '/lessons/journey')}>{t.start}</BaseButton></div>
         </div>
         <div class="relative mx-auto h-64 w-full max-w-sm sm:h-80 md:h-[30rem]">
-          <span class="absolute top-0 left-1/2 aspect-square w-[118%] lg:w-[140%] -translate-x-1/2 rounded-full bg-sun" />
+          <span class="absolute top-0 left-1/2 aspect-square w-[118%] -translate-x-1/2 rounded-full bg-sun" />
           <FuchsiFox client:load follow class="absolute top-2 left-1/2 w-60 -translate-x-1/2 sm:w-80 md:top-10 md:w-[21rem]" />
         </div>
       </div>
     </section>
 
-    <section class="px-5 py-14 sm:px-8 sm:py-20">
-      <div class="mx-auto max-w-6xl">
+    <section class="px-4 py-14 sm:px-8 sm:py-20">
+      <div class="mx-auto max-w-5xl">
         <h2 class="text-3xl sm:text-4xl">{t.path}</h2>
         <ol class="mt-8 grid gap-3">
           {lessons.map((l, i) => (
-            <li class="group relative overflow-hidden rounded-2xl" style={`background:${l.tone}`}>
-              <a href={href(lang, `/lessons/${l.id}`)} class="grid items-center gap-x-6 gap-y-3 p-5 after:absolute after:inset-0 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:px-7 sm:py-6">
+            <li class="relative rounded-2xl transition-[filter] duration-150 hover:brightness-95" style={`background:${l.tone}`}>
+              <a href={href(lang, `/lessons/${l.id}`)} class="grid items-center gap-x-6 gap-y-3 p-5 after:absolute after:inset-0 after:rounded-2xl sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:px-7 sm:py-6">
                 <span class="font-display text-3xl font-bold max-sm:hidden">{i + 1}</span>
                 <span class="block"><strong class="block font-display text-xl leading-tight sm:text-2xl">{l.title[lang]}</strong><span class="mt-1.5 block max-w-xl">{l.promise[lang]}</span></span>
                 <span class="flex items-center justify-between gap-5 sm:flex-col sm:items-end sm:gap-3"><span class="font-semibold">{l.minutes} {t.min}</span><LessonProgress client:visible lang={lang} lesson={l.id} /></span>
               </a>
-              <span class="pointer-events-none absolute right-52 -bottom-5 font-mono text-7xl [word-spacing:-0.4em] font-bold whitespace-nowrap text-ink/8 transition-transform duration-500 group-hover:-translate-x-3 max-lg:hidden" aria-hidden="true">{l.glyph}</span>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <section class="bg-[#1f6466] px-5 py-14 text-white sm:px-8 sm:py-20">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-        <div><h2 class="text-3xl sm:text-5xl">{t.project}</h2><p class="mt-4 max-w-md text-lg">{t.projectText}</p><div class="mt-7"><BaseButton variant="tone" href={href(lang, '/projects')} style="--color-tone:#ffc53d">{t.projectButton}</BaseButton></div></div>
+    <section class="bg-[#1f6466] px-4 py-14 text-white sm:px-8 sm:py-20">
+      <div class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
+        <div><h2 class="text-3xl sm:text-4xl">{t.project}</h2><p class="mt-4 max-w-md text-lg">{t.projectText}</p><div class="mt-7"><BaseButton variant="tone" href={href(lang, '/projects')} style="--color-tone:#ffc53d">{t.projectButton}</BaseButton></div></div>
         <div class="grid gap-2" aria-hidden="true">
           {[['#e4533b', 'x..x..x...x.x...'], ['#e0843f', '....x.......x...'], ['#ffc53d', 'x.x.x.x.x.x.x.xx'], ['#5fd0b4', '6..5..4.3.4.5...']].map(([color, line]) => (
             <div class="grid grid-cols-16 gap-1 sm:gap-1.5">{[...line].map((c) => <span class="aspect-square rounded-[4px]" style={`background:${c === '.' ? '#ffffff1f' : color}`} />)}</div>
