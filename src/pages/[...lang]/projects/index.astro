@@ -10,8 +10,8 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: lang 
 const { lang } = Astro.props as { lang: Lang }
 const projects = getProjects(lang)
 const t = {
-  de: { title: 'Dein Projekt', intro: 'Unten kannst du das fertige Projekt ausprobieren. Du fängst mit einer einfachen Version an und programmierst in jeder Mission etwas dazu.', build: 'Projekt starten', missions: (n: number, bonus: number) => `${n} Missionen und ${bonus} Bonusmissionen`, finished: 'Die fertige Version zum Ausprobieren' },
-  en: { title: 'Your project', intro: 'You can try the finished project below. You’ll start with a simpler version and write the code to add more features in each mission.', build: 'Start building', missions: (n: number, bonus: number) => `${n} missions and ${bonus} bonus missions`, finished: 'Try the finished version' },
+  de: { title: 'Dein Projekt', intro: 'Du fängst mit einer einfachen Version an und programmierst in jeder Mission etwas dazu.', build: 'Projekt starten', missions: (n: number, bonus: number) => `${n} Missionen und ${bonus} Bonusmissionen`, finished: 'Die fertige Version zum Ausprobieren' },
+  en: { title: 'Your project', intro: 'You’ll start with a simpler version and write the code to add more features in each mission.', build: 'Start building', missions: (n: number, bonus: number) => `${n} missions and ${bonus} bonus missions`, finished: 'Try the finished version' },
 }[lang]
 ---
 <Base title={t.title} lang={lang} tone="#ffcb3d">

@@ -128,17 +128,17 @@ export const buildStandalone = (files: ProjectFile[]): string => inline(files)
 
 const ERRORS = {
   de: {
-    endless: 'Die Schleife läuft zu lange. Prüfe, ob sich in der Schleife etwas ändert, sodass sie irgendwann endet.',
-    unknown: (name: string) => `Der Name „${name}“ ist hier unbekannt. Prüfe, ob du ihn überall gleich geschrieben hast.`,
-    missing: 'Hier fehlt ein Wert. Das passiert oft, wenn querySelector kein Element findet. Prüfe den Namen und ob davor ein # oder ein Punkt stehen muss.',
+    endless: 'Die Schleife läuft zu lange. Prüf, ob sich in der Schleife etwas ändert, sodass sie irgendwann endet.',
+    unknown: (name: string) => `Der Name „${name}“ ist hier unbekannt. Prüf, ob du ihn überall gleich geschrieben hast.`,
+    missing: 'Hier fehlt ein Wert. Das passiert oft, wenn querySelector kein Element findet. Prüf den Namen und ob davor ein # oder ein Punkt stehen muss.',
     notFunction: (name: string) => `„${name}“ ist keine Funktion. Achte auf die Groß- und Kleinschreibung.`,
     constant: 'Einer mit const angelegten Variablen kannst du keinen neuen Wert zuweisen. Verwende dafür let.',
     quote: 'Hier fehlt wahrscheinlich ein Anführungszeichen am Anfang oder Ende eines Textes.',
-    bracket: 'Prüfe diese Zeile und die Zeilen davor. Vielleicht fehlt eine Klammer, also ) oder }, oder ein Anführungszeichen.',
+    bracket: 'Prüf diese Zeile und die Zeilen davor. Vielleicht fehlt eine Klammer, also ) oder }, oder ein Anführungszeichen.',
   },
   en: {
     endless: 'This loop is taking too long. Check that something changes inside it so the loop can end.',
-    unknown: (name: string) => `“${name}” isn’t defined. Check that you’ve spelt it the same way everywhere.`,
+    unknown: (name: string) => `“${name}” isn’t defined. Check that you’ve spelled it the same way everywhere.`,
     missing: 'Your code tried to use something it couldn’t find. If you used querySelector, check the name and whether you need a # or a dot.',
     notFunction: (name: string) => `“${name}” isn’t a function. Check the spelling, including capital letters.`,
     constant: 'You tried to give a const a new value. Use let if the value needs to change.',

@@ -101,7 +101,7 @@ const PLAY = {
     await page.getByLabel('Your selector').waitFor({ state: 'detached' })
   },
   async box(page) {
-    const model = widget(page, 'The box model')
+    const model = widget(page, 'How wide is the button?')
     for (const [part, says] of [['content', '100px wide'], ['padding', 'between the content and the border'], ['margin', 'doesn’t count']]) {
       await model.locator(`[data-layer=${part}]`).hover({ position: { x: 3, y: 3 } })
       await model.getByText(says).waitFor()

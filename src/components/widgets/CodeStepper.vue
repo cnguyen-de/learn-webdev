@@ -17,7 +17,7 @@ const props = defineProps<{ lang: Lang; lesson: string; checkpoint: string }>()
 const { done, complete } = useCheckpoint(props.lesson, props.checkpoint)
 const { title, task, page, steps } = codeSteps[props.checkpoint][props.lang]
 const t = {
-  de: { count: 'Aufgabe', next: 'Weiter', again: 'Noch mal von vorn', end: `Du hast alle ${steps.length} Aufgaben gelöst.`, console: 'Konsole', empty: 'Hier steht noch nichts.', preview: 'Vorschau', html: 'Das HTML der Seite', line: 'Zeile', right: 'Richtig.', show: 'Lösung zeigen', solution: 'Eine mögliche Lösung' },
+  de: { count: 'Aufgabe', next: 'Weiter', again: 'Noch mal von vorn', end: `Du hast alle ${steps.length} Aufgaben gelöst.`, console: 'Konsole', empty: 'Hier steht noch nichts.', preview: 'Vorschau', html: 'Das HTML der Seite', line: 'Zeile', right: 'Richtig.', show: 'Lösung anzeigen', solution: 'Eine mögliche Lösung' },
   en: { count: 'Task', next: 'Next', again: 'Start over', end: `You’ve solved all ${steps.length} tasks.`, console: 'Console', empty: 'Nothing here yet.', preview: 'Preview', html: 'The page’s HTML', line: 'Line', right: 'Correct.', show: 'Show solution', solution: 'One possible solution' },
 }[props.lang]
 

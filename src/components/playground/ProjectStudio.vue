@@ -17,12 +17,12 @@ const props = defineProps<{ project: Project }>()
 const { lang } = props.project
 const t = {
   de: {
-    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Lies die Schritte noch mal durch oder lass dir einen Tipp anzeigen.', yes: 'Mission geschafft!', next: 'Nächste Mission', bonus: 'Bonus', toBonus: 'Zur Bonusmission', finished: 'Dein Projekt ist fertig. Öffne den ganzen Code und bau weiter, zum Beispiel mit diesen Ideen.', building: 'Dein Projekt ist fertig. Mit diesen Ideen kannst du weiterbauen.', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp', answer: 'Lösung zeigen',
-    page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Von vorn anfangen', ideas: 'Ideen für deine Version', yours: 'deine Version', where: 'Hier arbeitest du:', full: 'Ganzen Code öffnen', back: 'Zurück zu den Missionen', copyFile: 'Kopieren', copiedFile: 'Kopiert', lines: 'Zeilen', in: 'in',
+    missions: 'Alle Missionen', mission: 'Mission', done: 'geschafft', about: 'etwa', no: 'Die Mission ist noch nicht gelöst. Lies die Schritte noch mal durch.', yes: 'Mission geschafft!', next: 'Nächste Mission', bonus: 'Bonus', toBonus: 'Zur Bonusmission', finished: 'Dein Projekt ist fertig. Öffne den ganzen Code und bau weiter, zum Beispiel mit diesen Ideen.', building: 'Dein Projekt ist fertig. Mit diesen Ideen kannst du weiterbauen.', check: 'Code prüfen', checking: 'Prüfe …', hint: 'Tipp anzeigen', answer: 'Lösung anzeigen',
+    page: 'Deine Seite', run: 'Code ausführen', restart: 'Neu starten', stale: 'Führ den Code aus, um deine Änderungen zu sehen.', editor: 'Code-Editor', line: 'Zeile', show: 'Zur Zeile', copied: 'Kopiert. Speichere den Code als index.html.', copy: 'Projektcode kopieren', sure: 'Zum Zurücksetzen noch mal drücken', reset: 'Code zurücksetzen', ideas: 'Ideen für deine Version', yours: 'deine Version', minutes: 'Minuten', full: 'Ganzen Code öffnen', back: 'Zurück zu den Missionen', copyFile: 'Kopieren', copiedFile: 'Kopiert', lines: 'Zeilen', in: 'in',
   },
   en: {
-    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'Check the steps again or try a hint.', yes: 'Mission complete!', next: 'Next mission', bonus: 'Bonus', toBonus: 'Go to the bonus mission', finished: 'Your project is finished. Open the full code and keep building, for example with these ideas.', building: 'Your project is finished. Here are some ideas to keep building.', check: 'Check my code', checking: 'Checking …', hint: 'Hint', answer: 'Show the answer',
-    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Show me', copied: 'Copied! Save it as index.html', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Start over', ideas: 'Ideas to try next', yours: 'your version', where: 'Edit', full: 'Open the full code', back: 'Back to the missions', copyFile: 'Copy', copiedFile: 'Copied', lines: 'lines', in: 'in',
+    missions: 'All missions', mission: 'Mission', done: 'done', about: 'about', no: 'This mission isn’t solved yet. Check the steps again.', yes: 'Mission complete!', next: 'Next mission', bonus: 'Bonus', toBonus: 'Go to the bonus mission', finished: 'Your project is finished. Open the full code and keep building, for example with these ideas.', building: 'Your project is finished. Here are some ideas to keep building.', check: 'Check my code', checking: 'Checking …', hint: 'Show a hint', answer: 'Show solution',
+    page: 'Your page', run: 'Run my changes', restart: 'Restart', stale: 'Select “Run my changes” to update the preview.', editor: 'Code editor', line: 'Line', show: 'Go to line', copied: 'Copied! Save it as index.html.', copy: 'Copy my project as one file', sure: 'Press again to reset', reset: 'Reset code', ideas: 'Ideas to try next', yours: 'your version', minutes: 'minutes', full: 'Open the full code', back: 'Back to the missions', copyFile: 'Copy', copiedFile: 'Copied', lines: 'lines', in: 'in',
   },
 }[lang]
 // German and English starters differ in their texts, so each keeps its own code.
@@ -41,7 +41,6 @@ const current = ref(Math.max(firstOpen, 0))
 const mission = computed(() => props.project.missions[current.value])
 /** The bonus missions stay together with their label when the row wraps. */
 const missionGroups = [false, true].map((bonus) => ({ bonus, items: props.project.missions.map((m, i) => ({ m, i })).filter(({ m }) => !!m.bonus === bonus) })).filter((g) => g.items.length)
-const fileName = computed(() => FILES.find((f) => f.key === mission.value.file)?.name)
 const allDone = computed(() => props.project.missions.every((m) => m.bonus || done.value.includes(m.id)))
 
 const tab = ref<FileKey>(mission.value.file)
@@ -207,7 +206,7 @@ onMounted(() => preview.value?.run())
           </nav>
 
           <h2 class="mt-5 text-2xl sm:text-3xl">{{ mission.title }}</h2>
-          <p class="mt-1 text-[0.95rem] text-ink-soft"><strong v-if="mission.bonus">{{ t.bonus }}: </strong>{{ mission.concept }}, {{ t.about }} {{ mission.minutes }} min. {{ t.where }} <span class="font-mono">{{ fileName }}</span></p>
+          <p class="mt-1 text-[0.95rem] text-ink-soft"><strong v-if="mission.bonus">{{ t.bonus }}: </strong>{{ mission.concept }}, {{ t.about }} {{ mission.minutes }} {{ t.minutes }}</p>
           <p class="mt-3">{{ mission.story }}</p>
           <ol class="mt-3 list-decimal space-y-1.5 pl-6 marker:font-bold">
             <li v-for="step in mission.steps" :key="step"><RichText :text="step" /></li>

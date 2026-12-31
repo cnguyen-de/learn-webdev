@@ -9,7 +9,7 @@ const props = defineProps<{ lang: Lang }>()
 const { done, complete } = useCheckpoint('journey', 'address')
 const t = {
   de: {
-    title: 'Eine URL zerlegen', task: 'Tippe auf jeden Teil.', empty: 'Diese URL besteht aus fünf Teilen.',
+    title: 'Eine URL zerlegen', task: 'Tipp auf jeden Teil.', empty: 'Diese URL besteht aus fünf Teilen.',
     parts: [
       { id: 'https', text: 'https://', name: 'Protokoll', what: 'Das Protokoll legt fest, wie Browser und Server Daten austauschen. Bei https ist die Verbindung verschlüsselt, bei http nicht.' },
       { id: 'domain', text: 'www.google.com', name: 'Domain', what: 'Über das DNS findet der Browser die IP-Adresse zu diesem Namen.' },

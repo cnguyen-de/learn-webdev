@@ -88,14 +88,14 @@ export const traces: Record<string, L<{ title: string; task: string; programs: T
     },
     en: {
       title: 'When does a function run?',
-      task: 'Run this program step by step too. Watch when it’s the turn of the code inside the function.',
+      task: 'Run this program step by step too. Watch when the code inside the function runs.',
       programs: [
         {
           code: 'let votes = 5\n\nfunction vote() {\n  votes = votes + 1\n}\n\nvote()\nvote()\nconsole.log(votes)',
           steps: [
             { line: 1, vars: { votes: '5' } },
             { line: 3, vars: { votes: '5' }, ask: { q: 'This is where the function is created. What’s the value of `votes` afterwards?', options: ['`5`', '`6`', '`1`'], why: 'For now, the computer only remembers the function. Line 4 doesn’t run until you call it.' } },
-            { line: 7, vars: { votes: '5' }, ask: { q: 'Where does the program go next?', options: ['To line 4', 'To line 8', 'To line 1'], why: 'The call jumps into the function. After that, the program carries on behind the call.' } },
+            { line: 7, vars: { votes: '5' }, ask: { q: 'Where does the program go next?', options: ['To line 4', 'To line 8', 'To line 1'], why: 'The call jumps into the function. After that, the program carries on after the call.' } },
             { line: 4, vars: { votes: '6' } },
             { line: 8, vars: { votes: '6' } },
             { line: 4, vars: { votes: '7' }, ask: { q: 'The function is running for the second time. What’s the value of `votes` afterwards?', options: ['`7`', '`6`', '`5`'], why: 'The variable is outside the function, so it keeps its value between calls.' } },

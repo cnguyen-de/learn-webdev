@@ -5,8 +5,8 @@ import type { Lang } from '~/lib/i18n'
 interface Props { title: string; lang: Lang; description?: string; tone?: string }
 const { title, lang, tone } = Astro.props
 const description = Astro.props.description ?? {
-  de: 'Lerne mit Fuchsi, wie das Web funktioniert: mit Tieren, kleinen Spielen und deinem eigenen Code.',
-  en: 'Learn how the web works with Fuchsi the fox: animals, small games and your own code.',
+  de: 'Sieben Lektionen über das Web mit Übungen im Browser. Danach programmierst du deine eigene Beat-Maschine.',
+  en: 'Seven lessons about the web with exercises in your browser. Then you build your own beat machine.',
 }[lang]
 ---
 <!doctype html>

@@ -9,16 +9,16 @@ import BaseButton from './BaseButton.vue'
 const props = defineProps<{ lang: Lang }>()
 const t = {
   de: {
-    open: 'Spielstand', title: 'Dein Spielstand', auto: 'Dein Spielstand wird automatisch gespeichert und bleibt in diesem Browser.',
-    out: 'Mitnehmen', outText: 'Kopier den Code für deinen Spielstand und schick ihn dir selbst. Auf einem anderen Gerät kannst du ihn dann einfügen.', copy: 'Code kopieren', copied: 'Kopiert!', manual: 'Das automatische Kopieren hat nicht geklappt. Markier den Code und kopier ihn selbst.',
-    in: 'Einfügen', inText: 'Füge hier den Code von einem anderen Gerät ein.', load: 'Code prüfen', bad: 'Der Code ist unvollständig. Kopier alles von WWW1 bis zum Ende.',
-    found: (n: number, m: number) => `Erledigte Schritte: ${n}, abgeschlossene Missionen: ${m}. Möchtest du deinen bisherigen Spielstand durch diesen ersetzen?`, replace: 'Ja, ersetzen', cancel: 'Abbrechen', close: 'Schließen', soundOn: 'Ton ist an', soundOff: 'Ton ist aus',
+    open: 'Spielstand', title: 'Dein Spielstand', auto: 'Er wird automatisch in diesem Browser gespeichert.',
+    out: 'Auf ein anderes Gerät mitnehmen', outText: 'Kopier den Code und schick ihn dir selbst. Auf dem anderen Gerät fügst du ihn hier ein.', copy: 'Code kopieren', copied: 'Kopiert!', manual: 'Das automatische Kopieren hat nicht geklappt. Markier den Code und kopier ihn selbst.',
+    in: 'Von einem anderen Gerät laden', inText: 'Füg den Code vom anderen Gerät ein.', load: 'Code prüfen', bad: 'Der Code ist unvollständig. Kopier alles von WWW1 bis zum Ende.',
+    found: (n: number, m: number) => `Erledigte Schritte: ${n}, abgeschlossene Missionen: ${m}. Möchtest du deinen bisherigen Spielstand durch diesen ersetzen?`, replace: 'Ja, ersetzen', cancel: 'Abbrechen', close: 'Schließen', mute: 'Ton ausschalten', unmute: 'Ton einschalten',
   },
   en: {
     open: 'Progress', title: 'Your progress', auto: 'Your progress is saved automatically in this browser only.',
-    out: 'Use another device', outText: 'Copy the code for your progress, send it to yourself and paste it on your other device.', copy: 'Copy code', copied: 'Copied!', manual: 'Couldn’t copy the code automatically. Select it below and copy it.',
-    in: 'Load progress', inText: 'Paste the code from another device.', load: 'Check code', bad: 'The code looks incomplete. Check that you copied everything from WWW1 to the end.',
-    found: (n: number, m: number) => `Completed steps: ${n}. Completed missions: ${m}. Loading this code will replace your progress in this browser.`, replace: 'Yes, replace it', cancel: 'Cancel', close: 'Close', soundOn: 'Sound is on', soundOff: 'Sound is off',
+    out: 'Move to another device', outText: 'Copy the code and send it to yourself. Then paste it here on the other device.', copy: 'Copy code', copied: 'Copied!', manual: 'Couldn’t copy the code automatically. Select it below and copy it.',
+    in: 'Load from another device', inText: 'Paste the code from your other device.', load: 'Check code', bad: 'The code looks incomplete. Check that you copied everything from WWW1 to the end.',
+    found: (n: number, m: number) => `Completed steps: ${n}. Completed missions: ${m}. Loading this code will replace your progress in this browser.`, replace: 'Yes, replace it', cancel: 'Cancel', close: 'Close', mute: 'Turn sound off', unmute: 'Turn sound on',
   },
 }[props.lang]
 
@@ -95,7 +95,7 @@ function toggleSound() {
     </div>
 
     <div class="mt-8 flex justify-between gap-3">
-      <BaseButton size="sm" variant="quiet" :aria-pressed="soundOn" @click="toggleSound">{{ soundOn ? t.soundOn : t.soundOff }}</BaseButton>
+      <BaseButton size="sm" variant="quiet" @click="toggleSound">{{ soundOn ? t.mute : t.unmute }}</BaseButton>
       <BaseButton size="sm" variant="quiet" @click="dialog?.close()">{{ t.close }}</BaseButton>
     </div>
   </dialog>

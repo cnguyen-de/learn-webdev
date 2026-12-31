@@ -20,8 +20,8 @@ import PreviewFrame from './PreviewFrame.vue'
 const props = defineProps<{ lang: Lang; lesson: string; checkpoint: string; plainHint?: boolean }>()
 const { title, task, files, start, goals, hint } = playgrounds[props.lesson][props.lang]
 const t = {
-  de: { reset: 'Von vorn', done: 'Alle Aufgaben erledigt', fix: 'Fast geschafft. Behebe noch den Fehler im Code.', goals: 'Aufgaben', hint: 'Tipp anzeigen', line: 'Zeile', preview: 'Vorschau' },
-  en: { reset: 'Start over', done: 'All tasks done', fix: 'Almost there. Fix the mistake in your code.', goals: 'Tasks', hint: 'Show a hint', line: 'Line', preview: 'Preview' },
+  de: { reset: 'Code zurücksetzen', done: 'Alle Aufgaben erledigt', fix: 'Fast geschafft. Behebe noch den Fehler im Code.', goals: 'Aufgaben', hint: 'Tipp anzeigen', line: 'Zeile', preview: 'Vorschau' },
+  en: { reset: 'Reset code', done: 'All tasks done', fix: 'Almost there. Fix the mistake in your code.', goals: 'Tasks', hint: 'Show a hint', line: 'Line', preview: 'Preview' },
 }[props.lang]
 const NAMES = { html: 'index.html', css: 'style.css', js: 'script.js' }
 

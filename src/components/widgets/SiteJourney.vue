@@ -18,7 +18,7 @@ interface Step { id: string; ms: number; legs: Leg[]; title: string; text: strin
 const t = {
   de: {
     title: 'Einmal Enter drücken, in Zeitlupe', task: 'Öffne www.google.com Schritt für Schritt. Wechsle dann zu http und schau, welcher Schritt wegfällt.',
-    start: 'Enter drücken', next: 'Nächster Schritt', back: 'Zurück', again: 'Nochmal', auto: 'Automatisch', stop: 'Anhalten', step: 'Schritt', total: 'Gesamt', server: 'Webserver', dns: 'DNS-Server', page: 'Google', sub: 'Suche', waiting: 'wartet auf Antwort', note: 'Die Zeiten hier sind Beispiele.', time: 'Was wie lange dauert',
+    start: 'Enter drücken', next: 'Nächster Schritt', back: 'Zurück', again: 'Noch mal von vorn', auto: 'Automatisch', stop: 'Anhalten', step: 'Schritt', total: 'Gesamt', server: 'Webserver', dns: 'DNS-Server', page: 'Google', sub: 'Suche', waiting: 'wartet auf Antwort', note: 'Die Zeiten hier sind Beispiele.', time: 'Dauer der Schritte',
     names: { url: 'Adresse', dns: 'DNS', tcp: 'Verbindung', tls: 'Verschlüsselung', req: 'Anfrage', res: 'Antwort', files: 'CSS und JS', render: 'Aufbau' } as Record<string, string>,
     s: {
       url: ['Die Adresse eingeben', 'Du gibst www.google.com ein. Um den Server zu erreichen, braucht der Browser dessen IP-Adresse. Er muss herausfinden, welche IP-Adresse zu diesem Namen gehört.'],
@@ -28,13 +28,13 @@ const t = {
       req: ['Die Anfrage', 'Mit GET / fordert der Browser die Startseite an. Eine solche Anfrage heißt auf Englisch „Request“.'],
       res: ['Die Antwort', 'Die Antwort des Servers heißt auf Englisch „Response“. Sie enthält hier den Statuscode 200 (alles in Ordnung) und das HTML der Startseite.'],
       files: ['Weitere Dateien holen', 'Im HTML steht, welche CSS- und JavaScript-Dateien zur Seite gehören. Für jede Datei schickt der Browser eine eigene Anfrage.'],
-      render: ['Der Browser baut die Seite', 'Aus den drei Dateien baut der Browser die Seite auf. Wie lange das insgesamt dauert, siehst du für dieses Beispiel in der Zeitleiste.'],
+      render: ['Der Browser baut die Seite', 'Aus den drei Dateien baut der Browser die Seite auf. In diesem Beispiel hat alles zusammen gut eine Zehntelsekunde gedauert.'],
     } as Record<string, [string, string]>,
     leg: { cert: 'Zertifikat', value: 'Wert', key: 'Schlüssel' },
   },
   en: {
     title: 'Pressing Enter, in slow motion', task: 'Open www.google.com step by step, then switch to HTTP. Which step disappears?',
-    start: 'Press Enter', next: 'Next step', back: 'Back', again: 'Again', auto: 'Autoplay', stop: 'Pause', step: 'Step', total: 'Total', server: 'Web server', dns: 'DNS server', page: 'Google', sub: 'Search', waiting: 'waiting for a response', note: 'These times are examples. Loading times vary.', time: 'Time per step',
+    start: 'Press Enter', next: 'Next step', back: 'Back', again: 'Start over', auto: 'Autoplay', stop: 'Pause', step: 'Step', total: 'Total', server: 'Web server', dns: 'DNS server', page: 'Google', sub: 'Search', waiting: 'waiting for a response', note: 'These times are examples. Loading times vary.', time: 'Time per step',
     names: { url: 'Address', dns: 'DNS', tcp: 'Connection', tls: 'Encryption', req: 'Request', res: 'Response', files: 'CSS and JS', render: 'Rendering' } as Record<string, string>,
     s: {
       url: ['The web address', 'You type www.google.com. Computers use numbers called IP addresses to reach each other, so your browser needs to find the IP address for that name.'],

@@ -202,7 +202,7 @@ export const playgrounds: Record<string, L<Playground>> = {
         { text: 'Nach dem ersten Klick hat der Button die Klasse `voted`, nach dem zweiten nicht mehr.', check: VOTE_CHECKS[1]! },
         { text: 'Nach dem ersten Klick steht in `message` ein anderer Text, nach dem zweiten wieder der ursprüngliche.', check: VOTE_CHECKS[2]! },
       ],
-      hint: 'In `voted` kannst du speichern, ob du schon abgestimmt hast. Die Variable wird bisher noch nicht benutzt. Prüfe ihren Wert bei jedem Klick mit `if (voted) { … } else { … }`. In beiden Fällen änderst du `votes` und `voted`. Für die CSS-Klasse verwendest du `button.classList.add(\'voted\')` oder `.remove(\'voted\')`.',
+      hint: 'In `voted` kannst du speichern, ob du schon abgestimmt hast. Die Variable wird bisher noch nicht benutzt. Prüf ihren Wert bei jedem Klick mit `if (voted) { … } else { … }`. In beiden Fällen änderst du `votes` und `voted`. Für die CSS-Klasse verwendest du `button.classList.add(\'voted\')` oder `.remove(\'voted\')`.',
     },
     en: {
       title: 'Where should the class go?',

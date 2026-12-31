@@ -12,7 +12,7 @@ const { done, complete } = useCheckpoint('box', 'box')
 type Layer = 'content' | 'padding' | 'border' | 'margin'
 const t = {
   de: {
-    title: 'Das Box-Modell', task: 'Fahr mit der Maus über die Farben oder tippe sie an. Dann siehst du, wie groß jeder Teil ist. Stell danach die Regler so ein, dass alle Vorgaben erfüllt sind.', text: 'Anmelden', other: 'Nachbar',
+    title: 'Wie breit ist der Button?', task: 'Fahr mit der Maus über die Farben oder tipp sie an. Dann siehst du, wie groß jeder Teil ist. Stell danach die Regler so ein, dass alle Vorgaben erfüllt sind.', text: 'Anmelden', other: 'Nachbar',
     names: { content: 'Inhalt', padding: 'padding', border: 'border', margin: 'margin', width: 'Breite' },
     sliders: { padding: 'Abstand zwischen Text und Rand', border: 'Dicke des Rands', margin: 'Abstand zu anderen Elementen' },
     idle: 'Wähle einen Teil aus. So setzt sich die Breite des Buttons zusammen:',
@@ -23,12 +23,12 @@ const t = {
       margin: (n: number) => `Außen bleiben auf jeder Seite \`${n}px\` frei. Dieser Abstand zählt nicht zur Breite des Buttons.`,
       width: (n: number) => `Von Rand zu Rand ist der Button \`${n}px\` breit. Der \`margin\` zählt dabei nicht mit.`,
     },
-    goals: ['Der Text hat auf jeder Seite mindestens 20px Abstand zum Rand', 'Der Rand ist genau 4px dick', 'Der Button ist von Rand zu Rand genau 168px breit'],
+    goals: ['Der Text hat auf jeder Seite mindestens 20px Abstand zum Rand.', 'Der Rand ist genau 4px dick.', 'Der Button ist von Rand zu Rand genau 168px breit.'],
   },
   en: {
-    title: 'The box model', task: 'Hover over the colours or tap them to see how big each part is. Then move the sliders to match the measurements below.', text: 'Sign up', other: 'Next item',
+    title: 'How wide is the button?', task: 'Hover over the colours or tap them to see how big each part is. Then move the sliders to match the measurements below.', text: 'Sign up', other: 'Next item',
     names: { content: 'Content', padding: 'padding', border: 'border', margin: 'margin', width: 'Width' },
-    sliders: { padding: 'space between text and border', border: 'the border itself', margin: 'space outside the border' },
+    sliders: { padding: 'Space between text and border', border: 'Thickness of the border', margin: 'Space to other elements' },
     idle: 'Pick a part. This is what makes up the width of the button:',
     info: {
       content: () => 'The content is the space for the text. Here, it’s `100px` wide.',
@@ -37,7 +37,7 @@ const t = {
       margin: (n: number) => `There’s \`${n}px\` of empty space outside the button on every side. It doesn’t count towards the button’s width.`,
       width: (n: number) => `The button is \`${n}px\` wide from edge to edge. The \`margin\` isn’t included.`,
     },
-    goals: ['The text has at least 20px of space on every side', 'The border is exactly 4px thick', 'The button is exactly 168px wide from edge to edge'],
+    goals: ['The text has at least 20px of space on every side.', 'The border is exactly 4px thick.', 'The button is exactly 168px wide from edge to edge.'],
   },
 }[props.lang]
 

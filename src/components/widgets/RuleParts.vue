@@ -11,7 +11,7 @@ const { done, complete } = useCheckpoint('css', 'rule')
 type Part = 'selector' | 'braces' | 'property' | 'value' | 'marks'
 const t = {
   de: {
-    title: 'Eine CSS-Regel zerlegen', task: 'Gleiche Farben stehen für gleiche Teile. Tippe auf jede Farbe.', empty: 'Eine Regel besteht aus fünf Teilen.', pattern: 'So ist jede Regel aufgebaut', example: 'Beispiel',
+    title: 'Eine CSS-Regel zerlegen', task: 'Gleiche Farben stehen für gleiche Teile. Tipp auf jede Farbe.', empty: 'Eine Regel besteht aus fünf Teilen.', pattern: 'Muster', example: 'Beispiel',
     words: ['selektor', 'eigenschaft', 'wert', '.pfeil'],
     parts: {
       selector: ['Selektor', 'Der Selektor bestimmt, für welche Elemente die Regel gilt. Hier sind es alle Elemente mit der Klasse pfeil.'],
@@ -22,7 +22,7 @@ const t = {
     } as Record<Part, [string, string]>,
   },
   en: {
-    title: 'Taking a CSS rule apart', task: 'Matching colours mark the same kind of part. Tap each colour.', empty: 'A rule has five kinds of parts.', pattern: 'The pattern for every rule', example: 'Example',
+    title: 'Taking a CSS rule apart', task: 'Matching colours mark the same kind of part. Tap each colour.', empty: 'A rule has five kinds of parts.', pattern: 'Pattern', example: 'Example',
     words: ['selector', 'property', 'value', '.arrow'],
     parts: {
       selector: ['Selector', 'The selector decides which elements the rule applies to. Here, that’s every element with the class arrow.'],

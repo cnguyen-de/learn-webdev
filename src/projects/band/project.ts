@@ -8,8 +8,8 @@ export default {
     en: 'A raccoon, some old bins and your beat. Press Play!',
   },
   pitch: {
-    de: 'Eine Tierband im Hinterhof spielt den Beat, den du antippst. Du baust Bühne, Tanz, neue Bandmitglieder und den großen Drop.',
-    en: 'An animal band in a back alley plays the beat you tap. You build the stage, the dance, new members and the big drop.',
+    de: 'Eine Tierband spielt im Hinterhof deinen Beat. Du gestaltest die Bühne, holst neue Tiere in die Band, lässt sie tanzen und programmierst den Drop.',
+    en: 'An animal band plays your beat in a back alley. You’ll design the stage, add new animals to the band, make them dance and code the drop.',
   },
   color: '#ffb648',
   extraFiles: ['band.css', 'animals.js', 'sounds.js', 'band.js'],
@@ -39,7 +39,7 @@ export default {
         ],
       },
       hint: {
-        de: 'Eine Farbe ist ein englischer Name wie `tomato` oder ein Code mit `#` und sechs Zeichen. Der Strichpunkt am Ende bleibt stehen.',
+        de: 'Eine Farbe ist ein englischer Name wie `tomato` oder ein Code mit `#` und sechs Zeichen. Das Semikolon am Ende bleibt stehen.',
         en: 'A colour is a name like `tomato`, or a code with `#` and six characters. Keep the semicolon at the end.',
       },
       solution: {
@@ -102,7 +102,7 @@ export default {
       steps: {
         de: [
           'Such in `index.html` die Band. Jedes Tier ist ein `<button>` mit einer eigenen `id`.',
-          'Kopier die Zeile mit dem Fuchs und füge sie darunter noch einmal ein.',
+          'Kopier die Zeile mit dem Fuchs und füg sie darunter noch einmal ein.',
           'Mach aus `fox` in der neuen Zeile `frog`.',
           'Drück auf „Code ausführen“. Der Frosch hat jetzt auch eine Zeile in der Beat-Maschine!',
         ],
@@ -269,7 +269,7 @@ export default {
       steps: {
         de: [
           'Such in `script.js` den Teil mit `keydown`. In `event.key` steht, welche Taste gedrückt wurde. Mit der Taste A spielst du schon `boom`.',
-          'Kopier das ganze `if` mit seinen Klammern und füge es darunter zweimal ein.',
+          'Kopier das ganze `if` mit seinen Klammern und füg es darunter zweimal ein.',
           'Ändere in den Kopien die Taste und den Sound, zum Beispiel `\'s\'` für `\'clap\'` und `\'d\'` für `\'tick\'`.',
           'Drück auf „Code ausführen“, klick einmal in die Vorschau und spiel mit den drei Tasten.',
         ],
